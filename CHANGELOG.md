@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-12 (review of real output)
+- Roster refs ("P1") the model left in prose are replaced with display names. This happened for participants whose names are phone numbers; profiles and character matches now pass through `sanitize` too.
+- Roasts and the QA reviewer exclude behaviour from sensitive moments even when the topic isn't named (roast_v2, qa_review_v2).
+- Wrapped captions tie each stat to the group's own jokes (wrapped_group_v2, wrapped_individual_v2).
+- The digit check ignores digits that belong to the chat title or phone-number names.
+- Daily-quota errors name the model and the reset time. Documented free-tier limits (`gemini-3.8-flash`: 20 requests/day).
+- Frontend: chat sub-pages render during the server render (fixes the Next.js instant-unrendered-segment Insight).
+
 ## 2026-12-12 (later): live Gemini verified
 - `scripts.verify_gemini` and the live end-to-end test pass against real Gemini (13 calls, ≈ $0.12).
 - Fixed: the live test waited only 20s per job; real stages take 47–142s, so it now waits up to 600s.

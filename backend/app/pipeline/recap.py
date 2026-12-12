@@ -10,7 +10,7 @@ from app.schemas.ai import GroupWrapped, IndividualWrapped, Lore, StatCaption
 from app.schemas.config import AnalysisConfig
 from app.services.store import Artifact
 
-from .context import compact_json
+from .context import ChatContext, compact_json
 from .engine import Engine
 from .group import ensure_group
 from .intelligence import ensure_intelligence, intelligence_digest
@@ -31,12 +31,18 @@ GROUP_CAPTION_KEYS = [
 INDIVIDUAL_CAPTION_KEYS = ["messages", "busiest_hour", "top_emoji", "top_phrase", "reply_speed", "conversation_starts"]
 
 
-def _clean_captions(captions: list[StatCaption], allowed: list[str], report: QAReport) -> list[StatCaption]:
+def _known_names(ctx: ChatContext) -> tuple[str, ...]:
+    return (ctx.chat.title or "", *(p.name for p in ctx.chat.participants))
+
+
+def _clean_captions(
+    captions: list[StatCaption], allowed: list[str], report: QAReport, known: tuple[str, ...] = ()
+) -> list[StatCaption]:
     out = []
     for c in captions:
         if c.stat_key not in allowed:
             continue
-        if has_digits(c.caption):
+        if has_digits(c.caption, known):
             report.add(
                 f"caption:{c.stat_key}",
                 "UNSUPPORTED",
@@ -104,10 +110,10 @@ async def ensure_group_wrapped(engine: Engine, *, force: bool = False) -> Artifa
         )
         report = QAReport()
         sanitize(result, ctx, report)
-        result.stat_captions = _clean_captions(result.stat_captions, GROUP_CAPTION_KEYS, report)
+        result.stat_captions = _clean_captions(result.stat_captions, GROUP_CAPTION_KEYS, report, _known_names(ctx))
         result.era_names = [e for e in result.era_names if 0 <= e.era_index < len(engine.stats.eras)]
         for field in ("headline", "year_in_one_sentence"):
-            if has_digits(getattr(result, field)):
+            if has_digits(getattr(result, field), _known_names(ctx)):
                 report.add(field, "WEAK_EVIDENCE", "Contains a number not computed by the app.", "python", "flagged")
         engine.progress.advance("Wrapped is ready")
         return (
@@ -163,7 +169,7 @@ async def ensure_individual_wrapped(
         )
         report = QAReport()
         sanitize(result, ctx, report)
-        result.stat_captions = _clean_captions(result.stat_captions, INDIVIDUAL_CAPTION_KEYS, report)
+        result.stat_captions = _clean_captions(result.stat_captions, INDIVIDUAL_CAPTION_KEYS, report, _known_names(ctx))
         engine.progress.advance("Wrapped is ready")
         return {"data": result.model_dump(), "qa": report.model_dump()}, meta.prompt_version, meta.model_id
 

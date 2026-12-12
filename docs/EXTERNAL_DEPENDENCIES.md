@@ -12,6 +12,11 @@
 | 8 | Gemini billing (paid tier) | Image generation (`gemini-3.1-flash-image` has no free tier); higher rate limits for large chats | 8 | **USER** (optional) | Enable billing on the AI Studio project | `scripts.verify_gemini --image` | AWAITING USER (optional) |
 | 9 | Hosting (backend + frontend) | Production deployment | 12 | USER | See docs/DEPLOYMENT.md | — | NOT STARTED (not required for local use) |
 
+## Free-tier limits (measured 2026-12-12)
+- `gemini-3.8-flash`: **20 requests/day** per project on the free tier (resets at midnight Pacific). A full analysis of one group chat needs more than that.
+- `gemini-3.5-flash-lite`: much higher allowance; a full run on a 1,900-message, 28-person chat (all group modules, two profiles, Ask) completed without hitting a limit. The owner's local config uses it for both tiers (`GEMINI_MODEL_ANALYSIS=gemini-3.5-flash-lite`).
+- The app reports a daily-limit error naming the model and the time until reset.
+
 ## Cost notes (Gemini paid tier prices as published Dec 2026)
 - `gemini-3.8-flash`: $0.75 / 1M input, $3.75 / 1M output (doubles from 1 Jan 2027). Free tier available with lower rate limits.
 - `gemini-3.5-flash-lite`: $0.30 / 1M input, $2.50 / 1M output. Free tier available.

@@ -110,3 +110,32 @@ def test_bm25_and_retrieval_with_context() -> None:
     msgs = retrieve(ctx, None, QueryExpansion(keywords=["khana", "food"]), "Did anyone eat?")
     ids = [m.id for m in msgs]
     assert "m10" in ids and "m7" in ids and "m13" in ids  # neighbours included
+
+
+def test_has_digits_ignores_known_names() -> None:
+    from app.pipeline.validation import has_digits
+
+    known = ("Group 37", "+91 98765 43210")
+    assert not has_digits("Group 37 survived another term", known)
+    assert not has_digits("+91 98765 43210 kept the polls coming", known)
+    assert has_digits("Group 37 sent 500 memes", known)
+    assert has_digits("Group 37 survived")
+
+
+def test_sanitize_turns_prose_refs_into_names_but_keeps_ref_fields() -> None:
+    from app.pipeline.validation import QAReport, sanitize
+    from app.schemas.ai import Award
+
+    ctx = ctx_for(30)
+    p1 = ctx.ref_of[participant_id_for("Asha")]
+    p2 = ctx.ref_of[participant_id_for("Bilal")]
+    award = Award(
+        title=f"{p1}'s trophy",
+        participant=p1,
+        reason=f"{p1} out-planned {p2} (Bilal) and PYL1002 never stood a chance",
+        message_ids=["m1"],
+    )
+    sanitize(award, ctx, QAReport())
+    assert award.participant == p1
+    assert award.title == "Asha's trophy"
+    assert award.reason == "Asha out-planned Bilal and PYL1002 never stood a chance"

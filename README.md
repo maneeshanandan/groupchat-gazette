@@ -32,7 +32,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the design.
 
 - Python ≥ 3.12
 - Node.js ≥ 20 and npm
-- A Google Gemini API key (free tier works for text analysis; artwork needs a billing-enabled project)
+- A Google Gemini API key (the free tier works with the lighter `gemini-3.5-flash-lite` model; artwork needs a billing-enabled project)
 
 ## Installation
 
@@ -55,7 +55,7 @@ All configuration is via environment variables in `backend/.env` (never committe
 | Variable | Required | Purpose |
 |---|---|---|
 | `DATA_ENCRYPTION_KEY` | yes | Encrypts chats, analyses and images at rest. Losing it makes stored data unreadable. |
-| `GEMINI_API_KEY` | for AI features | Create at <https://aistudio.google.com/apikey>. Without it uploads and statistics work and AI features report that they're not configured. |
+| `GEMINI_API_KEY` | for AI features | Create at <https://aistudio.google.com/apikey>. Without it uploads and statistics work and AI features report that they're not configured. **Free tier:** `gemini-3.8-flash` allows only about 20 requests/day — not enough for a full chat — so on the free tier set `GEMINI_MODEL_ANALYSIS=gemini-3.5-flash-lite`, or enable billing. |
 | `GEMINI_MODEL_*` | no | Override model ids. |
 | `RETENTION_HOURS` | no | Auto-delete chats after this many hours (default 72). |
 | `MAX_UPLOAD_MB` | no | Upload size limit (default 50). |

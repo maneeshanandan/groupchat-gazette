@@ -185,6 +185,7 @@ async def ensure_profile(
             PersonalityProfile,
             chat_id=engine.chat_id,
         )
+        sanitize(profile, engine.ctx, QAReport())
         filter_observation_ids(profile, {o.id for o in behaviour.observations})
         engine.progress.advance(f"{name}'s profile is ready")
         return {"data": profile.model_dump(), "config": config.model_dump()}, meta.prompt_version, meta.model_id
@@ -323,6 +324,7 @@ async def ensure_matches(
             raise PipelineError(
                 "invalid_output", "The character matching referenced characters outside the catalogue. Please retry."
             )
+        sanitize(result, engine.ctx, QAReport())
         filter_observation_ids(result, {o.id for o in behaviour.observations})
         engine.progress.advance(f"{name}'s character matches are ready")
         data = result.model_dump()

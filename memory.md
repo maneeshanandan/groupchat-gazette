@@ -12,6 +12,12 @@ Verified on 2026-12-12:
 - Headless-Chrome screenshots of every page with the test-only fake provider (run from a scratch script, never wired into the app): no console errors.
 - 30k-message synthetic chat through the full API: upload 0.4s, stats 1.6s; intelligence split into 31 chunks plus a hierarchical merge.
 
+## Real-output review (2026-12-12)
+- Local config: `GEMINI_MODEL_ANALYSIS=gemini-3.5-flash-lite`, because the free tier caps `gemini-3.8-flash` at 20 requests/day.
+- Reviewed real Gemini output on a synthetic Hinglish chat and on the owner's real export (28 people, 1,902 messages; outputs deleted after review). Results: English-only, all citations valid, the injection was ignored, off-topic questions answered "not in the chat", and QA removed political, disease and misattributed items.
+- Fixed from the review: a roast mocked a reaction to a friend's surgery (roast_v2/qa_review_v2); Wrapped captions were generic (wrapped_*_v2); roster refs ("P1") leaked into prose for phone-number names, and are now replaced with display names in `sanitize` (profiles and matches now sanitised too); the digit check flagged digits from the chat title and phone-number names.
+- Judgement call left to the owner: the default roast level "high" produces some edgy lines (e.g. "programmed on low self-esteem").
+
 ## Exact next steps
 1. The user analyses a real export in the UI. Review output quality and cost per chat (`/api/chats/{id}/usage`).
 2. Tune prompts based on real output, and bump prompt versions when meaning changes.

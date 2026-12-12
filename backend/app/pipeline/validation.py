@@ -59,8 +59,24 @@ class QAReport(BaseModel):
             self.items_flagged += 1
 
 
+_REF_WITH_NAME = re.compile(r"\bP(\d{1,3})\s*\(([^()]{1,60})\)")
+_REF_IN_TEXT = re.compile(r"\bP(\d{1,3})\b")
+_NON_PROSE_FIELDS = {"observation_ids", "stat_key", "category", "character_id", "status", "confidence"}
+
+
+def humanise_refs(text: str, ctx: ChatContext) -> str:
+    """Replace roster refs the model left in prose ("P3", "P4 (Sohom)") with display names."""
+
+    def name(m: re.Match[str]) -> str:
+        pid = ctx.resolve_ref(f"P{m.group(1)}")
+        return ctx.name_of[pid] if pid else m.group(0)
+
+    return _REF_IN_TEXT.sub(name, _REF_WITH_NAME.sub(name, text))
+
+
 def sanitize(obj: Any, ctx: ChatContext, report: QAReport) -> None:
-    """Recursively drop unknown message ids and participant refs from any AI output model (in place)."""
+    """Recursively drop unknown message ids and participant refs from any AI output model (in place),
+    and turn refs mentioned in prose into names."""
     if isinstance(obj, BaseModel):
         for name in type(obj).model_fields:
             value = getattr(obj, name)
@@ -91,6 +107,12 @@ def sanitize(obj: Any, ctx: ChatContext, report: QAReport) -> None:
                             setattr(obj, name, None)
                     else:
                         setattr(obj, name, ctx.ref_of[pid])
+            elif name in _NON_PROSE_FIELDS:
+                continue
+            elif isinstance(value, str):
+                setattr(obj, name, humanise_refs(value, ctx))
+            elif isinstance(value, list) and value and all(isinstance(v, str) for v in value):
+                setattr(obj, name, [humanise_refs(v, ctx) for v in value])
             else:
                 sanitize(value, ctx, report)
     elif isinstance(obj, list):
@@ -183,7 +205,11 @@ def sensitive_hit(text: str) -> str | None:
 _DIGIT = re.compile(r"\d")
 
 
-def has_digits(text: str) -> bool:
+def has_digits(text: str, ignore: tuple[str, ...] = ()) -> bool:
+    """Digits in narration, ignoring ones that belong to known names (chat title, phone-number participants)."""
+    for name in sorted(ignore, key=len, reverse=True):
+        if name:
+            text = text.replace(name, "")
     return bool(_DIGIT.search(text))
 
 
