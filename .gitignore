@@ -37,3 +37,6 @@ npm-debug.log*
 .idea/
 .vscode/
 .tools/
+
+# Owner's original project briefs (kept local)
+prompts/
