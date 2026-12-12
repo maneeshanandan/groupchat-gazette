@@ -4,6 +4,8 @@ import { createContext, useContext, useMemo, type ReactNode } from "react";
 
 import type { ChatSummary, Participant } from "@/lib/types";
 
+import { Skeleton } from "./ui";
+
 type ChatCtx = {
   chat: ChatSummary;
   byRef: Record<string, Participant>;
@@ -27,6 +29,31 @@ export function ChatProvider({ chat, reload, children }: { chat: ChatSummary; re
     };
   }, [chat, reload]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+type ChatState = { chat: ChatSummary | null; failed: boolean; reload: () => void };
+
+const StateCtx = createContext<ChatState | null>(null);
+
+export function ChatStateProvider({ value, children }: { value: ChatState; children: ReactNode }) {
+  return <StateCtx.Provider value={value}>{children}</StateCtx.Provider>;
+}
+
+export function ChatGate({ children }: { children: ReactNode }) {
+  const state = useContext(StateCtx);
+  if (!state) throw new Error("ChatGate must be used inside ChatStateProvider");
+  if (!state.chat) {
+    return state.failed ? null : (
+      <div className="mx-auto max-w-6xl px-5 py-10">
+        <Skeleton lines={4} />
+      </div>
+    );
+  }
+  return (
+    <ChatProvider chat={state.chat} reload={state.reload}>
+      {children}
+    </ChatProvider>
+  );
 }
 
 export function useChat(): ChatCtx {

@@ -1,5 +1,10 @@
+import { ChatGate } from "@/components/chat-context";
 import { LoreSection } from "@/components/sections/lore";
 
 export default function Page() {
-  return <LoreSection />;
+  return (
+    <ChatGate>
+      <LoreSection />
+    </ChatGate>
+  );
 }
