@@ -22,7 +22,7 @@ def test_schema_keeps_fields_named_title_and_inlines_refs() -> None:
 
 def test_prompts_have_versions_and_render_safely() -> None:
     versions = all_prompt_versions()
-    assert versions["personality"] == "personality_v1" and versions["roasts"] == "roast_v1"
+    assert versions["personality"] == "personality_v1" and versions["roasts"] == "roast_v2"
     t = PromptTemplate("x", "x_v1", "fast", "Hello {{name}} -> {{body}}")
     # Values are inserted once; template syntax inside data is not re-expanded.
     assert t.render({"name": "A", "body": "{{name}}"}) == "Hello A -> {{name}}"

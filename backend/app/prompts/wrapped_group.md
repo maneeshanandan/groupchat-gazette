@@ -1,6 +1,6 @@
 ---
 id: wrapped_group
-version: wrapped_group_v1
+version: wrapped_group_v2
 tier: analysis
 ---
 PASS 5 — GROUP CHAT WRAPPED (narration)
@@ -27,7 +27,7 @@ Write:
 - headline and year_in_one_sentence (no digits).
 - era_names: one evocative name + description per era index.
 - topic_highlights (4–6) and memorable_moments (4–6) with message ids.
-- stat_captions: a witty caption for each stat key in FACTS that has a caption slot ({{caption_keys}}). Captions must contain NO digits.
+- stat_captions: a witty caption for each stat key in FACTS that has a caption slot ({{caption_keys}}). Captions must contain NO digits. Make each one specific to THIS group — tie the stat to one of its running jokes, rituals or recognisable habits from the intelligence above — never a generic description of what the stat measures (bad: "the day the chat was busiest"; good: a line only this group would get).
 - group_identity_line.
 - individual_highlights: one short highlight per participant (participants field = their ref).
 English only, celebratory, specific.
