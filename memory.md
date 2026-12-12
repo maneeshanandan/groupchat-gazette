@@ -25,7 +25,7 @@ Verified on 2026-12-12:
 
 ## Architectural decisions (details in docs/ARCHITECTURE.md)
 - SQLite (WAL) with Fernet-encrypted blobs. One encrypted messages blob per chat. The raw upload is never written to disk.
-- Anonymous session cookie `ycu_session`; only its SHA-256 is stored as `owner_id`.
+- Anonymous session cookie `gg_session`; only its SHA-256 is stored as `owner_id`.
 - In-process asyncio job runner with persisted job rows. Interrupted jobs are marked failed on restart.
 - Next.js rewrites `/api/*` to the backend, keeping requests same-origin; `proxyTimeout` is 180s.
 - `LLMProvider` protocol → `GeminiProvider` (google-genai, `response_json_schema`). `AIClient` adds retries/backoff, schema repair, semantic-validation repair retry, a concurrency semaphore and usage accounting.

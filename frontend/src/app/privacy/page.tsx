@@ -1,4 +1,4 @@
-export const metadata = { title: "Privacy · Your Chat Universe" };
+export const metadata = { title: "Privacy · Groupchat Gazette" };
 
 export default function PrivacyPage() {
   return (

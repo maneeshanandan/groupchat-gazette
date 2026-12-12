@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-12 (rename)
+- Renamed the product from "Your Chat Universe" to **Groupchat Gazette** across the UI, API title, AI system prompt, docs and package names. The session cookie is now `gg_session`, so sessions from before the rename no longer see their chats; chats expire within 72 hours anyway.
+
 ## 2026-12-12 (review of real output)
 - Roster refs ("P1") the model left in prose are replaced with display names. This happened for participants whose names are phone numbers; profiles and character matches now pass through `sanitize` too.
 - Roasts and the QA reviewer exclude behaviour from sensitive moments even when the topic isn't named (roast_v2, qa_review_v2).

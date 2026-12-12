@@ -199,7 +199,7 @@ function UniverseView({ u, payload, universeKey }: { u: Universe; payload: Recor
       "",
       ...c.cast.map((m) => `${nameOfRef(m.participant)} — ${m.character_name}, ${m.role_label}`),
       "",
-      "Made with Your Chat Universe",
+      "Made with Groupchat Gazette",
     ].join("\n");
     await navigator.clipboard.writeText(text);
     setCopied(true);

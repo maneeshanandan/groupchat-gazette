@@ -8,7 +8,7 @@
 At the end of every run, update `memory.md`, `plan.md`, `CHANGELOG.md` and any doc whose behaviour you changed.
 
 ## Project
-"Your Chat Universe": upload a WhatsApp `.txt` export → deterministic stats + a six-pass Gemini pipeline producing evidence-backed people/group analysis, a fictional universe, Wrapped, Lore and grounded Q&A. Entertainment, not psychology.
+"Groupchat Gazette": upload a WhatsApp `.txt` export → deterministic stats + a six-pass Gemini pipeline producing evidence-backed people/group analysis, a fictional universe, Wrapped, Lore and grounded Q&A. Entertainment, not psychology.
 
 ## Repository layout
 ```

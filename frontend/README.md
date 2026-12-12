@@ -1,4 +1,4 @@
-# Your Chat Universe — frontend
+# Groupchat Gazette — frontend
 
 Next.js 16 (App Router) UI. See the [root README](../README.md) for setup and [AGENTS.md](../AGENTS.md) for conventions.
 

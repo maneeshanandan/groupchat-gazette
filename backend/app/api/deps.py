@@ -10,7 +10,7 @@ from fastapi import HTTPException, Request, Response
 from app.services.store import ChatRecord
 from app.state import AppState
 
-SESSION_COOKIE = "ycu_session"
+SESSION_COOKIE = "gg_session"
 SESSION_MAX_AGE = 60 * 60 * 24 * 30
 
 

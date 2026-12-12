@@ -1,4 +1,4 @@
-# Your Chat Universe
+# Groupchat Gazette
 
 Upload a WhatsApp chat export and get evidence-backed personality profiles, group dynamics, a Chat Wrapped, a lore archive, an "ask your chat" assistant — and your whole friend group recast as an anime, sitcom, fantasy kingdom, superhero universe, horror movie, school drama or a world you describe.
 

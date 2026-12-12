@@ -12,7 +12,7 @@ Environment (set in the host's secret manager, not a committed file):
 - `ENVIRONMENT=production`
 - `DATA_ENCRYPTION_KEY`: generate once (`python -m scripts.generate_key` or `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`) and back it up securely.
 - `GEMINI_API_KEY`: use a **paid-tier** project in production, so user chats aren't used for model improvement under free-tier terms, and to get higher rate limits.
-- `DATA_DIR=/var/lib/your-chat-universe` (persistent volume), `COOKIE_SECURE=true`, `ALLOWED_ORIGINS=https://your-domain`.
+- `DATA_DIR=/var/lib/groupchat-gazette` (persistent volume), `COOKIE_SECURE=true`, `ALLOWED_ORIGINS=https://your-domain`.
 - Optional: `RETENTION_HOURS`, `MAX_UPLOAD_MB`, `GEMINI_MAX_CONCURRENCY`.
 
 ## Frontend

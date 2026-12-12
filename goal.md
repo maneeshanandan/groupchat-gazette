@@ -1,4 +1,4 @@
-# goal.md — Product Requirements (Your Chat Universe)
+# goal.md — Product Requirements (Groupchat Gazette)
 
 Source of truth: `prompts/01-master-project-brief.md` (Prompt 1). Development process rules: `prompts/02-development-prompt.md` (Prompt 2).
 This file restates those requirements. **Do not silently remove or weaken any requirement.** If a requirement changes, record the change and reason in `CHANGELOG.md`.
@@ -7,7 +7,7 @@ This file restates those requirements. **Do not silently remove or weaken any re
 
 ## 1. Product vision
 
-Your Chat Universe is an AI-powered entertainment and conversation-intelligence platform. It turns an exported WhatsApp conversation into:
+Groupchat Gazette is an AI-powered entertainment and conversation-intelligence platform. It turns an exported WhatsApp conversation into:
 
 - detailed, evidence-backed personality profiles of each participant,
 - a group analysis,

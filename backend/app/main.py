@@ -77,7 +77,7 @@ def create_app(settings: Settings | None = None, provider: LLMProvider | None = 
         state.db.close()
 
     app = FastAPI(
-        title="Your Chat Universe API",
+        title="Groupchat Gazette API",
         version="0.1.0",
         lifespan=lifespan,
         docs_url="/api/docs" if settings.environment != "production" else None,

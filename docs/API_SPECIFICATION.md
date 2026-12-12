@@ -3,7 +3,7 @@
 Base path `/api`. In the browser, requests go through the Next.js rewrite, which keeps them same-origin. JSON everywhere except the upload (multipart) and image bytes.
 
 ## Conventions
-- **Session:** the first upload sets `ycu_session` (httpOnly, SameSite=Lax, 30 days, `Secure` when `COOKIE_SECURE=true`). Every `/chats/{id}` route returns `404 not_found` unless the chat belongs to the caller's session, so another session's chat is indistinguishable from a missing one.
+- **Session:** the first upload sets `gg_session` (httpOnly, SameSite=Lax, 30 days, `Secure` when `COOKIE_SECURE=true`). Every `/chats/{id}` route returns `404 not_found` unless the chat belongs to the caller's session, so another session's chat is indistinguishable from a missing one.
 - **Errors:** `{"error": {"code": "<snake_case>", "message": "<human text>"}}`. Validation errors are `422 invalid_request` with a `fields` list. Unexpected errors are `500 internal_error`, and no details are leaked.
 - `Cache-Control: no-store` on all `/api/chats*` responses. Security headers on all responses: `nosniff`, `no-referrer`, `X-Frame-Options: DENY`.
 - Long work runs as **jobs**: the start endpoint returns `202 {"job": …}`, then poll `GET /jobs/{id}`.

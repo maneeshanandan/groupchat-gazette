@@ -308,7 +308,7 @@ function Roasts({ pid, name, config }: { pid: string; name: string; config: Anal
                 variant="secondary"
                 size="sm"
                 className="mt-4"
-                onClick={() => copy(`Roasting ${name} (Your Chat Universe):\n\n${a.data.roasts.map((r) => `• ${r.roast}`).join("\n")}`)}
+                onClick={() => copy(`Roasting ${name} (Groupchat Gazette):\n\n${a.data.roasts.map((r) => `• ${r.roast}`).join("\n")}`)}
               >
                 {copied ? "Copied" : "Copy roasts to share"}
               </Button>
