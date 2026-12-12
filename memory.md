@@ -25,6 +25,15 @@ Verified on 2026-12-12:
 - Hosting stays Mac-only (owner's decision): they declined a $5/mo Cloudflare plan and a free VM. A Cloudflare Workers Builds project linked to the GitHub repo fails to build; advised deleting it or disconnecting Git.
 - No domain yet. Upgrade path: a domain on Cloudflare, a named tunnel and Cloudflare Access. Fully-Cloudflare hosting would need D1/R2 because container disk is ephemeral.
 
+## Homepage design (2026-12-12)
+- Risograph editorial style, based on the owner's references (Belle Duffner portfolio, Woset, Papyrcuts poster). Colour appears only as off-register plates behind black line work: riso blue, the vermilion accent and riso yellow.
+- Owner's rule: no decorative doodles or characters on the upload screen. Characters belong to the homepage/example sections only. Every glyph must illustrate a product fact.
+- Type system (owner asked for Making Software–inspired typography): serif = read (Source Serif 4), mono = measured/clicked (IBM Plex Mono; `.tabular` and `.label-mono` set it), Doto dot matrix = masthead only. It applies across the whole app.
+- Figures: `Figure` + drawings in `components/glyphs.tsx`. Lines use currentColor and carry pathLength=1 for the draw-in. Plates are offset via CSS (`[data-plate]`). `AnalysisPanel` takes `figure={{ caption, drawing }}` for its empty state. Keep figures limited to contextual spots.
+- The upload card is printer paper (`.feedpaper`), with no offset plate (owner disliked the blue "border").
+- Colour meanings: evidence UI stays colourless (owner asked); each person keeps one plate colour via `AVATAR_ORDER` (irregular, no repeats in a 3-column grid); yellow = awards and fiction props. Group page has a measured reply map (`ReplyMap`, from `stats.interactions`). Measured values are mono; names and prose are serif. `DrawOnView` plays the draw-in for a group of glyphs.
+- To review result pages without Gemini: a scratch script runs `create_app(make_settings(tmp), provider=FakeProvider())` on another port, plus `BACKEND_URL=... npm run build && next start` on another port. Rebuild normally afterwards.
+
 ## Exact next steps
 1. The user analyses a real export in the UI. Review output quality and cost per chat (`/api/chats/{id}/usage`).
 2. Tune prompts based on real output, and bump prompt versions when meaning changes.
@@ -40,6 +49,7 @@ Verified on 2026-12-12:
 - Ask AI: BM25 + Gemini query expansion (Hinglish/Devanagari variants) + topic evidence from intelligence + ±3 neighbouring messages, within an 18k-token budget.
 
 ## Technical discoveries
+- Tailwind 4: unlayered CSS in globals.css beats utility classes. Put element resets (e.g. `button { font: inherit }`) in `@layer base`.
 - `to_json_schema` must strip metadata `title`/`default` but **not** properties named `title`. A regression test covers this.
 - Starting jobs from a sync FastAPI endpoint runs it in the threadpool (no event loop), so job-starting endpoints are `async def`.
 - Next 16 with cacheComponents: `useParams`/`useSearchParams` need a `<Suspense>` boundary. Run `npx next typegen` to get `LayoutProps` types.

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode, type CSSProperties } from "react";
 
 import type { ChatSummary, Participant } from "@/lib/types";
 
@@ -72,17 +72,32 @@ export function initials(name: string) {
   return (letters || name.slice(0, 1) || "?").slice(0, 2).toUpperCase();
 }
 
-const AVATAR_TINTS = ["#e9d8c4", "#d9e2d3", "#dcd6ea", "#f0d5cc", "#d3e0e6", "#ece0b8", "#e6d3df", "#d6dccb"];
+/** Riso plate colours. Each person keeps one colour everywhere, chosen by roster position. */
+const AVATAR_PLATES = ["var(--riso-blue)", "var(--accent)", "var(--riso-yellow)"];
+/**
+ * An irregular order in which no two neighbours share a colour along a row or down a column of the
+ * three-column people grid, so the colours look scattered rather than striped.
+ */
+const AVATAR_ORDER = [0, 1, 2, 1, 0, 1, 0, 2, 0, 2, 0, 1];
 
 export function Avatar({ participant, size = 36 }: { participant: Participant; size?: number }) {
   const n = Number(participant.ref.slice(1)) - 1;
   return (
     <span
       aria-hidden
-      className="inline-flex shrink-0 items-center justify-center rounded-full font-medium text-ink"
-      style={{ width: size, height: size, background: AVATAR_TINTS[n % AVATAR_TINTS.length], fontSize: size * 0.36 }}
+      className="avatar relative inline-flex shrink-0"
+      style={{ width: size, height: size, "--plate-off": `${Math.max(2, Math.round(size * 0.08))}px` } as CSSProperties}
     >
-      {initials(participant.name)}
+      <span
+        className="avatar-plate absolute inset-0 rounded-full"
+        style={{ background: AVATAR_PLATES[AVATAR_ORDER[n % AVATAR_ORDER.length]] }}
+      />
+      <span
+        className="relative inline-flex h-full w-full items-center justify-center rounded-full border-[1.25px] border-ink bg-paper font-display text-ink"
+        style={{ fontSize: size * 0.4 }}
+      >
+        {initials(participant.name)}
+      </span>
     </span>
   );
 }

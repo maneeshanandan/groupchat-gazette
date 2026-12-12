@@ -54,7 +54,7 @@ export function AccessGate() {
       className="fixed inset-0 z-50 flex items-center justify-center bg-paper/95 px-5 backdrop-blur-sm"
     >
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-line bg-card p-7 shadow-sm">
-        <p className="text-xs uppercase tracking-[0.14em] text-muted">Private edition</p>
+        <p className="label-mono text-muted">Private edition</p>
         <h1 id="access-title" className="mt-1 font-display text-3xl">
           Groupchat Gazette
         </h1>

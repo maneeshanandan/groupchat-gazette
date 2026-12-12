@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Doto, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 
 import { AccessGate } from "@/components/access-gate";
 
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-geist", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const display = Instrument_Serif({ variable: "--font-serif-display", subsets: ["latin"], weight: "400" });
+// Three voices: a text serif for everything read, a mono for everything measured or clicked,
+// and a dot-matrix face for the masthead only.
+const serif = Source_Serif_4({ variable: "--font-text-serif", subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"] });
+const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500"] });
+const masthead = Doto({ variable: "--font-doto-mark", subsets: ["latin"], axes: ["ROND"], weight: "variable" });
 
 export const metadata: Metadata = {
   title: "Groupchat Gazette",
@@ -19,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${serif.variable} ${mono.variable} ${masthead.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
@@ -30,9 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <header className="border-b border-line">
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
             <Link href="/" className="flex items-baseline gap-2" aria-label="Groupchat Gazette — home">
-              <span className="font-display text-2xl leading-none">Groupchat Gazette</span>
+              <span className="masthead text-[27px] leading-none">Groupchat Gazette</span>
             </Link>
-            <nav className="flex items-center gap-5 text-sm text-ink-2">
+            <nav className="flex items-center gap-5 font-mono text-[13px] text-ink-2">
               <Link href="/" className="hover:text-ink">
                 My chats
               </Link>
@@ -45,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="flex-1">
           {children}
         </main>
-        <footer className="border-t border-line py-6 text-xs text-muted">
+        <footer className="border-t border-line py-6 font-mono text-[11px] leading-relaxed text-muted">
           <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5">
             <span>Entertainment, not psychology. Reports describe chat behaviour only — never a whole person.</span>
             <span>Your chats are encrypted at rest and deleted automatically.</span>

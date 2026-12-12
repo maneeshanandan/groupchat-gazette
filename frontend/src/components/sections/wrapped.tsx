@@ -10,6 +10,7 @@ import { DEFAULT_CONFIG, type ChatStats, type GroupWrapped, type IndividualWrapp
 import { ColumnChart } from "../charts";
 import { useChat } from "../chat-context";
 import { EvidenceButton } from "../evidence";
+import { ParcelDrawing } from "../glyphs";
 import { AnalysisPanel } from "../generate";
 import { KindTag, Segmented, Select, Skeleton, formatDate, formatNumber, hourLabel, count } from "../ui";
 
@@ -25,9 +26,9 @@ function Slide({ kicker, big, sub, note, tone = "paper" }: { kicker: string; big
   };
   return (
     <div className={`flex min-h-56 flex-col justify-between rounded-2xl p-6 ${tones[tone]}`}>
-      <p className="text-xs uppercase tracking-[0.16em] opacity-70">{kicker}</p>
+      <p className="label-mono opacity-70">{kicker}</p>
       <div className="mt-6">
-        <div className="text-5xl font-semibold leading-none tracking-tight">{big}</div>
+        <div className="font-mono text-[44px] font-medium leading-none tracking-[-0.05em]">{big}</div>
         {sub && <div className="mt-3 text-sm opacity-80">{sub}</div>}
       </div>
       {note && <p className="mt-5 font-display text-xl italic leading-snug">{note}</p>}
@@ -45,7 +46,7 @@ function GroupWrappedView({ w, facts, stats }: { w: GroupWrapped; facts: Record<
   return (
     <div className="space-y-14">
       <header className="rounded-3xl bg-ink px-6 py-12 text-paper sm:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-paper/60">
+        <p className="label-mono text-paper/60">
           Chat Wrapped · {formatDate(stats.first_message_at, { month: "short", year: "numeric" })} – {formatDate(stats.last_message_at, { month: "short", year: "numeric" })}
         </p>
         <h2 className="mt-4 max-w-3xl font-display text-5xl leading-[1.02] sm:text-6xl">{w.headline}</h2>
@@ -64,9 +65,9 @@ function GroupWrappedView({ w, facts, stats }: { w: GroupWrapped; facts: Record<
           <Slide kicker="Longest streak" big={count(stats.longest_streak_days, "day")} sub="in a row without silence" note={caption(w.stat_captions, "longest_streak")} />
           <Slide kicker="Emoji of the year" big={stats.top_emojis[0]?.key ?? "—"} sub={stats.top_emojis[0] ? `used ${count(stats.top_emojis[0].count, "time")}` : "no emojis at all"} note={caption(w.stat_captions, "top_emoji")} />
           <Slide kicker="Phrase of the year" big={stats.top_phrases[0] ? <span className="font-display text-4xl font-normal">“{stats.top_phrases[0].phrase}”</span> : <span className="font-display text-3xl font-normal">No repeat phrase</span>} sub={stats.top_phrases[0] ? `${count(stats.top_phrases[0].count, "time")}` : undefined} note={caption(w.stat_captions, "top_phrase")} />
-          {active && <Slide kicker="Most messages" big={nameOfRef(active.participant)} sub={`${count(active.messages, "message")}`} note={caption(w.stat_captions, "most_active")} />}
-          {night && <Slide tone="ink" kicker="Night owl" big={nameOfRef(night.participant)} sub={`${count(night.messages_after_midnight, "message")} between midnight and 5am`} note={caption(w.stat_captions, "night_owl")} />}
-          {starter && <Slide kicker="Conversation starter" big={nameOfRef(starter.participant)} sub={`opened ${count(starter.starts, "conversation")}`} note={caption(w.stat_captions, "conversation_starter")} />}
+          {active && <Slide kicker="Most messages" big={<span className="font-display text-[44px] font-normal tracking-[-0.02em]">{nameOfRef(active.participant)}</span>} sub={`${count(active.messages, "message")}`} note={caption(w.stat_captions, "most_active")} />}
+          {night && <Slide tone="ink" kicker="Night owl" big={<span className="font-display text-[44px] font-normal tracking-[-0.02em]">{nameOfRef(night.participant)}</span>} sub={`${count(night.messages_after_midnight, "message")} between midnight and 5am`} note={caption(w.stat_captions, "night_owl")} />}
+          {starter && <Slide kicker="Conversation starter" big={<span className="font-display text-[44px] font-normal tracking-[-0.02em]">{nameOfRef(starter.participant)}</span>} sub={`opened ${count(starter.starts, "conversation")}`} note={caption(w.stat_captions, "conversation_starter")} />}
         </div>
         <p className="mt-3 text-xs text-muted">Every number here is counted by code from your messages. The captions are AI-written.</p>
       </section>
@@ -157,7 +158,7 @@ function IndividualWrappedView({ w, pid, stats }: { w: IndividualWrapped; pid: s
   return (
     <div className="space-y-10">
       <header className="rounded-3xl bg-ink px-6 py-10 text-paper sm:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] text-paper/60">{p.name}&apos;s Wrapped</p>
+        <p className="label-mono text-paper/60">{p.name}&apos;s Wrapped</p>
         <h2 className="mt-3 max-w-3xl font-display text-5xl leading-[1.02]">{w.headline}</h2>
         <p className="mt-4 max-w-2xl text-lg text-paper/80">{w.one_sentence}</p>
       </header>
@@ -202,6 +203,7 @@ function IndividualWrapped({ stats, initial }: { stats: ChatStats; initial: stri
       </div>
       <AnalysisPanel
         analysis={analysis}
+        figure={{ caption: "Their year", drawing: <ParcelDrawing /> }}
         title={`Wrap ${person?.name}'s year`}
         description="Uses their personality profile (created first if needed) plus their measured stats."
         cta="Create their Wrapped"
@@ -224,7 +226,7 @@ export function WrappedSection() {
     <div className="mx-auto max-w-6xl px-5 py-10">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs uppercase tracking-[0.14em] text-muted">Module D</p>
+          <p className="label-mono text-muted">Module D</p>
           <h2 className="font-display text-4xl">Chat Wrapped</h2>
         </div>
         <Segmented
@@ -242,6 +244,7 @@ export function WrappedSection() {
       ) : mode === "group" ? (
         <AnalysisPanel
           analysis={group}
+          figure={{ caption: "The year", drawing: <ParcelDrawing /> }}
           title="Wrap up the chat"
           description="Numbers are counted by code; the AI only writes the story around them."
           cta="Create Group Wrapped"

@@ -1,5 +1,6 @@
 "use client";
 
+import { EvidenceMark } from "./glyphs";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { ApiError, api } from "@/lib/api";
@@ -34,16 +35,14 @@ export function EvidenceButton({ ids, title, dark }: { ids: string[] | undefined
       type="button"
       onClick={() => show(title, ids)}
       className={cx(
-        "inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 text-xs transition-colors",
+        "inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 font-mono text-[11.5px] transition-colors",
         dark
           ? "border-screen-line text-screen-muted hover:border-screen-muted hover:text-screen-ink"
           : "border-line text-ink-2 hover:border-ink/40 hover:text-ink",
       )}
       aria-label={`Show ${ids.length} supporting message${ids.length === 1 ? "" : "s"} for: ${title}`}
     >
-      <svg width="11" height="11" viewBox="0 0 16 16" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.6">
-        <path d="M2 3.5h12v7H6l-3.5 3v-3H2z" strokeLinejoin="round" />
-      </svg>
+      <EvidenceMark className="h-3.5 w-3.5" />
       {ids.length} {ids.length === 1 ? "message" : "messages"}
     </button>
   );
@@ -52,7 +51,7 @@ export function EvidenceButton({ ids, title, dark }: { ids: string[] | undefined
 function MessageRow({ m, highlight }: { m: Message; highlight?: boolean }) {
   const ts = new Date(m.timestamp);
   return (
-    <li className={cx("rounded-lg px-3 py-2.5", highlight ? "bg-accent-soft/60" : "")}>
+    <li className={cx("rounded-lg px-3 py-2.5", highlight && "bg-paper-2 shadow-[inset_2px_0_0_var(--ink)]")}>
       <div className="mb-0.5 flex items-baseline justify-between gap-3 text-xs text-muted">
         <span className="font-medium text-ink-2">{m.is_system ? "System notice" : m.sender_name}</span>
         <time dateTime={m.timestamp} className="tabular shrink-0">
@@ -65,7 +64,11 @@ function MessageRow({ m, highlight }: { m: Message; highlight?: boolean }) {
           m.text
         ) : (
           <span className="italic text-muted">
-            {m.type === "media" ? `Attachment${m.media_kind ? ` (${m.media_kind})` : ""}` : m.type === "deleted" ? "Deleted message" : m.type}
+            {m.type === "media"
+              ? `Attachment${m.media_kind ? ` (${m.media_kind})` : ""}`
+              : m.type === "deleted"
+                ? "Deleted message"
+                : m.type}
             {m.text ? ` — ${m.text}` : ""}
           </span>
         )}
@@ -109,7 +112,7 @@ function EvidenceDrawer({ chatId, title, ids, onClose }: { chatId: string; title
       <aside className="relative flex h-full w-full max-w-md flex-col bg-paper shadow-2xl">
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">Evidence from your chat</p>
+            <p className="label-mono text-muted">Evidence from your chat</p>
             <h2 id="evidence-title" className="mt-1 font-display text-xl leading-snug">
               {title}
             </h2>

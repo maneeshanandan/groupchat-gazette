@@ -52,14 +52,14 @@ export function ChatShell({ children }: { children: ReactNode }) {
             <div className="mx-auto max-w-6xl px-5 pt-7">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="min-w-0">
-                  <h1 className="truncate font-display text-4xl leading-tight">{chat.title}</h1>
+                  <h1 className="truncate font-display text-[40px] leading-tight">{chat.title}</h1>
                   <p className="tabular mt-1 text-sm text-muted">
                     {chat.chat_type === "group" ? "Group chat" : "Direct chat"} · {chat.participant_count} people ·{" "}
                     {count(chat.message_count, "message")} · {formatDate(chat.first_message_at)} –{" "}
                     {formatDate(chat.last_message_at)}
                   </p>
                 </div>
-                <div className="flex items-center gap-3 text-xs text-muted">
+                <div className="flex items-center gap-3 font-mono text-[11.5px] text-muted">
                   <span>Auto-deletes {formatDate(chat.expires_at)}</span>
                   <Button size="sm" variant="danger" loading={deleting} onClick={remove}>
                     Delete chat
@@ -76,7 +76,7 @@ export function ChatShell({ children }: { children: ReactNode }) {
                       href={href}
                       aria-current={active ? "page" : undefined}
                       className={cx(
-                        "whitespace-nowrap border-b-2 px-3 pb-3 pt-1 text-sm transition-colors",
+                        "whitespace-nowrap border-b-2 px-3 pb-3 pt-1 font-mono text-[13px] transition-colors",
                         active ? "border-ink font-medium text-ink" : "border-transparent text-muted hover:text-ink",
                       )}
                     >

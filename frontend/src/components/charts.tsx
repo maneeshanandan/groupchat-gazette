@@ -25,17 +25,17 @@ function ChartFrame({
     <figure className="min-w-0">
       <div className="mb-3 flex items-baseline justify-between gap-3">
         <figcaption>
-          <span className="font-medium">{title}</span>
+          <span className="text-[17px] font-semibold">{title}</span>
           {subtitle && <span className="block text-xs text-muted">{subtitle}</span>}
         </figcaption>
-        <button className="shrink-0 text-xs text-muted hover:text-ink hover:underline" onClick={() => setAsTable((t) => !t)}>
+        <button className="shrink-0 font-mono text-[11.5px] text-muted hover:text-ink hover:underline" onClick={() => setAsTable((t) => !t)}>
           {asTable ? "Show chart" : "Show table"}
         </button>
       </div>
       {asTable ? (
         <div className="max-h-72 overflow-auto rounded-lg border border-line">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-paper-2 text-left text-xs text-muted">
+            <thead className="label-mono sticky top-0 bg-paper-2 text-left text-muted">
               <tr>
                 {table.head.map((h) => (
                   <th key={h} className="px-3 py-1.5 font-medium">
@@ -88,7 +88,7 @@ export function ColumnChart({
         {/* recessive grid */}
         {ticks.map((t) => (
           <div key={t} className="absolute left-8 right-0 border-t border-line/70" style={{ bottom: 22 + (t / max) * height }}>
-            <span className="tabular absolute -left-8 -top-2 w-7 text-right text-[10px] text-muted">{t >= 1000 ? `${Math.round(t / 100) / 10}k` : t}</span>
+            <span className="tabular absolute -left-8 -top-2 w-7 text-right font-mono text-[10px] text-muted">{t >= 1000 ? `${Math.round(t / 100) / 10}k` : t}</span>
           </div>
         ))}
         <div className="absolute bottom-[22px] left-8 right-0 flex items-end gap-[2px]" style={{ height }} onMouseLeave={() => setHover(null)}>
@@ -109,7 +109,7 @@ export function ColumnChart({
             </button>
           ))}
         </div>
-        <div className="absolute bottom-0 left-8 right-0 flex gap-[2px] text-[10px] text-muted">
+        <div className="absolute bottom-0 left-8 right-0 flex gap-[2px] font-mono text-[10px] text-muted">
           {data.map((d, i) => (
             <span key={i} className="flex min-w-0 flex-1 justify-center overflow-visible whitespace-nowrap">
               {d.tick ?? ""}
@@ -148,7 +148,7 @@ export function Heatmap({ title, subtitle, grid }: { title: string; subtitle?: s
         <div className="grid min-w-[520px] gap-[2px]" style={{ gridTemplateColumns: "34px repeat(24, minmax(0, 1fr))" }}>
           {grid.map((row, d) => (
             <div key={d} className="contents">
-              <span className="pr-1 text-right text-[10px] leading-[18px] text-muted">{DAYS[d]}</span>
+              <span className="pr-1 text-right font-mono text-[10px] leading-[18px] text-muted">{DAYS[d]}</span>
               {row.map((v, h) => (
                 <button
                   key={h}
@@ -164,7 +164,7 @@ export function Heatmap({ title, subtitle, grid }: { title: string; subtitle?: s
           ))}
           <span />
           {Array.from({ length: 24 }, (_, h) => (
-            <span key={h} className="text-center text-[10px] text-muted">
+            <span key={h} className="text-center font-mono text-[10px] text-muted">
               {h % 6 === 0 ? `${h}h` : ""}
             </span>
           ))}

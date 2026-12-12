@@ -2,13 +2,18 @@
 
 /*
   Design tokens — "editorial paper" system.
-  Warm paper surface, ink text, a single vermilion accent. Display serif for headlines only;
-  every number and UI label uses the sans. Universe pages switch to the dark "screen" surface.
+  Warm paper surface, ink text, a single vermilion accent. Universe pages switch to the dark "screen" surface.
+  Type has three voices with one job each:
+    - Source Serif 4 (optical sizes) for everything read: prose, headlines, AI-written text.
+    - IBM Plex Mono for everything measured or clicked: numbers, dates, labels, buttons, navigation.
+    - Doto (dot matrix) for the masthead only.
+  Risograph inks (blue, the vermilion accent, yellow) appear only as flat colour plates printed
+  slightly off-register behind black line work: the file card, feature glyphs, step numerals.
 */
 :root {
-  --paper: #f5f1ea;
-  --paper-2: #ece6dc;
-  --card: #fbf9f5;
+  --paper: #f3f1ec;
+  --paper-2: #e9e5dd;
+  --card: #fbfaf7;
   --ink: #1a1714;
   --ink-2: #4a443d;
   --muted: #6e665c;
@@ -16,6 +21,9 @@
   --accent: #c8412b;
   --accent-ink: #9e2f1d;
   --accent-soft: #f6dcd3;
+  --riso-blue: #3f5bd3;
+  --riso-blue-soft: #e3e7f8;
+  --riso-yellow: #efc443;
   --good: #1f7a3a;
   --warn: #8a5a00;
   --bad: #b42318;
@@ -46,6 +54,9 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-riso-blue: var(--riso-blue);
+  --color-riso-blue-soft: var(--riso-blue-soft);
+  --color-riso-yellow: var(--riso-yellow);
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
@@ -54,9 +65,10 @@
   --color-screen-line: var(--screen-line);
   --color-screen-ink: var(--screen-ink);
   --color-screen-muted: var(--screen-muted);
-  --font-sans: var(--font-geist);
-  --font-display: var(--font-serif-display);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-text-serif);
+  --font-serif: var(--font-text-serif);
+  --font-display: var(--font-text-serif);
+  --font-mono: var(--font-plex-mono);
 }
 
 html {
@@ -66,8 +78,19 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv11";
+  font-family: var(--font-text-serif), ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
+  font-size: 16px;
+}
+
+/* Form controls don't inherit the page font by default. In the base layer so utilities still win. */
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 }
 
 ::selection {
@@ -81,13 +104,47 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-serif-display), ui-serif, Georgia, serif;
+  font-family: var(--font-text-serif), ui-serif, Georgia, serif;
+  font-optical-sizing: auto;
   font-weight: 400;
+  letter-spacing: -0.018em;
+}
+
+/* Anything calculated from the chat is set in the mono "measured" voice. */
+.tabular {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
 
-.tabular {
-  font-variant-numeric: tabular-nums;
+.font-mono {
+  letter-spacing: -0.01em;
+}
+
+/* Small annotation labels (section kickers, field names, figure captions). */
+.label-mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.masthead {
+  font-family: var(--font-doto-mark), ui-monospace, monospace;
+  font-weight: 800;
+  font-variation-settings: "ROND" 100;
+  letter-spacing: -0.02em;
+}
+
+/* A dot-matrix rule: the masthead's dots, used to open major sections. */
+.rule-dots {
+  height: 4px;
+  background-image: radial-gradient(circle, var(--ink) 1.1px, transparent 1.4px);
+  background-size: 6px 4px;
+  background-position: 0 50%;
+  opacity: 0.55;
 }
 
 .prose-report p + p {
@@ -100,6 +157,16 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .feedpaper[data-state="drag"] .feedpaper-holes,
+  .feedpaper[data-state="drag"] .feedpaper-body,
+  .dotbar-fill::after {
+    animation: none !important;
+  }
+
+  [data-figure] * {
+    animation-delay: 0ms !important;
   }
 }
 
@@ -124,4 +191,285 @@ body {
   );
   background-size: 28px 28px;
   animation: progress-stripes 1s linear infinite;
+}
+
+/*
+  The upload card is continuous printer paper: sprocket-hole strips on both edges, perforations, faint
+  paper bands. It answers the user: the holes advance a notch on hover or focus, feed continuously
+  while a file is dragged over, and the chosen file's name prints in.
+*/
+.feedpaper {
+  --hole-step: 22px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 26px;
+  border-radius: 6px;
+  background-color: var(--card);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent),
+    0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent),
+    0 10px 24px -18px color-mix(in srgb, var(--ink) 45%, transparent);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.feedpaper-holes {
+  background-image: radial-gradient(
+    circle at center,
+    var(--paper) 0 4.2px,
+    color-mix(in srgb, var(--ink) 30%, transparent) 4.4px 5px,
+    transparent 5.3px
+  );
+  background-size: 26px var(--hole-step);
+  background-repeat: repeat-y;
+  background-position: 0 6px;
+  transition: background-position 260ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.feedpaper-holes:first-child {
+  border-right: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.feedpaper-holes:last-child {
+  border-left: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+/* While a file is dragged over, faint line-printer bands appear and feed past with the holes. */
+.feedpaper[data-state="drag"] .feedpaper-body {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 44px,
+    color-mix(in srgb, var(--riso-blue) 7%, transparent) 44px 88px
+  );
+}
+
+.feedpaper:hover .feedpaper-holes,
+.feedpaper:focus-within .feedpaper-holes {
+  background-position: 0 calc(6px + var(--hole-step) / 2);
+}
+
+.feedpaper[data-state="drag"] {
+  background-color: color-mix(in srgb, var(--riso-blue) 7%, var(--card));
+  box-shadow:
+    0 0 0 1.5px var(--riso-blue),
+    0 14px 28px -18px color-mix(in srgb, var(--riso-blue) 70%, transparent);
+}
+
+.feedpaper[data-state="drag"] .feedpaper-holes {
+  animation: paper-feed 420ms linear infinite;
+}
+
+.feedpaper[data-state="drag"] .feedpaper-body {
+  animation: paper-bands 840ms linear infinite;
+}
+
+@keyframes paper-feed {
+  from {
+    background-position: 0 6px;
+  }
+  to {
+    background-position: 0 calc(6px + var(--hole-step));
+  }
+}
+
+@keyframes paper-bands {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 88px;
+  }
+}
+
+/* The chosen file name prints in, character by character. */
+.print-in {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+  vertical-align: bottom;
+  animation: print-in 700ms steps(var(--chars, 24), end) both;
+}
+
+@keyframes print-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/*
+  Figures: monoline drawings with a riso colour plate. When a figure comes into view its lines draw in,
+  then the plate slides into its off-register position. Strokes carry pathLength="1".
+*/
+.fig-frame {
+  position: relative;
+  border: 1px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 4px;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 13%, transparent) 0.7px, transparent 1px);
+  background-size: 12px 12px;
+  background-position: 6px 6px;
+}
+
+.fig-dark .fig-frame,
+.fig-frame.fig-dark {
+  border-color: color-mix(in srgb, var(--screen-ink) 22%, transparent);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--screen-ink) 14%, transparent) 0.7px, transparent 1px);
+}
+
+.fig-frame svg [data-stroke] {
+  stroke-width: 0.95;
+}
+
+[data-plate] {
+  transform: translate(var(--plate-x, 1.6px), var(--plate-y, 1.6px));
+}
+
+[data-figure][data-inview="false"] [data-stroke] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+[data-figure][data-inview="false"] [data-plate],
+[data-figure][data-inview="false"] [data-ink] {
+  opacity: 0;
+}
+
+[data-figure][data-inview="true"] [data-stroke] {
+  stroke-dasharray: 1;
+  animation: draw-line 900ms cubic-bezier(0.55, 0.1, 0.3, 1) both;
+  animation-delay: calc(var(--fig-delay, 0ms) + var(--i, 0) * 70ms);
+}
+
+[data-figure][data-inview="true"] .fig-frame svg [data-stroke] {
+  stroke-width: 0.95;
+}
+
+[data-plate] {
+  animation: plate-in 520ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  animation-delay: calc(var(--fig-delay, 0ms) + 650ms);
+}
+
+[data-figure][data-inview="true"] [data-ink] {
+  animation: fade-in 400ms ease both;
+  animation-delay: calc(var(--fig-delay, 0ms) + 700ms);
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate(var(--plate-x, 1.6px), var(--plate-y, 1.6px));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Person monogram: paper disc with the person's riso plate offset behind it. */
+.avatar-plate {
+  transform: translate(var(--plate-off), var(--plate-off));
+  transition: transform 220ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+.group:hover .avatar-plate,
+.group:focus-visible .avatar-plate {
+  transform: translate(calc(var(--plate-off) * 1.8), calc(var(--plate-off) * 1.8));
+}
+
+/*
+  Job progress as a dot-matrix print line: faint dots for the whole run, ink dots for the real
+  progress so far, and a blinking riso-blue print head at the edge.
+*/
+.dotbar {
+  position: relative;
+  height: 8px;
+  background-image: radial-gradient(circle, color-mix(in srgb, currentColor 22%, transparent) 1.5px, transparent 1.9px);
+  background-size: 8px 8px;
+}
+
+.dotbar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background-image: radial-gradient(circle, currentColor 1.9px, transparent 2.3px);
+  background-size: 8px 8px;
+  transition: width 600ms steps(6, end);
+}
+
+.dotbar-fill::after {
+  content: "";
+  position: absolute;
+  right: -10px;
+  top: -2px;
+  width: 6px;
+  height: 12px;
+  border-radius: 1px;
+  background: var(--riso-blue);
+  animation: print-head 900ms steps(2, jump-none) infinite;
+}
+
+@keyframes print-head {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.25;
+  }
+}
+
+/* A vertical dot-matrix rule (lore timeline) that prints downward when it comes into view. */
+.rule-dots-v {
+  width: 4px;
+  background-image: radial-gradient(circle, var(--ink) 1.1px, transparent 1.4px);
+  background-size: 4px 6px;
+  opacity: 0.5;
+}
+
+[data-figure][data-inview="false"] .rule-dots-v {
+  clip-path: inset(0 0 100% 0);
+}
+
+[data-figure][data-inview="true"] .rule-dots-v {
+  animation: print-down 1400ms cubic-bezier(0.5, 0, 0.3, 1) both;
+}
+
+@keyframes print-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Film-strip edge for episode cards, the same sprocket language as the upload paper. */
+.filmstrip-edge {
+  background-image: radial-gradient(
+    circle at center,
+    var(--screen) 0 3px,
+    color-mix(in srgb, var(--screen-ink) 35%, transparent) 3.2px 3.8px,
+    transparent 4px
+  );
+  background-size: 14px 16px;
+  background-repeat: repeat-y;
+  background-position: 0 6px;
 }

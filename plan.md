@@ -20,6 +20,9 @@ The owner asked for the whole product end to end in one run, with no per-phase a
 | 12 | Integration & readiness | End-to-end, security, large chats, docs | Smoke tests, 30k-message run, security review, docs | All automated checks green; real Gemini verified | all, **Gemini key** | COMPLETED (real Gemini verified on a synthetic chat; prompt tuning on real exports ongoing) |
 
 | 13 | Hosting | Make the app reachable by friends from the owner's Mac | `scripts/host.sh`, Cloudflare Quick Tunnel, access-code gate, optional public mode with caps | Public link works; API locked without the code; verified through the tunnel | Owner's Mac on | COMPLETED (2026-12-12) |
+| 16 | Inner-page graphics | Monograms, evidence marks, print-line progress, lore timeline, awards, film-strip episodes, world glyphs | `glyphs.tsx`, `chat-context.tsx`, `evidence.tsx`, `generate.tsx`, sections | tsc, eslint and build clean; every result page screenshotted with the test-only fake provider in a scratch preview | — | COMPLETED (2026-12-12) |
+| 15 | Typography and figures | One type system across the app; contextual figures | `layout.tsx`, `globals.css`, `ui.tsx`, `glyphs.tsx`, `generate.tsx`, sections | tsc, eslint and build clean; screenshots of home (desktop/mobile) and every chat tab | — | COMPLETED (2026-12-12) |
+| 14 | Homepage redesign | Warmer, more readable upload page | `components/home.tsx`, `components/glyphs.tsx`, `globals.css` | tsc, eslint and build clean; screenshots checked at desktop and mobile widths | — | COMPLETED (2026-12-12) |
 
 ## Ongoing
 - Analyse real exports end to end, review output quality and tune prompts (bump versions when meaning changes).

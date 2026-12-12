@@ -6,6 +6,7 @@ import type { ApiError } from "@/lib/api";
 import type { LoadState } from "@/lib/hooks";
 import type { Artifact, Job, QAReport } from "@/lib/types";
 
+import { Figure } from "./glyphs";
 import { Button, Notice, Skeleton, cx } from "./ui";
 
 export function JobProgress({ job, dark }: { job: Job; dark?: boolean }) {
@@ -13,7 +14,9 @@ export function JobProgress({ job, dark }: { job: Job; dark?: boolean }) {
   return (
     <div role="status" aria-live="polite" className="w-full max-w-md">
       <div className="mb-2 flex items-baseline justify-between gap-4 text-sm">
-        <span className={dark ? "text-screen-ink" : "text-ink"}>{job.progress_label || "Working"}…</span>
+        <span className={cx("font-mono text-[13px]", dark ? "text-screen-ink" : "text-ink")}>
+          {job.progress_label || "Working"}…
+        </span>
         {job.progress_total > 0 && (
           <span className={cx("tabular text-xs", dark ? "text-screen-muted" : "text-muted")}>
             step {Math.min(job.progress_done + 1, job.progress_total)} of {job.progress_total}
@@ -21,18 +24,15 @@ export function JobProgress({ job, dark }: { job: Job; dark?: boolean }) {
         )}
       </div>
       <div
-        className={cx("h-1.5 overflow-hidden rounded-full", dark ? "bg-screen-line" : "bg-paper-2")}
+        className={cx("dotbar", dark ? "text-screen-ink" : "text-ink")}
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct}
       >
-        <div
-          className={cx("progress-active h-full rounded-full transition-[width] duration-500", dark ? "bg-screen-ink" : "bg-accent")}
-          style={{ width: `${Math.max(4, pct)}%` }}
-        />
+        <div className="dotbar-fill" style={{ width: `${Math.max(3, pct)}%` }} />
       </div>
-      <p className={cx("mt-2 text-xs", dark ? "text-screen-muted" : "text-muted")}>
+      <p className={cx("mt-3 text-[13px]", dark ? "text-screen-muted" : "text-muted")}>
         Progress reflects real AI calls. Long chats take a few minutes — you can leave this page and come back.
       </p>
     </div>
@@ -47,11 +47,29 @@ const FRIENDLY: Record<string, string> = {
   interrupted: "The server restarted while this was running.",
 };
 
-export function JobError({ code, message, onRetry, dark }: { code?: string | null; message?: string | null; onRetry?: () => void; dark?: boolean }) {
+export function JobError({
+  code,
+  message,
+  onRetry,
+  dark,
+}: {
+  code?: string | null;
+  message?: string | null;
+  onRetry?: () => void;
+  dark?: boolean;
+}) {
   return (
-    <div className={cx("rounded-lg border px-4 py-3 text-sm", dark ? "border-screen-line text-screen-ink" : "border-bad/30 bg-[#fbeae7]")} role="alert">
+    <div
+      className={cx(
+        "rounded-lg border px-4 py-3 text-sm",
+        dark ? "border-screen-line text-screen-ink" : "border-bad/30 bg-[#fbeae7]",
+      )}
+      role="alert"
+    >
       <p className="font-medium">Couldn&apos;t finish this</p>
-      <p className={dark ? "text-screen-muted" : "text-ink-2"}>{(code && FRIENDLY[code]) || message || "Something went wrong."}</p>
+      <p className={dark ? "text-screen-muted" : "text-ink-2"}>
+        {(code && FRIENDLY[code]) || message || "Something went wrong."}
+      </p>
       {onRetry && code !== "ai_not_configured" && (
         <Button size="sm" variant={dark ? "screen" : "secondary"} className="mt-3" onClick={onRetry}>
           Try again
@@ -68,7 +86,11 @@ export function QASummary({ qa, dark }: { qa?: QAReport; dark?: boolean }) {
   const flagged = qa.items_flagged;
   return (
     <div className={cx("text-xs", dark ? "text-screen-muted" : "text-muted")}>
-      <button className="inline-flex items-center gap-1.5 hover:underline" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+      <button
+        className="inline-flex items-center gap-1.5 hover:underline"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+      >
         <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <path d="M3 8.5l3 3 7-7" />
         </svg>
@@ -80,11 +102,14 @@ export function QASummary({ qa, dark }: { qa?: QAReport; dark?: boolean }) {
       </button>
       {open && (
         <ul className="mt-2 space-y-1">
-          {qa.invalid_message_ids_removed > 0 && <li>{qa.invalid_message_ids_removed} invalid message citations were dropped automatically.</li>}
+          {qa.invalid_message_ids_removed > 0 && (
+            <li>{qa.invalid_message_ids_removed} invalid message citations were dropped automatically.</li>
+          )}
           {qa.issues.length === 0 && <li>No problems found.</li>}
           {qa.issues.map((i, n) => (
             <li key={n}>
-              <span className="font-medium">{i.verdict.replace("_", " ").toLowerCase()}</span> ({i.action}, {i.source === "python" ? "code check" : "AI review"}): {i.reason}
+              <span className="font-medium">{i.verdict.replace("_", " ").toLowerCase()}</span> ({i.action},{" "}
+              {i.source === "python" ? "code check" : "AI review"}): {i.reason}
             </li>
           ))}
         </ul>
@@ -114,6 +139,7 @@ export function AnalysisPanel<T>({
   dark,
   hideRegenerate,
   regenerateLabel = "Regenerate",
+  figure,
 }: {
   analysis: Analysis<T>;
   title: string;
@@ -123,6 +149,8 @@ export function AnalysisPanel<T>({
   dark?: boolean;
   hideRegenerate?: boolean;
   regenerateLabel?: string;
+  /** A drawing of what this section will produce, shown before it exists. */
+  figure?: { caption: string; drawing: ReactNode };
 }) {
   const { artifact, state, error, job, run } = analysis;
   if (job.running && job.job) {
@@ -134,11 +162,26 @@ export function AnalysisPanel<T>({
   }
   const failure = job.failed || job.error;
   if (state === "loading") return <Skeleton lines={5} />;
-  if (state === "error") return <Notice tone="error" title="Couldn't load this">{error?.message}</Notice>;
+  if (state === "error")
+    return (
+      <Notice tone="error" title="Couldn't load this">
+        {error?.message}
+      </Notice>
+    );
   if (state === "missing" || !artifact) {
     return (
-      <div className={cx("rounded-xl px-6 py-10 text-center", dark ? "bg-screen-2 text-screen-ink" : "border border-dashed border-line")}>
-        <p className="font-display text-2xl">{title}</p>
+      <div
+        className={cx(
+          "rounded-xl px-6 py-10 text-center",
+          dark ? "bg-screen-2 text-screen-ink" : "border border-dashed border-line",
+        )}
+      >
+        {figure && (
+          <Figure caption={figure.caption} dark={dark} className="mx-auto mb-7 aspect-[5/3] w-full max-w-[300px] px-7 py-4">
+            {figure.drawing}
+          </Figure>
+        )}
+        <p className="font-display text-[28px] leading-tight">{title}</p>
         <div className={cx("mx-auto mt-2 max-w-lg text-sm", dark ? "text-screen-muted" : "text-ink-2")}>{description}</div>
         {failure && (
           <div className="mx-auto mt-5 max-w-md text-left">
@@ -178,7 +221,11 @@ export function AnalysisPanel<T>({
       </div>
       {failure && (
         <div className="mt-3">
-          <JobError dark={dark} code={job.failed?.error_code ?? job.error?.code} message={job.failed?.error_message ?? job.error?.message} />
+          <JobError
+            dark={dark}
+            code={job.failed?.error_code ?? job.error?.code}
+            message={job.failed?.error_message ?? job.error?.message}
+          />
         </div>
       )}
     </div>

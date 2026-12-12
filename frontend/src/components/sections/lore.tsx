@@ -5,6 +5,7 @@ import type { Lore } from "@/lib/types";
 
 import { useChat } from "../chat-context";
 import { EvidenceButton } from "../evidence";
+import { DrawOnView, LedgerDrawing } from "../glyphs";
 import { AnalysisPanel } from "../generate";
 import { KindTag, formatDate } from "../ui";
 import { EvidenceItems } from "./group";
@@ -25,7 +26,7 @@ function LoreView({ lore }: { lore: Lore }) {
           {lore.museum.map((ex, i) => (
             <li key={i} className="relative rounded-2xl border border-line bg-card p-6">
               <span className="tabular absolute right-5 top-5 text-xs text-muted">Exhibit {String(i + 1).padStart(2, "0")}</span>
-              <p className="text-xs uppercase tracking-wider text-accent-ink">{STATUS[ex.status] ?? ex.status}</p>
+              <p className="label-mono text-accent-ink">{STATUS[ex.status] ?? ex.status}</p>
               <p className="mt-2 pr-16 font-display text-3xl leading-tight">{ex.name}</p>
               {ex.first_seen && <p className="mt-1 text-xs text-muted">First seen {formatDate(ex.first_seen)}</p>}
               <p className="mt-3 text-ink-2">{ex.origin_story}</p>
@@ -42,32 +43,38 @@ function LoreView({ lore }: { lore: Lore }) {
       {lore.events.length > 0 && (
         <section>
           <h3 className="mb-6 font-display text-3xl">A history of the group</h3>
-          <ol className="relative space-y-6 border-l border-line pl-6">
-            {lore.events.map((e, i) => (
-              <li key={i} className="relative">
-                <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />
-                <p className="tabular text-xs text-muted">{formatDate(e.date)}</p>
-                <p className="font-medium">{e.title}</p>
-                <p className="mt-0.5 text-ink-2">{e.description}</p>
-                <div className="mt-2">
-                  <EvidenceButton ids={e.message_ids} title={e.title} />
-                </div>
-              </li>
-            ))}
-          </ol>
+          <DrawOnView className="relative">
+            <span className="rule-dots-v absolute bottom-2 left-[5px] top-2" aria-hidden />
+            <ol className="relative space-y-7 pl-9">
+              {lore.events.map((e, i) => (
+                <li key={i} className="relative">
+                  <span className="absolute -left-9 top-1 h-3.5 w-3.5" aria-hidden>
+                    <span className="absolute inset-0 translate-x-[2px] translate-y-[2px] rounded-full bg-accent" />
+                    <span className="absolute inset-0 rounded-full border-[1.25px] border-ink bg-paper" />
+                  </span>
+                  <p className="tabular text-xs text-muted">{formatDate(e.date)}</p>
+                  <p className="text-[18px] font-semibold">{e.title}</p>
+                  <p className="mt-0.5 text-ink-2">{e.description}</p>
+                  <div className="mt-2">
+                    <EvidenceButton ids={e.message_ids} title={e.title} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </DrawOnView>
         </section>
       )}
 
       <section className="rounded-3xl bg-paper-2 px-6 py-10 sm:px-10">
         <div className="flex items-center gap-2">
-          <p className="text-xs uppercase tracking-[0.3em] text-muted">The constitution</p>
+          <p className="label-mono text-muted">The constitution</p>
           <KindTag kind="interpretation" />
         </div>
         <p className="mt-4 max-w-3xl font-display text-2xl italic leading-snug">{lore.constitution_preamble}</p>
         <ol className="mt-8 grid gap-6 md:grid-cols-2">
           {lore.constitution.map((a, i) => (
             <li key={i}>
-              <p className="tabular text-xs uppercase tracking-wider text-muted">Article {i + 1}</p>
+              <p className="label-mono tabular text-muted">Article {i + 1}</p>
               <p className="font-medium">{a.title}</p>
               <p className="mt-1 text-ink-2">{a.text}</p>
             </li>
@@ -98,7 +105,9 @@ function LoreView({ lore }: { lore: Lore }) {
                 <li key={i} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
                   <span>
                     <span className="font-medium">“{n.nickname}”</span>{" "}
-                    <span className="text-ink-2">→ {n.refers_to ? nameOfRef(n.refers_to) : n.refers_to_other ?? "unknown"}</span>
+                    <span className="text-ink-2">
+                      → {n.refers_to ? nameOfRef(n.refers_to) : (n.refers_to_other ?? "unknown")}
+                    </span>
                   </span>
                   <EvidenceButton ids={n.message_ids} title={`“${n.nickname}”`} />
                 </li>
@@ -143,10 +152,11 @@ export function LoreSection() {
   const analysis = useAnalysis<Lore>(chat.id, "lore", "", { kind: "lore" });
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
-      <p className="text-xs uppercase tracking-[0.14em] text-muted">Module E</p>
+      <p className="label-mono text-muted">Module E</p>
       <h2 className="mb-8 font-display text-4xl">The archives</h2>
       <AnalysisPanel
         analysis={analysis}
+        figure={{ caption: "Archive", drawing: <LedgerDrawing /> }}
         title="Open the archives"
         description="Your group's historian: running jokes and where they started, traditions, nicknames, a timeline, and a constitution."
         cta="Build the lore archive"

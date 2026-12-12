@@ -9,6 +9,7 @@ import type { AskEntry } from "@/lib/types";
 import { useChat } from "../chat-context";
 import { EvidenceButton } from "../evidence";
 import { JobError } from "../generate";
+import { AskDrawing, Figure } from "../glyphs";
 import { Button, Notice, Skeleton, Spinner, cx, count } from "../ui";
 
 const SUGGESTIONS = [
@@ -67,7 +68,7 @@ export function AskSection() {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-10">
-      <p className="text-xs uppercase tracking-[0.14em] text-muted">Module F</p>
+      <p className="label-mono text-muted">Module F</p>
       <h2 className="font-display text-4xl">Ask your chat anything</h2>
       <p className="mt-2 text-ink-2">
         Answers come only from your messages — found by search, in any language — and cite them. If the chat doesn&apos;t say, it
@@ -102,7 +103,7 @@ export function AskSection() {
             key={s}
             onClick={() => ask(s)}
             disabled={!!pending}
-            className="rounded-full border border-line px-3 py-1 text-xs text-ink-2 hover:border-ink/40 hover:text-ink disabled:opacity-50"
+            className="rounded-full border border-line px-3 py-1 text-[13px] text-ink-2 hover:border-ink/40 hover:text-ink disabled:opacity-50"
           >
             {s}
           </button>
@@ -130,6 +131,16 @@ export function AskSection() {
           <AnswerCard key={e.id} e={e} />
         ))}
       </ul>
+      {!pending && !history.loading && !history.error && list.length === 0 && (
+        <div className="mt-2 flex flex-col items-center text-center">
+          <Figure caption="Search" className="aspect-[5/3] w-full max-w-[300px] px-7 py-4">
+            <AskDrawing />
+          </Figure>
+          <p className="mt-4 max-w-[40ch] text-[15px] leading-relaxed text-ink-2">
+            Ask a question and the answer appears here, with the messages it came from.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

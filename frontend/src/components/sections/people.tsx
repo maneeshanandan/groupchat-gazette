@@ -19,6 +19,7 @@ import {
 
 import { Avatar, useChat } from "../chat-context";
 import { EvidenceButton } from "../evidence";
+import { ProfileDrawing } from "../glyphs";
 import { AnalysisPanel } from "../generate";
 import { Button, EmptyState, Eyebrow, Field, KindTag, Segmented, Select, SectionTitle, cx, count } from "../ui";
 
@@ -199,7 +200,7 @@ function Observations({ behaviour, coverage }: { behaviour: Behaviour; coverage?
         {shown.map((o) => (
           <li key={o.id} className="rounded-xl border border-line bg-card p-4">
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-              <span className="uppercase tracking-wider">{o.category.replaceAll("_", " ")}</span>
+              <span className="label-mono">{o.category.replaceAll("_", " ")}</span>
               <span>·</span>
               <span>{FREQ_LABEL[o.frequency]}</span>
               <span>·</span>
@@ -291,7 +292,7 @@ function Roasts({ pid, name, config }: { pid: string; name: string; config: Anal
             <ol className="grid gap-4 md:grid-cols-2">
               {a.data.roasts.map((r, i) => (
                 <li key={i} className="flex flex-col rounded-xl bg-ink p-5 text-paper">
-                  <span className="text-xs uppercase tracking-wider text-paper/60">{ROAST_CATEGORY[r.category] ?? r.category}</span>
+                  <span className="label-mono text-paper/60">{ROAST_CATEGORY[r.category] ?? r.category}</span>
                   <p className="mt-2 flex-1 font-display text-2xl leading-snug">{r.roast}</p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-paper/60">
                     <span className="min-w-0 flex-1">Based on: {r.based_on}</span>
@@ -374,7 +375,7 @@ function CharacterMatches({ pid, name, config }: { pid: string; name: string; co
               const m = a.data[key];
               return (
                 <li key={key} className={cx("rounded-xl border border-line bg-card p-5", key === "best" && "lg:col-span-1 lg:row-span-2")}>
-                  <p className="text-xs uppercase tracking-wider text-muted">{label}</p>
+                  <p className="label-mono text-muted">{label}</p>
                   <p className="mt-2 font-display text-3xl leading-tight">{m.character.name}</p>
                   <p className="text-sm text-muted">{m.character.franchise}</p>
                   <div className="mt-3 flex items-center gap-2" aria-label={`Resemblance ${m.resemblance} out of 100`}>
@@ -494,6 +495,7 @@ export function PersonPage() {
 
       <AnalysisPanel
         analysis={profile}
+        figure={{ caption: "Profile", drawing: <ProfileDrawing /> }}
         title={`Analyse ${person.name}`}
         description={
           <>

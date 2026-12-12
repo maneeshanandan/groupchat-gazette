@@ -15,8 +15,8 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function Button({ variant = "primary", size = "md", loading, className, children, disabled, ...rest }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
-  const sizes = { sm: "h-8 px-3.5 text-sm", md: "h-10 px-5 text-[15px]" };
+    "inline-flex items-center justify-center gap-2 rounded-full font-mono font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  const sizes = { sm: "h-8 px-3.5 text-[12.5px]", md: "h-10 px-5 text-[13.5px]" };
   const variants = {
     primary: "bg-ink text-paper hover:bg-ink-2",
     secondary: "border border-ink/20 bg-transparent text-ink hover:border-ink/50",
@@ -47,7 +47,7 @@ export function Spinner({ className }: { className?: string }) {
 }
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={cx("text-xs font-medium uppercase tracking-[0.14em] text-muted", className)}>{children}</p>;
+  return <p className={cx("label-mono text-muted", className)}>{children}</p>;
 }
 
 export function SectionTitle({ eyebrow, title, children }: { eyebrow?: string; title: string; children?: ReactNode }) {
@@ -55,7 +55,7 @@ export function SectionTitle({ eyebrow, title, children }: { eyebrow?: string; t
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div>
         {eyebrow && <Eyebrow className="mb-1">{eyebrow}</Eyebrow>}
-        <h2 className="font-display text-3xl leading-tight">{title}</h2>
+        <h2 className="font-display text-[32px] leading-tight">{title}</h2>
       </div>
       {children}
     </div>
@@ -72,7 +72,7 @@ const KIND_STYLES = {
 export function KindTag({ kind }: { kind: keyof typeof KIND_STYLES }) {
   const k = KIND_STYLES[kind];
   return (
-    <span title={k.title} className={cx("inline-flex h-5 items-center rounded-full px-2 text-[11px] font-medium", k.cls)}>
+    <span title={k.title} className={cx("inline-flex h-5 items-center rounded-full px-2 font-mono text-[10.5px]", k.cls)}>
       {k.label}
     </span>
   );
@@ -135,7 +135,7 @@ export function Segmented<T extends string>({
           disabled={disabled}
           onClick={() => onChange(o.value)}
           className={cx(
-            "h-8 rounded-full px-3 text-sm transition-colors disabled:opacity-50",
+            "h-8 rounded-full px-3 font-mono text-[12.5px] transition-colors disabled:opacity-50",
             value === o.value ? "bg-ink text-paper" : "text-ink-2 hover:text-ink",
           )}
         >
@@ -149,7 +149,7 @@ export function Segmented<T extends string>({
 export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-muted">{label}</span>
+      <span className="label-mono mb-1.5 block text-muted">{label}</span>
       {children}
       {hint && <span className="mt-1 block text-xs text-muted">{hint}</span>}
     </label>
@@ -174,7 +174,7 @@ export function Select<T extends string>({
       aria-label={ariaLabel}
       value={value}
       onChange={(e) => onChange(e.target.value as T)}
-      className={cx("h-9 rounded-lg border border-line bg-card px-3 text-sm text-ink", className)}
+      className={cx("h-9 rounded-lg border border-line bg-card px-3 font-mono text-[12.5px] text-ink", className)}
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>

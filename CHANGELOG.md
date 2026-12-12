@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026-12-12 (graphics follow-up)
+- Evidence buttons and the evidence drawer are colourless again (plain line bubble, neutral highlight).
+- Monogram colours follow an irregular order, so neighbours in the people grid never share a colour along a row or down a column.
+- Group page: a "who replies to whom" figure beside the archetype. It shows the most active people (up to 8) on a ring, with line weight from the measured reply counts, plus a caption naming the pair with the most back-and-forth.
+
+## 2026-12-12 (inner-page graphics)
+- Avatars are riso monograms: serif initials on a paper disc, with the person's plate colour (blue, red or yellow by roster position) offset behind. The plate slides out on hover in the people list.
+- Evidence is consistently blue: the "N messages" buttons have a small bubble with a blue plate, and cited messages in the evidence drawer are marked in blue.
+- AI job progress is a dot-matrix print line with a blinking print head. It still moves only with real progress.
+- Lore timeline: a dotted rule that prints downward when scrolled into view, with riso nodes. Group awards get a rosette that draws in. Episode cards have a film-strip sprocket edge.
+- The universe picker uses one glyph per world instead of off-palette colour dashes.
+- Measured values (Overview total, Wrapped numbers and dates) are set in mono. Names on Wrapped cards stay in the serif.
+
+## 2026-12-12 (typography and figures)
+- New type system with three voices. Source Serif 4 (optical sizes) is used for everything read. IBM Plex Mono is used for everything measured or clicked: numbers, dates, labels, buttons, tabs, chart axes. Doto (dot matrix) is used only for the masthead. Replaces Geist and Instrument Serif.
+- Small uppercase labels now share one `label-mono` utility. A dot-matrix `rule-dots` divider opens the homepage sections.
+- The upload card is now continuous printer paper with sprocket holes and perforations; the blue offset plate is gone. The holes advance on hover, feed continuously while a file is dragged over, and the chosen file name prints in.
+- Captioned figures in dotted frames (`components/glyphs.tsx`): the three homepage steps, and the empty states of person, pair, group, universe, Wrapped, lore and Ask. Each figure draws its lines in once, when scrolled into view, then its colour plate slides off-register. Reduced motion shows figures already drawn.
+
+## 2026-12-12 (homepage redesign)
+- Homepage restyled in a risograph editorial style: the upload dropzone is a bordered file card with a riso-blue plate behind it. The plate moves further out on hover and focus, further still when a file is dragged over, and settles close once a file is chosen.
+- Evidence, Any language and Private each have a small monoline icon with an off-register colour fill (`components/glyphs.tsx`).
+- New three-step section below the fold (WhatsApp, Personalities, Fiction) with offset numerals; "Your chats" is now an index list.
+- On mobile, the upload card now comes before the feature notes. The date-format option moved under "Dates came out wrong?".
+- Tokens: paper is a little less yellow; added `--riso-blue`, `--riso-blue-soft` and `--riso-yellow`. No raster images, and no characters on this screen.
+
 ## 2026-12-12 (public mode)
 - `PUBLIC_MODE` / `./scripts/host.sh --public`: hosts without an access code. Uploads (10 per visitor per hour) and AI runs (6 per visitor per hour, 40 per day in total) are capped and return `429 rate_limited` when exceeded. All limits are configurable. Default behaviour is unchanged.
 

@@ -8,17 +8,18 @@ import type { CastMember, Duo, ImageInfo, StoryTone, Universe, UniverseKind, Uni
 
 import { useChat } from "../chat-context";
 import { EvidenceButton } from "../evidence";
+import { ClapperDrawing, UniverseGlyph } from "../glyphs";
 import { AnalysisPanel, JobError } from "../generate";
 import { Button, Segmented, Spinner, cx } from "../ui";
 
-const UNIVERSES: { key: UniverseKind; label: string; blurb: string; accent: string }[] = [
-  { key: "anime", label: "Anime", blurb: "Power systems, rivalries, named attacks", accent: "#e4572e" },
-  { key: "superhero", label: "Superhero universe", blurb: "Origins, powers, a nemesis", accent: "#3a7bd5" },
-  { key: "sitcom", label: "Sitcom", blurb: "A hangout, running gags, cold opens", accent: "#e6b422" },
-  { key: "fantasy", label: "Fantasy kingdom", blurb: "Houses, quests, prophecies", accent: "#4f9d69" },
-  { key: "horror", label: "Horror movie", blurb: "Who survives, and why", accent: "#a33b3b" },
-  { key: "school_drama", label: "School drama", blurb: "Cliques, clubs, exams, gossip", accent: "#8c6bd1" },
-  { key: "custom", label: "Custom", blurb: "Describe any world you like", accent: "#c9c2b8" },
+const UNIVERSES: { key: UniverseKind; label: string; blurb: string }[] = [
+  { key: "anime", label: "Anime", blurb: "Power systems, rivalries, named attacks" },
+  { key: "superhero", label: "Superhero universe", blurb: "Origins, powers, a nemesis" },
+  { key: "sitcom", label: "Sitcom", blurb: "A hangout, running gags, cold opens" },
+  { key: "fantasy", label: "Fantasy kingdom", blurb: "Houses, quests, prophecies" },
+  { key: "horror", label: "Horror movie", blurb: "Who survives, and why" },
+  { key: "school_drama", label: "School drama", blurb: "Cliques, clubs, exams, gossip" },
+  { key: "custom", label: "Custom", blurb: "Describe any world you like" },
 ];
 const TONES: { value: StoryTone; label: string }[] = [
   { value: "comedy", label: "Comedy" },
@@ -103,14 +104,30 @@ function ImageSlot({
       )}
       {(job.failed || job.error) && (
         <div className="absolute inset-x-2 bottom-2">
-          <JobError dark code={job.failed?.error_code ?? job.error?.code} message={job.failed?.error_message ?? job.error?.message} />
+          <JobError
+            dark
+            code={job.failed?.error_code ?? job.error?.code}
+            message={job.failed?.error_message ?? job.error?.message}
+          />
         </div>
       )}
     </div>
   );
 }
 
-function CharacterCard({ m, chatId, universeKey, image, onImage }: { m: CastMember; chatId: string; universeKey: string; image?: ImageInfo; onImage: () => void }) {
+function CharacterCard({
+  m,
+  chatId,
+  universeKey,
+  image,
+  onImage,
+}: {
+  m: CastMember;
+  chatId: string;
+  universeKey: string;
+  image?: ImageInfo;
+  onImage: () => void;
+}) {
   const { nameOfRef } = useChat();
   const evidenceIds = Array.from(new Set(m.evidence.flatMap((e) => e.message_ids))).slice(0, 12);
   return (
@@ -126,7 +143,7 @@ function CharacterCard({ m, chatId, universeKey, image, onImage }: { m: CastMemb
         label={`Portrait of ${m.character_name}`}
       />
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs uppercase tracking-[0.16em] text-screen-muted">{m.role_label}</p>
+        <p className="label-mono text-screen-muted">{m.role_label}</p>
         <h4 className="mt-1 font-display text-3xl leading-tight text-screen-ink">{m.character_name}</h4>
         <p className="text-sm text-screen-muted">played by {nameOfRef(m.participant)}</p>
         <p className="mt-3 text-sm italic text-screen-ink">“{m.catchphrase}”</p>
@@ -139,7 +156,7 @@ function CharacterCard({ m, chatId, universeKey, image, onImage }: { m: CastMemb
             ["Arc", m.character_arc],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="text-[11px] uppercase tracking-wider text-screen-muted">{k}</dt>
+              <dt className="label-mono text-screen-muted">{k}</dt>
               <dd className="text-screen-ink/90">{v}</dd>
             </div>
           ))}
@@ -174,7 +191,7 @@ function DuoCard({ d, label }: { d: Duo; label: string }) {
   const { nameOfRef } = useChat();
   return (
     <li className="rounded-xl border border-screen-line p-4">
-      <p className="text-[11px] uppercase tracking-wider text-screen-muted">{label}</p>
+      <p className="label-mono text-screen-muted">{label}</p>
       <p className="mt-1 font-display text-xl text-screen-ink">{d.participants.map(nameOfRef).join(" + ")}</p>
       <p className="text-sm text-screen-ink/80">{d.label}</p>
       <p className="mt-2 text-sm text-screen-muted">{d.reason}</p>
@@ -210,20 +227,22 @@ function UniverseView({ u, payload, universeKey }: { u: Universe; payload: Recor
     <div className="space-y-16">
       <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="text-xs uppercase tracking-[0.3em] text-screen-muted">Your group as {label === "anime" ? "an" : "a"} {label}</p>
+          <p className="label-mono text-screen-muted">
+            Your group as {label === "anime" ? "an" : "a"} {label}
+          </p>
           <h2 className="mt-4 font-display text-6xl leading-[0.95] text-screen-ink sm:text-7xl">{c.series_title}</h2>
           <p className="mt-5 max-w-xl font-display text-2xl italic text-screen-ink/80">{c.tagline}</p>
           <dl className="mt-8 grid max-w-xl grid-cols-2 gap-5 text-sm">
             <div>
-              <dt className="text-[11px] uppercase tracking-wider text-screen-muted">Genre</dt>
+              <dt className="label-mono text-screen-muted">Genre</dt>
               <dd className="text-screen-ink">{c.genre}</dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-wider text-screen-muted">Setting</dt>
+              <dt className="label-mono text-screen-muted">Setting</dt>
               <dd className="text-screen-ink">{c.setting}</dd>
             </div>
             <div className="col-span-2">
-              <dt className="text-[11px] uppercase tracking-wider text-screen-muted">Group identity</dt>
+              <dt className="label-mono text-screen-muted">Group identity</dt>
               <dd className="text-screen-ink">{c.group_identity}</dd>
             </div>
           </dl>
@@ -292,7 +311,7 @@ function UniverseView({ u, payload, universeKey }: { u: Universe; payload: Recor
         </ul>
         {c.compatibility.antagonist_candidates.length > 0 && (
           <div className="mt-6 rounded-xl border border-screen-line p-4">
-            <p className="text-[11px] uppercase tracking-wider text-screen-muted">Most entertaining antagonist candidates</p>
+            <p className="label-mono text-screen-muted">Most entertaining antagonist candidates</p>
             <ul className="mt-2 space-y-1.5 text-sm text-screen-ink/90">
               {c.compatibility.antagonist_candidates.map((a, i) => (
                 <li key={i}>
@@ -305,7 +324,7 @@ function UniverseView({ u, payload, universeKey }: { u: Universe; payload: Recor
       </section>
 
       <section>
-        <p className="text-xs uppercase tracking-[0.3em] text-screen-muted">Season one</p>
+        <p className="label-mono text-screen-muted">Season one</p>
         <h3 className="mt-2 font-display text-4xl text-screen-ink">{c.series_title}</h3>
         <div className="mt-6 grid gap-8 lg:grid-cols-3">
           {[
@@ -314,14 +333,18 @@ function UniverseView({ u, payload, universeKey }: { u: Universe; payload: Recor
             ["Season arc", u.story.season_arc],
           ].map(([k, v]) => (
             <div key={k}>
-              <p className="text-[11px] uppercase tracking-wider text-screen-muted">{k}</p>
+              <p className="label-mono text-screen-muted">{k}</p>
               <p className="mt-2 text-screen-ink/90">{v}</p>
             </div>
           ))}
         </div>
         <ol className="mt-10 space-y-4">
           {u.story.episodes.map((ep) => (
-            <li key={ep.number} className="group grid overflow-hidden rounded-2xl border border-screen-line md:grid-cols-[18rem_1fr]">
+            <li
+              key={ep.number}
+              className="group grid overflow-hidden rounded-2xl border border-screen-line md:grid-cols-[14px_18rem_1fr_14px]"
+            >
+              <span className="filmstrip-edge hidden border-r border-dashed border-screen-line md:block" aria-hidden />
               <ImageSlot
                 chatId={chat.id}
                 universeKey={universeKey}
@@ -337,29 +360,32 @@ function UniverseView({ u, payload, universeKey }: { u: Universe; payload: Recor
                 <h4 className="mt-1 font-display text-2xl text-screen-ink">{ep.title}</h4>
                 <p className="mt-2 text-screen-ink/85">{ep.description}</p>
                 <p className="mt-3 text-sm text-screen-muted">
-                  Featuring {ep.featured.map(nameOfRef).join(", ")} · <span className="italic">Inspired by: {ep.inspired_by}</span>
+                  Featuring {ep.featured.map(nameOfRef).join(", ")} ·{" "}
+                  <span className="italic">Inspired by: {ep.inspired_by}</span>
                 </p>
                 <div className="mt-3">
                   <EvidenceButton dark ids={ep.message_ids} title={`What inspired “${ep.title}”`} />
                 </div>
               </div>
+              <span className="filmstrip-edge hidden border-l border-dashed border-screen-line md:block" aria-hidden />
             </li>
           ))}
         </ol>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl bg-screen-2 p-6">
-            <p className="text-[11px] uppercase tracking-wider text-screen-muted">Season finale</p>
+            <p className="label-mono text-screen-muted">Season finale</p>
             <p className="mt-2 font-display text-3xl text-screen-ink">{u.story.finale_title}</p>
             <p className="mt-3 text-screen-ink/85">{u.story.finale}</p>
           </div>
           <div className="rounded-2xl border border-dashed border-screen-line p-6">
-            <p className="text-[11px] uppercase tracking-wider text-screen-muted">Post-credit scene</p>
+            <p className="label-mono text-screen-muted">Post-credit scene</p>
             <p className="mt-3 italic text-screen-ink/85">{u.story.post_credit_scene}</p>
           </div>
         </div>
       </section>
       <p className="text-xs text-screen-muted">
-        Fiction inspired by real patterns in your chat. None of these events happened. Artwork shows original characters, not real people.
+        Fiction inspired by real patterns in your chat. None of these events happened. Artwork shows original characters, not real
+        people.
       </p>
     </div>
   );
@@ -371,19 +397,29 @@ export function UniverseSection() {
   const [draft, setDraft] = useState("");
   const key = useUniverseKey(opts);
   const request = useMemo(
-    () => ({ kind: "universe", universe: { ...opts, custom_description: opts.universe === "custom" ? opts.custom_description : null } }),
+    () => ({
+      kind: "universe",
+      universe: { ...opts, custom_description: opts.universe === "custom" ? opts.custom_description : null },
+    }),
     [opts],
   );
-  const analysis = useAnalysis<Universe>(chat.id, "universe", key, request, opts.universe !== "custom" || !!opts.custom_description);
+  const analysis = useAnalysis<Universe>(
+    chat.id,
+    "universe",
+    key,
+    request,
+    opts.universe !== "custom" || !!opts.custom_description,
+  );
   const applyCustom = useCallback(() => setOpts((o) => ({ ...o, custom_description: draft.trim() })), [draft]);
 
   return (
     <div className="bg-screen text-screen-ink">
       <div className="mx-auto max-w-6xl px-5 py-12">
-        <p className="text-xs uppercase tracking-[0.3em] text-screen-muted">Module C · The flagship</p>
+        <p className="label-mono text-screen-muted">Module C · The flagship</p>
         <h2 className="mt-2 font-display text-5xl">What if your group were fiction?</h2>
         <p className="mt-3 max-w-2xl text-screen-muted">
-          Pick a world. Everyone gets cast — comparatively, as one ensemble — with powers, flaws and arcs drawn from how they actually talk.
+          Pick a world. Everyone gets cast — comparatively, as one ensemble — with powers, flaws and arcs drawn from how they
+          actually talk.
         </p>
 
         <div className="mt-8 grid gap-2 sm:grid-cols-3 lg:grid-cols-7" role="radiogroup" aria-label="Universe">
@@ -398,21 +434,26 @@ export function UniverseSection() {
                 opts.universe === u.key ? "border-screen-ink bg-screen-2" : "border-screen-line hover:border-screen-muted",
               )}
             >
-              <span className="mb-2 block h-1 w-6 rounded-full" style={{ background: u.accent }} />
+              <UniverseGlyph kind={u.key} className="mb-2 h-8 w-8 text-screen-ink" />
               <span className="block text-sm font-medium">{u.label}</span>
               <span className="mt-0.5 block text-[11px] leading-snug text-screen-muted">{u.blurb}</span>
             </button>
           ))}
         </div>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <span className="text-xs uppercase tracking-wider text-screen-muted">Tone</span>
+          <span className="label-mono text-screen-muted">Tone</span>
           <div className="[&_[role=radiogroup]]:border-screen-line [&_[role=radiogroup]]:bg-screen-2 [&_button]:text-screen-muted [&_button[aria-checked=true]]:bg-screen-ink [&_button[aria-checked=true]]:text-screen">
-            <Segmented label="Story tone" value={opts.tone} onChange={(tone) => setOpts((o) => ({ ...o, tone }))} options={TONES} />
+            <Segmented
+              label="Story tone"
+              value={opts.tone}
+              onChange={(tone) => setOpts((o) => ({ ...o, tone }))}
+              options={TONES}
+            />
           </div>
         </div>
         {opts.universe === "custom" && (
           <div className="mt-4 max-w-2xl">
-            <label htmlFor="custom-universe" className="text-xs uppercase tracking-wider text-screen-muted">
+            <label htmlFor="custom-universe" className="label-mono text-screen-muted">
               Describe your universe
             </label>
             <textarea
@@ -436,6 +477,7 @@ export function UniverseSection() {
             <AnalysisPanel
               dark
               analysis={analysis}
+              figure={{ caption: "Season one", drawing: <ClapperDrawing /> }}
               title="Cast your universe"
               description="Uses the group analysis (created automatically if needed), then casts everyone and writes a full season. Switching worlds later reuses the analysis."
               cta="Create this universe"

@@ -48,7 +48,7 @@ export function Overview() {
             <>
               <div className="mt-4 flex flex-wrap items-end gap-x-12 gap-y-6">
                 <div>
-                  <p className="text-6xl font-semibold leading-none tracking-tight">{formatNumber(s.total_messages)}</p>
+                  <p className="font-mono text-6xl font-medium leading-none tracking-[-0.05em]">{formatNumber(s.total_messages)}</p>
                   <p className="mt-2 text-sm text-ink-2">messages over {formatNumber(s.span_days)} days</p>
                 </div>
                 <dl className="grid grid-cols-2 gap-x-10 gap-y-4 text-sm sm:grid-cols-4">
