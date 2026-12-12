@@ -21,6 +21,8 @@ Verified on 2026-12-12:
 ## Hosting (Phase 13, 2026-12-12)
 - The owner hosts from their Mac: `./scripts/host.sh` starts a Cloudflare Quick Tunnel (random trycloudflare link, changes on restart) in front of a separate production instance on 3100/8100 with `data/hosted/`.
 - `ACCESS_CODE` lives in `backend/.env`; it was auto-generated and never shown in chat.
+- Public mode (owner request): `./scripts/host.sh --public` removes the code and turns on usage caps (`PUBLIC_*` settings). The default is still code-gated.
+- Hosting stays Mac-only (owner's decision): they declined a $5/mo Cloudflare plan and a free VM. A Cloudflare Workers Builds project linked to the GitHub repo fails to build; advised deleting it or disconnecting Git.
 - No domain yet. Upgrade path: a domain on Cloudflare, a named tunnel and Cloudflare Access. Fully-Cloudflare hosting would need D1/R2 because container disk is ephemeral.
 
 ## Exact next steps

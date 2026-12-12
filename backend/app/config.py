@@ -49,6 +49,11 @@ class Settings(BaseSettings):
 
     # Web
     access_code: SecretStr = Field(default=SecretStr(""), description="Shared code required to use a hosted app")
+    # Public mode: no access code, but per-visitor and daily caps on work that costs money or disk.
+    public_mode: bool = False
+    public_ai_per_client_hour: int = Field(default=6, ge=1)
+    public_ai_per_day: int = Field(default=40, ge=1)
+    public_uploads_per_client_hour: int = Field(default=10, ge=1)
     cookie_secure: bool = False
     allowed_origins: str = "http://localhost:3000"
 

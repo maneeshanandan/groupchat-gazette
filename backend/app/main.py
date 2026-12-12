@@ -18,7 +18,7 @@ from fastapi.responses import JSONResponse
 
 from app.ai.provider import LLMProvider
 from app.api import access, analysis, chats, system
-from app.api.access import has_access, requires_access
+from app.api.access import client_key, has_access, public_limit, requires_access
 from app.config import Settings, get_settings
 from app.logging_setup import configure_logging
 from app.pipeline.ask import forget_index
@@ -99,6 +99,9 @@ def create_app(settings: Settings | None = None, provider: LLMProvider | None = 
                 {"error": {"code": "access_required", "message": "Enter the access code to use this app."}},
                 status_code=401,
             )
+        limited = public_limit(request.method, request.url.path, client_key(request), settings)
+        if limited:
+            return JSONResponse({"error": limited}, status_code=429)
         return await call_next(request)
 
     @app.middleware("http")

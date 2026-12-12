@@ -60,6 +60,7 @@ All configuration is via environment variables in `backend/.env` (never committe
 | `RETENTION_HOURS` | no | Auto-delete chats after this many hours (default 72). |
 | `MAX_UPLOAD_MB` | no | Upload size limit (default 50). |
 | `ACCESS_CODE` | hosted use | Shared code visitors must enter. Empty means no gate (local use). |
+| `PUBLIC_MODE` | no | `true` removes the access code but caps uploads and AI runs: `PUBLIC_AI_PER_CLIENT_HOUR` (6), `PUBLIC_AI_PER_DAY` (40, all visitors), `PUBLIC_UPLOADS_PER_CLIENT_HOUR` (10). Same as `./scripts/host.sh --public`. |
 | `COOKIE_SECURE` | production | Set `true` behind HTTPS. |
 
 Frontend: `BACKEND_URL` (default `http://127.0.0.1:8000`) — see [frontend/.env.example](frontend/.env.example).

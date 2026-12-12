@@ -3,11 +3,13 @@
 ## Host from your Mac (Cloudflare Quick Tunnel), the current setup
 
 ```bash
-./scripts/host.sh
+./scripts/host.sh            # visitors need the access code
+./scripts/host.sh --public   # anyone with the link; usage is capped
 ```
 
 This prints a public `https://….trycloudflare.com` link. What it does:
 - Refuses to go public without an `ACCESS_CODE` in `backend/.env`, and creates a random one on first run. Visitors enter it once; the API rejects everything else with `401 access_required`.
+- `--public` (or `PUBLIC_MODE=true` in `backend/.env`) skips the code. Instead, each visitor (by Cloudflare's `CF-Connecting-IP`) gets 10 uploads and 6 AI runs (analysis, Ask, image) per hour, and all visitors together get 40 AI runs per day; over a cap the API returns `429 rate_limited`. The caps are in memory, so restarting resets them. Each AI run spends your Gemini credit, so tune `PUBLIC_AI_PER_DAY` to your budget.
 - Builds and runs a **separate production copy** on ports 3100 (web) and 8100 (backend), with its own data in `data/hosted/`. Your dev servers on 3000/8000 are unaffected.
 - Runs `.tools/cloudflared` (Cloudflare's official binary, checksum-verified, git-ignored) as a Quick Tunnel: no Cloudflare account and no domain needed.
 - Keeps the Mac awake while running (`caffeinate`). Ctrl-C stops everything. Logs go to `data/hosted/logs/`.

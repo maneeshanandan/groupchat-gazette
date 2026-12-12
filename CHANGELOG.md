@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-12 (public mode)
+- `PUBLIC_MODE` / `./scripts/host.sh --public`: hosts without an access code. Uploads (10 per visitor per hour) and AI runs (6 per visitor per hour, 40 per day in total) are capped and return `429 rate_limited` when exceeded. All limits are configurable. Default behaviour is unchanged.
+
 ## 2026-12-12 (Phase 13: hosting)
 - Access-code gate (`ACCESS_CODE`): `/api/access`, middleware blocking all other API routes, constant-time checks, throttling, HMAC cookie. Frontend shows a code screen.
 - `scripts/host.sh`: one command to host from the Mac through a Cloudflare Quick Tunnel, with a separate production instance (ports 3100/8100, `data/hosted/`), keep-awake and a guard that refuses to start without a code.

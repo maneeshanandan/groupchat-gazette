@@ -1,9 +1,15 @@
-"""Optional shared access code for hosted deployments (ACCESS_CODE). Unset: the gate is off."""
+"""Who may use a hosted app.
+
+- ACCESS_CODE set: visitors must enter the shared code (the gate).
+- PUBLIC_MODE=true: no code, but uploads and AI runs are capped per visitor and per day.
+- Neither: local use, no gate and no caps.
+"""
 
 from __future__ import annotations
 
 import hashlib
 import hmac
+import re
 import time
 from collections import defaultdict, deque
 from typing import Any
@@ -29,7 +35,7 @@ router = APIRouter(prefix="/api", tags=["access"])
 
 def access_token(settings: Settings) -> str | None:
     code = settings.access_code.get_secret_value()
-    if not code:
+    if not code or settings.public_mode:
         return None
     # Bound to the deployment's secret key, and changes whenever the code changes.
     key = settings.data_encryption_key.get_secret_value().encode()
@@ -70,6 +76,55 @@ class _Throttle:
 
 
 throttle = _Throttle()
+
+
+# Public mode caps -------------------------------------------------------------------------------------------------
+
+HOUR = 60 * 60
+DAY = 24 * HOUR
+_AI_PATH = re.compile(r"^/api/chats/[^/]+/(analysis|ask|images)$")
+
+
+class _Limiter:
+    """Sliding-window counters, in memory (one backend process; a restart resets them)."""
+
+    def __init__(self) -> None:
+        self.hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def allow(self, key: str, limit: int, window: float) -> bool:
+        now = time.monotonic()
+        q = self.hits[key]
+        while q and now - q[0] > window:
+            q.popleft()
+        return len(q) < limit
+
+    def add(self, *keys: str) -> None:
+        now = time.monotonic()
+        for key in keys:
+            self.hits[key].append(now)
+
+
+limiter = _Limiter()
+
+
+def public_limit(method: str, path: str, client: str, settings: Settings) -> dict[str, str] | None:
+    """In public mode, count a costly request; return an error body when over a cap, else None."""
+    if not settings.public_mode or method != "POST":
+        return None
+    if path == "/api/chats":
+        key = f"upload:{client}"
+        if not limiter.allow(key, settings.public_uploads_per_client_hour, HOUR):
+            return {"code": "rate_limited", "message": "Too many uploads from you this hour. Try again later."}
+        limiter.add(key)
+        return None
+    if _AI_PATH.match(path):
+        key = f"ai:{client}"
+        if not limiter.allow("ai:all", settings.public_ai_per_day, DAY):
+            return {"code": "rate_limited", "message": "This app has hit its AI limit for today. Try again tomorrow."}
+        if not limiter.allow(key, settings.public_ai_per_client_hour, HOUR):
+            return {"code": "rate_limited", "message": "You've used your AI runs for this hour. Try again later."}
+        limiter.add(key, "ai:all")
+    return None
 
 
 def client_key(request: Request) -> str:

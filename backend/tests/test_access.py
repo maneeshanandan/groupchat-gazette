@@ -16,6 +16,7 @@ from .conftest import FIXTURES, make_settings
 @pytest.fixture(autouse=True)
 def _reset_throttle() -> Iterator[None]:
     access.throttle = access._Throttle()
+    access.limiter = access._Limiter()
     yield
 
 
@@ -72,3 +73,42 @@ def test_changing_the_code_invalidates_old_cookies(tmp_path: Path) -> None:
     with gated(tmp_path / "b", "new code", key) as c2:
         c2.cookies.set("gg_access", cookie)
         assert c2.get("/api/chats").status_code == 401
+
+
+def public(tmp_path: Path, **overrides: object) -> TestClient:
+    settings = make_settings(tmp_path, access_code=SecretStr("ignored in public mode"), public_mode=True, **overrides)
+    return TestClient(create_app(settings))
+
+
+def test_public_mode_needs_no_code(tmp_path: Path) -> None:
+    with public(tmp_path) as c:
+        assert c.get("/api/access").json() == {"required": False, "granted": True}
+        assert upload(c).status_code == 201
+
+
+def test_public_mode_caps_uploads_per_visitor(tmp_path: Path) -> None:
+    with public(tmp_path, public_uploads_per_client_hour=2) as c:
+        assert upload(c).status_code == 201
+        assert upload(c).status_code == 201
+        r = upload(c)
+        assert r.status_code == 429 and r.json()["error"]["code"] == "rate_limited"
+        # Reading is never capped.
+        assert c.get("/api/chats").status_code == 200
+
+
+def test_public_mode_caps_ai_per_visitor_and_per_day(tmp_path: Path) -> None:
+    with public(tmp_path, public_ai_per_client_hour=2, public_ai_per_day=3) as c:
+        ask = {"question": "who talks most?"}
+        for _ in range(2):
+            assert c.post("/api/chats/nope/ask", json=ask).status_code != 429
+        assert c.post("/api/chats/nope/ask", json=ask).status_code == 429
+        # Another visitor still has an hourly allowance, until the daily total runs out.
+        other = {"cf-connecting-ip": "203.0.113.9"}
+        assert c.post("/api/chats/nope/ask", json=ask, headers=other).status_code != 429
+        r = c.post("/api/chats/nope/analysis", json={}, headers=other)
+        assert r.status_code == 429 and "today" in r.json()["error"]["message"]
+
+
+def test_caps_are_off_outside_public_mode(client: TestClient) -> None:
+    for _ in range(12):
+        assert upload(client).status_code == 201

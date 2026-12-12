@@ -11,6 +11,8 @@ Base path `/api`. In the browser, requests go through the Next.js rewrite, which
 ## Access code (hosted deployments)
 When `ACCESS_CODE` is set, every `/api/*` route except `/api/health` and `/api/access` returns `401 access_required` unless the request carries the `gg_access` cookie (httpOnly, 30 days; an HMAC of the code, so changing the code signs everyone out).
 
+With `PUBLIC_MODE=true` there is no code (`/access` reports `required: false`). Instead `POST /chats` is capped per client per hour, and `POST /chats/{id}/analysis|ask|images` are capped per client per hour and in total per day. Over a cap: `429 rate_limited`.
+
 | Method | Path | Description |
 |---|---|---|
 | GET | `/access` | `{required, granted}` |
