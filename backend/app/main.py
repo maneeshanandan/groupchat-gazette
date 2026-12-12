@@ -17,7 +17,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.ai.provider import LLMProvider
-from app.api import analysis, chats, system
+from app.api import access, analysis, chats, system
+from app.api.access import has_access, requires_access
 from app.config import Settings, get_settings
 from app.logging_setup import configure_logging
 from app.pipeline.ask import forget_index
@@ -92,6 +93,15 @@ def create_app(settings: Settings | None = None, provider: LLMProvider | None = 
     )
 
     @app.middleware("http")
+    async def access_gate(request: Request, call_next):  # type: ignore[no-untyped-def]
+        if requires_access(request.url.path) and not has_access(request, settings):
+            return JSONResponse(
+                {"error": {"code": "access_required", "message": "Enter the access code to use this app."}},
+                status_code=401,
+            )
+        return await call_next(request)
+
+    @app.middleware("http")
     async def security_headers(request: Request, call_next):  # type: ignore[no-untyped-def]
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -120,6 +130,7 @@ def create_app(settings: Settings | None = None, provider: LLMProvider | None = 
         return JSONResponse({"error": {"code": "internal_error", "message": "Something went wrong."}}, status_code=500)
 
     app.include_router(system.router)
+    app.include_router(access.router)
     app.include_router(chats.router)
     app.include_router(analysis.router)
     return app

@@ -48,6 +48,7 @@ class Settings(BaseSettings):
     chunk_overlap_messages: int = Field(default=12, ge=0, le=200)
 
     # Web
+    access_code: SecretStr = Field(default=SecretStr(""), description="Shared code required to use a hosted app")
     cookie_secure: bool = False
     allowed_origins: str = "http://localhost:3000"
 

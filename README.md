@@ -59,6 +59,7 @@ All configuration is via environment variables in `backend/.env` (never committe
 | `GEMINI_MODEL_*` | no | Override model ids. |
 | `RETENTION_HOURS` | no | Auto-delete chats after this many hours (default 72). |
 | `MAX_UPLOAD_MB` | no | Upload size limit (default 50). |
+| `ACCESS_CODE` | hosted use | Shared code visitors must enter. Empty means no gate (local use). |
 | `COOKIE_SECURE` | production | Set `true` behind HTTPS. |
 
 Frontend: `BACKEND_URL` (default `http://127.0.0.1:8000`) — see [frontend/.env.example](frontend/.env.example).
@@ -80,6 +81,10 @@ cd frontend && npm run dev
 ```
 
 Open <http://localhost:3000>.
+
+## Hosting from your Mac
+
+`./scripts/host.sh` publishes the app through a free Cloudflare Quick Tunnel, protected by an access code, and prints the link. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Analysing a WhatsApp chat
 

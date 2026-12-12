@@ -17,6 +17,9 @@ SQLite runs with `secure_delete=ON`. Retention cleanup runs at startup and every
 ## Access control
 There are no accounts. Each browser gets an anonymous session, and every chat, artifact, job, message, image and Q&A route resolves the chat through `require_chat`, which filters by `owner_id`. Chats from other sessions return `404`, so their existence isn't leaked. Tests cover cross-session access.
 
+## Hosted access
+A hosted deployment sets `ACCESS_CODE`. Without the code nobody can upload, read or run AI; only the health check and the code endpoint are open. Codes are compared in constant time, and wrong guesses are throttled per client (by Cloudflare's `CF-Connecting-IP`) and globally. The cookie is an HMAC of the code keyed by `DATA_ENCRYPTION_KEY`, so it reveals nothing and is invalidated when the code changes. `scripts/host.sh` will not open a tunnel without a code.
+
 ## Secrets
 - `GEMINI_API_KEY` and `DATA_ENCRYPTION_KEY` are read from environment or `backend/.env` (gitignored, created with mode 600). They are typed `SecretStr` and never logged, returned by `/api/meta`, or sent to the frontend. The browser only talks to `/api/*` through the same-origin proxy.
 - Losing `DATA_ENCRYPTION_KEY` makes stored chats unreadable. That's intended. Rotating the key means existing chats must be deleted.

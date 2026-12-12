@@ -12,6 +12,10 @@ import type {
   Meta,
 } from "./types";
 
+export const ACCESS_REQUIRED_EVENT = "gg:access-required";
+
+export type AccessStatus = { required: boolean; granted: boolean };
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -33,6 +37,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     const err = body?.error;
+    if (res.status === 401 && err?.code === "access_required" && typeof window !== "undefined") {
+      window.dispatchEvent(new Event(ACCESS_REQUIRED_EVENT));
+    }
     throw new ApiError(
       res.status,
       err?.code ?? "error",
@@ -51,6 +58,8 @@ const json = (body: unknown): RequestInit => ({
 export const api = {
   meta: () => request<Meta>("/api/meta"),
   health: () => request<{ status: string; ai_configured: boolean }>("/api/health"),
+  accessStatus: () => request<AccessStatus>("/api/access"),
+  enterAccess: (code: string) => request<AccessStatus>("/api/access", json({ code })),
   listChats: () => request<{ chats: ChatSummary[] }>("/api/chats"),
   getChat: (id: string) => request<ChatSummary>(`/api/chats/${id}`),
   uploadChat: (file: File, dateOrder?: string) => {

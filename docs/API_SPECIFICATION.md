@@ -8,6 +8,14 @@ Base path `/api`. In the browser, requests go through the Next.js rewrite, which
 - `Cache-Control: no-store` on all `/api/chats*` responses. Security headers on all responses: `nosniff`, `no-referrer`, `X-Frame-Options: DENY`.
 - Long work runs as **jobs**: the start endpoint returns `202 {"job": …}`, then poll `GET /jobs/{id}`.
 
+## Access code (hosted deployments)
+When `ACCESS_CODE` is set, every `/api/*` route except `/api/health` and `/api/access` returns `401 access_required` unless the request carries the `gg_access` cookie (httpOnly, 30 days; an HMAC of the code, so changing the code signs everyone out).
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/access` | `{required, granted}` |
+| POST | `/access` | `{"code"}` → sets the cookie. `401 access_denied` for a wrong code; `429 too_many_attempts` after 5 failures per client (or 50 in total) within 15 minutes. |
+
 ## System
 | Method | Path | Description |
 |---|---|---|

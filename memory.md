@@ -18,6 +18,11 @@ Verified on 2026-12-12:
 - Fixed from the review: a roast mocked a reaction to a friend's surgery (roast_v2/qa_review_v2); Wrapped captions were generic (wrapped_*_v2); roster refs ("P1") leaked into prose for phone-number names, and are now replaced with display names in `sanitize` (profiles and matches now sanitised too); the digit check flagged digits from the chat title and phone-number names.
 - Judgement call left to the owner: the default roast level "high" produces some edgy lines (e.g. "programmed on low self-esteem").
 
+## Hosting (Phase 13, 2026-12-12)
+- The owner hosts from their Mac: `./scripts/host.sh` starts a Cloudflare Quick Tunnel (random trycloudflare link, changes on restart) in front of a separate production instance on 3100/8100 with `data/hosted/`.
+- `ACCESS_CODE` lives in `backend/.env`; it was auto-generated and never shown in chat.
+- No domain yet. Upgrade path: a domain on Cloudflare, a named tunnel and Cloudflare Access. Fully-Cloudflare hosting would need D1/R2 because container disk is ephemeral.
+
 ## Exact next steps
 1. The user analyses a real export in the UI. Review output quality and cost per chat (`/api/chats/{id}/usage`).
 2. Tune prompts based on real output, and bump prompt versions when meaning changes.

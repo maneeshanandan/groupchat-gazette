@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 (Phase 13: hosting)
+- Access-code gate (`ACCESS_CODE`): `/api/access`, middleware blocking all other API routes, constant-time checks, throttling, HMAC cookie. Frontend shows a code screen.
+- `scripts/host.sh`: one command to host from the Mac through a Cloudflare Quick Tunnel, with a separate production instance (ports 3100/8100, `data/hosted/`), keep-awake and a guard that refuses to start without a code.
+- Verified through a real public tunnel: the page loads, the API is locked without the code, wrong codes are rejected, and the right code allows upload, stats and delete.
+
 ## 2026-12-12 (rename)
 - Renamed the product from "Your Chat Universe" to **Groupchat Gazette** across the UI, API title, AI system prompt, docs and package names. The session cookie is now `gg_session`, so sessions from before the rename no longer see their chats; chats expire within 72 hours anyway.
 

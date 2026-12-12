@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
+
+import { AccessGate } from "@/components/access-gate";
+
 import "./globals.css";
 
 const sans = Geist({ variable: "--font-geist", subsets: ["latin"] });
@@ -48,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <span>Your chats are encrypted at rest and deleted automatically.</span>
           </div>
         </footer>
+        <AccessGate />
       </body>
     </html>
   );

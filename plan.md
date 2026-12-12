@@ -19,6 +19,8 @@ The owner asked for the whole product end to end in one run, with no per-phase a
 | 11 | Frontend & UX | Full journey, progress, errors, empty states, responsive | `frontend/src/**` | All pages render without errors; lint, types and build clean | 1–10 | COMPLETED |
 | 12 | Integration & readiness | End-to-end, security, large chats, docs | Smoke tests, 30k-message run, security review, docs | All automated checks green; real Gemini verified | all, **Gemini key** | COMPLETED (real Gemini verified on a synthetic chat; prompt tuning on real exports ongoing) |
 
+| 13 | Hosting | Make the app reachable by friends from the owner's Mac | `scripts/host.sh`, Cloudflare Quick Tunnel, access-code gate | Public link works; API locked without the code; verified through the tunnel | Owner's Mac on | COMPLETED (2026-12-12) |
+
 ## Ongoing
 - Analyse real exports end to end, review output quality and tune prompts (bump versions when meaning changes).
 - Optional: enable billing and verify image generation (`scripts.verify_gemini --image`).

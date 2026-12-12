@@ -1,5 +1,27 @@
 # Deployment
 
+## Host from your Mac (Cloudflare Quick Tunnel), the current setup
+
+```bash
+./scripts/host.sh
+```
+
+This prints a public `https://….trycloudflare.com` link. What it does:
+- Refuses to go public without an `ACCESS_CODE` in `backend/.env`, and creates a random one on first run. Visitors enter it once; the API rejects everything else with `401 access_required`.
+- Builds and runs a **separate production copy** on ports 3100 (web) and 8100 (backend), with its own data in `data/hosted/`. Your dev servers on 3000/8000 are unaffected.
+- Runs `.tools/cloudflared` (Cloudflare's official binary, checksum-verified, git-ignored) as a Quick Tunnel: no Cloudflare account and no domain needed.
+- Keeps the Mac awake while running (`caffeinate`). Ctrl-C stops everything. Logs go to `data/hosted/logs/`.
+
+Limits: the link changes on every restart; it only works while the Mac is on and the script is running; Quick Tunnels are meant for testing and personal use; Cloudflare drops requests that take longer than about 100s (only Ask AI is synchronous, and it normally answers in seconds).
+
+To reinstall cloudflared: download `cloudflared-darwin-arm64.tgz` from <https://github.com/cloudflare/cloudflared/releases>, check its SHA-256 against the release, and extract it to `.tools/cloudflared`.
+
+**Upgrade path:** buy a domain on Cloudflare (about $10/year), then use a named tunnel (`cloudflared tunnel create`) for a stable hostname, and optionally Cloudflare Access for email login in front of the access code.
+
+Fully on Cloudflare (Workers + Containers) is not supported as written: container disk is ephemeral ("All disk is ephemeral by default"), so SQLite and the encrypted files would be lost whenever the container sleeps. That would need a storage migration to D1/R2.
+
+## Server deployment (VPS or PaaS)
+
 The app is two processes: the FastAPI backend and the Next.js frontend. The backend keeps state in `DATA_DIR` (SQLite + encrypted images), so it needs a persistent disk and **exactly one instance**, because the job runner and chat cache live in-process.
 
 ## Backend
