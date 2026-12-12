@@ -1,0 +1,38 @@
+# Secrets & local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private data — uploaded chats, analyses, images, databases
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+exports/
+*_chat.txt
+WhatsApp Chat*.txt
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

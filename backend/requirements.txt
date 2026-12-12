@@ -1,0 +1,8 @@
+# Runtime
+fastapi[standard]==0.168.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+google-genai==3.9.0
+cryptography==51.0.1
+python-multipart==0.0.34
+uvicorn==0.56.0
