@@ -47,8 +47,12 @@ async def main(check_image: bool) -> int:
             print(f"FAIL {tier:8} model={model} {exc.code}: {exc}")
     if check_image:
         try:
-            img, model = await ai.image("A simple flat illustration of a friendly paper airplane, original design, no text.",
-                                        chat_id=None, prompt_id="verify_image", aspect_ratio="1:1")
+            img, model = await ai.image(
+                "A simple flat illustration of a friendly paper airplane, original design, no text.",
+                chat_id=None,
+                prompt_id="verify_image",
+                aspect_ratio="1:1",
+            )
             print(f"OK   image    model={model} {img.mime_type} {len(img.data)} bytes")
         except AIError as exc:
             ok = False

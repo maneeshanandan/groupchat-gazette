@@ -42,6 +42,8 @@ def meta(request: Request) -> dict[str, Any]:
     state = get_state(request)
     return {
         **state.settings.public_summary(),
+        # Same source of truth as /api/health: whether the AI client can actually make calls.
+        "ai_configured": state.ai.configured,
         "default_config": DEFAULT_CONFIG.model_dump(),
         "universes": [
             {"key": k, "label": UNIVERSE_LABEL[k], "description": UNIVERSE_GUIDE.get(k, "Describe your own world.")}

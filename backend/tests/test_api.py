@@ -63,6 +63,7 @@ def test_health_and_meta(client: TestClient) -> None:
         "custom",
     }
     assert "gemini_api_key" not in str(meta).lower()
+    assert meta["ai_configured"] is True  # agrees with /api/health
 
 
 def test_upload_requires_consent_and_validates(client: TestClient) -> None:
@@ -214,6 +215,7 @@ def test_unknown_participant_and_bad_kind(client: TestClient) -> None:
 def test_unconfigured_ai_is_honest(unconfigured_client: TestClient) -> None:
     c = unconfigured_client
     assert c.get("/api/health").json()["ai_configured"] is False
+    assert c.get("/api/meta").json()["ai_configured"] is False
     chat = upload(c)
     assert c.get(f"/api/chats/{chat['id']}/stats").status_code == 200
     r = c.post(f"/api/chats/{chat['id']}/analysis", json={"kind": "group"})

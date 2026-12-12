@@ -26,7 +26,9 @@ def live_client(tmp_path):
     real = get_settings()
     if not real.ai_configured:
         pytest.skip("GEMINI_API_KEY not configured")
-    settings = make_settings(tmp_path, gemini_api_key=real.gemini_api_key, gemini_max_retries=3, chunk_target_tokens=24_000)
+    settings = make_settings(
+        tmp_path, gemini_api_key=real.gemini_api_key, gemini_max_retries=3, chunk_target_tokens=24_000
+    )
     with TestClient(create_app(settings)) as c:
         yield c
 
@@ -48,8 +50,12 @@ def test_live_end_to_end(live_client: TestClient) -> None:
     behaviour = c.get(f"/api/chats/{cid}/artifacts/behaviour", params={"subject": pid}).json()
     assert behaviour["data"]["observations"], behaviour["qa"]
 
-    for body in ({"kind": "group"}, {"kind": "universe", "universe": {"universe": "sitcom", "tone": "comedy"},
-                                       "config": {"depth": "quick"}}, {"kind": "lore"}, {"kind": "wrapped_group"}):
+    for body in (
+        {"kind": "group"},
+        {"kind": "universe", "universe": {"universe": "sitcom", "tone": "comedy"}, "config": {"depth": "quick"}},
+        {"kind": "lore"},
+        {"kind": "wrapped_group"},
+    ):
         job = run(c, cid, body) if body else None
         assert job and job["status"] == "succeeded", (body, job)
 

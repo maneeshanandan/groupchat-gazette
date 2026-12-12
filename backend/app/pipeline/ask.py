@@ -150,7 +150,7 @@ async def ask(engine: Engine, question: str) -> dict[str, Any]:
         "id": f"q{abs(hash((question, now_iso()))) % 10**10}",
         "question": question,
         "answer": answer.model_dump(),
-        "retrieved_count": len(msgs),
+        "retrieved_count": sum(1 for m in msgs if m.sender_id is not None),
         "qa": report.model_dump(),
         "model_id": meta.model_id,
         "prompt_version": meta.prompt_version,

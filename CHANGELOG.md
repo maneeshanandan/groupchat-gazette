@@ -1,0 +1,33 @@
+# Changelog
+
+## 2026-12-12
+
+### Phase 0–1: Architecture and foundation
+- Chose the stack: FastAPI + SQLite + Fernet + Next.js 16. Documented the reasons in docs/ARCHITECTURE.md.
+- Added config via pydantic-settings, encryption, the database schema, logging that excludes chat content, a JSON error envelope, security headers, an anonymous session cookie, the health and meta endpoints, and a retention cleanup loop.
+
+### Phase 2: WhatsApp parser
+- Parser for Android (12h/24h, dotted dates) and iOS bracket formats, with invisible-character cleanup, date-order detection, system/media/deleted/poll/location handling, multiline messages, group/direct detection and stable ids.
+- Upload accepts `.txt` or `.zip` (UTF-8/UTF-16/cp1252), enforces size, binary and zip-bomb limits, and requires consent.
+
+### Phase 3: Gemini integration
+- `LLMProvider` protocol, `GeminiProvider` (google-genai, JSON-schema output), `AIClient` with retries, schema/semantic repair, concurrency limits and usage/cost tracking. Coded errors with no fake fallbacks.
+- `scripts/verify_gemini.py` and a live test marker.
+
+### Phase 4–10: Analysis pipeline
+- Deterministic statistics (activity, heatmap, streaks, sessions, replies, eras, phrases, emojis, interactions).
+- Six passes: chunked intelligence + merge; windowed behaviour extraction + consolidation; Python and AI QA; personality; group and pair; entertainment (roasts, character matches from an 89-entry catalogue, universe cast and season, Wrapped, lore).
+- Cached artifacts with versioned cache keys, per-subject locks and a job runner with real progress.
+- Ask AI with BM25 + multilingual query expansion + topic evidence + neighbouring context.
+- Optional image generation (portraits, poster, episode covers), stored encrypted.
+
+### Phase 11: Frontend
+- Home (upload with consent, recent chats, delete all), chat shell with tabs, Overview charts with tables and tooltips, People (profile, evidence file, roasts, matches, settings), Group (+ pair explorer), Universe (dark "screen" theme, artwork slots), Wrapped (group and individual), Lore, Ask AI, Privacy page, evidence drawer with surrounding context.
+
+### Phase 12: Integration and hardening
+- Fixed: `/api/meta` reported `ai_configured` from settings instead of the live AI client; it now matches `/api/health` (regression assertions added).
+- Fixed: Ask AI `retrieved_count` counted system notices; it now counts participant messages only.
+- Fixed: chart axis ticks were truncated; counts now pluralise ("1 message"); an empty "phrase of the year" no longer renders “—”; constitution articles are numbered by position, not by the model.
+- Reworked data hooks to satisfy React 19 lint rules: no synchronous setState in effects, and no stale data shown for new inputs.
+- Verified a 30k-message chat through the full pipeline. Took headless-browser screenshots of every page.
+- Added README, LICENSE (MIT), AGENTS.md, memory.md, plan.md and the docs set.

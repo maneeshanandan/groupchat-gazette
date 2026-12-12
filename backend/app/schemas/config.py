@@ -58,6 +58,8 @@ TONE_GUIDE = {
     "balanced": "Insightful with a light, warm sense of humour.",
     "unfiltered": "Candid and direct — say the quiet part out loud — but never cruel.",
 }
+
+
 @dataclass(frozen=True)
 class DepthSettings:
     max_windows: int  # behaviour-extraction windows per participant
