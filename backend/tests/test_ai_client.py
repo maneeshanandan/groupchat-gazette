@@ -80,3 +80,16 @@ async def test_not_configured(tmp_path) -> None:
     with pytest.raises(AIError) as err:
         await client.structured("ask_expand", {"question": "q", "topics": "t"}, QueryExpansion, chat_id=None)
     assert err.value.code == "ai_not_configured"
+
+
+def test_daily_quota_message_names_model_and_reset() -> None:
+    from app.ai.gemini import _daily_quota_message
+
+    body = (
+        "429 RESOURCE_EXHAUSTED. {'error': {'message': 'Quota exceeded for metric: x, limit: 20, "
+        "model: gemini-3.8-flash, description: Generate content requests per day limit exceeded on Free Tier.', "
+        "'details': [{'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '5891s'}]}}"
+    )
+    msg = _daily_quota_message(body)
+    assert "gemini-3.8-flash" in msg and "1h 38m" in msg
+    assert _daily_quota_message("per day quota").startswith("Gemini's daily request limit is used up.")

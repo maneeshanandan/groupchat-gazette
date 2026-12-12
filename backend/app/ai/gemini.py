@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import time
 from typing import Any
 
@@ -33,6 +34,21 @@ def _usage(model: str, response: Any, started: float, images: int = 0) -> Usage:
 log = logging.getLogger(__name__)
 
 
+def _daily_quota_message(text: str) -> str:
+    """Name the exhausted model and when it resets, from Google's 429 body (which carries no chat content)."""
+    model = re.search(r"model: ([\w.-]+)", text)
+    delay = re.search(r"retryDelay'?\"?:\s*'?\"?(\d+)s", text)
+    which = f" for {model.group(1)}" if model else ""
+    when = ""
+    if delay:
+        minutes = int(delay.group(1)) // 60
+        when = f" It resets in about {minutes // 60}h {minutes % 60:02d}m (midnight Pacific)."
+    return (
+        f"Gemini's daily request limit{which} is used up.{when} "
+        "Try again after the reset, or enable billing / switch to a lighter model on the server."
+    )
+
+
 def _categorise(exc: Exception) -> AIError:
     if isinstance(exc, AIError):
         return exc
@@ -40,12 +56,9 @@ def _categorise(exc: Exception) -> AIError:
         code = getattr(exc, "code", None) or 0
         status = str(getattr(exc, "status", "") or "")
         if code == 429:
-            if "quota" in str(exc).lower() and "per day" in str(exc).lower():
-                return AIError(
-                    codes.QUOTA,
-                    "The Gemini daily quota is exhausted. Try again later or enable billing.",
-                    retryable=False,
-                )
+            text = str(exc)
+            if "quota" in text.lower() and "per day" in text.lower():
+                return AIError(codes.QUOTA, _daily_quota_message(text), retryable=False)
             return AIError(codes.RATE_LIMITED, "Gemini rate limit reached; retrying shortly.", retryable=True)
         if code in (401, 403) or status in ("UNAUTHENTICATED", "PERMISSION_DENIED"):
             return AIError(

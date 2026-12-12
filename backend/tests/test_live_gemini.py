@@ -30,8 +30,15 @@ def live_client(tmp_path):
     real = get_settings()
     if not real.ai_configured:
         pytest.skip("GEMINI_API_KEY not configured")
+    # Use the models configured in backend/.env (make_settings ignores .env).
     settings = make_settings(
-        tmp_path, gemini_api_key=real.gemini_api_key, gemini_max_retries=3, chunk_target_tokens=24_000
+        tmp_path,
+        gemini_api_key=real.gemini_api_key,
+        gemini_model_analysis=real.gemini_model_analysis,
+        gemini_model_fast=real.gemini_model_fast,
+        gemini_model_image=real.gemini_model_image,
+        gemini_max_retries=3,
+        chunk_target_tokens=24_000,
     )
     with TestClient(create_app(settings)) as c:
         yield c
