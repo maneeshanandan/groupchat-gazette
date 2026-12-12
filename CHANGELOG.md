@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-12 (later): live Gemini verified
+- `scripts.verify_gemini` and the live end-to-end test pass against real Gemini (13 calls, ≈ $0.12).
+- Fixed: the live test waited only 20s per job; real stages take 47–142s, so it now waits up to 600s.
+- Gemini 5xx responses and unexpected exceptions are now logged with status or exception type only (never content), so local bugs can't pass as "Gemini unavailable".
+
 ## 2026-12-12
 
 ### Phase 0–1: Architecture and foundation

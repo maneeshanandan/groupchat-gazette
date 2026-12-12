@@ -111,7 +111,7 @@ Details in [docs/TESTING.md](docs/TESTING.md).
 
 ## Status
 
-Feature-complete and verified end to end with automated tests and a test-only fake AI provider. The live Gemini integration is implemented but has not yet been verified with a real API key — see [plan.md](plan.md) and [docs/EXTERNAL_DEPENDENCIES.md](docs/EXTERNAL_DEPENDENCIES.md). Deployment notes: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Feature-complete and verified end to end, including against the real Gemini API (structured outputs on both text models plus a live end-to-end pipeline test). AI artwork generation is implemented but not yet verified against the live image model (it needs a billing-enabled project). See [plan.md](plan.md). Deployment notes: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Contributing
 

@@ -21,6 +21,10 @@ from .test_api import synthetic_chat
 pytestmark = pytest.mark.live
 
 
+# Real model calls: a full stage with retries can take minutes.
+LIVE_TIMEOUT = 600
+
+
 @pytest.fixture
 def live_client(tmp_path):
     real = get_settings()
@@ -43,7 +47,7 @@ def test_live_end_to_end(live_client: TestClient) -> None:
     chat = r.json()
     cid, pid = chat["id"], chat["participants"][0]["id"]
 
-    job = run(c, cid, {"kind": "roasts", "participant_id": pid, "config": {"depth": "quick"}})
+    job = run(c, cid, {"kind": "roasts", "participant_id": pid, "config": {"depth": "quick"}}, timeout=LIVE_TIMEOUT)
     assert job["status"] == "succeeded", job
     profile = c.get(f"/api/chats/{cid}/artifacts/profile", params={"subject": pid}).json()
     assert profile["data"]["archetype_title"] and _english(" ".join(profile["data"]["narrative"]))
@@ -56,7 +60,7 @@ def test_live_end_to_end(live_client: TestClient) -> None:
         {"kind": "lore"},
         {"kind": "wrapped_group"},
     ):
-        job = run(c, cid, body) if body else None
+        job = run(c, cid, body, timeout=LIVE_TIMEOUT) if body else None
         assert job and job["status"] == "succeeded", (body, job)
 
     r = c.post(f"/api/chats/{cid}/ask", json={"question": "What do they keep planning?"})

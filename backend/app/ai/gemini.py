@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import time
 from typing import Any
 
@@ -27,6 +28,9 @@ def _usage(model: str, response: Any, started: float, images: int = 0) -> Usage:
         images=images,
         duration_ms=int((time.monotonic() - started) * 1000),
     )
+
+
+log = logging.getLogger(__name__)
 
 
 def _categorise(exc: Exception) -> AIError:
@@ -56,12 +60,15 @@ def _categorise(exc: Exception) -> AIError:
                 codes.BAD_REQUEST, "The configured Gemini model was not found. Check the GEMINI_MODEL_* settings."
             )
         if code >= 500:
+            log.warning("gemini returned %s %s", code, status)
             return AIError(codes.SERVER, "Gemini is temporarily unavailable.", retryable=True)
         return AIError(codes.BAD_REQUEST, f"Gemini request failed ({code}).")
     if isinstance(exc, (httpx.TimeoutException, asyncio.TimeoutError)):
         return AIError(codes.TIMEOUT, "Gemini took too long to respond.", retryable=True)
     if isinstance(exc, httpx.HTTPError | OSError):
         return AIError(codes.NETWORK, "Network error while contacting Gemini.", retryable=True)
+    # Type only: exception messages may echo request content.
+    log.warning("unexpected error during Gemini call: %s", type(exc).__name__)
     return AIError(codes.SERVER, "Unexpected error while contacting Gemini.", retryable=True)
 
 

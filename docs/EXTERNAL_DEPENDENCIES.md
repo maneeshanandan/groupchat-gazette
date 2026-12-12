@@ -8,7 +8,7 @@
 | 4 | npm packages (Next.js, React, Tailwind) | Frontend | 1 | AGENT | `cd frontend && npm install` | `npm run build` | VERIFIED |
 | 5 | SQLite | Database | 1 | AGENT | Built into Python; file at `data/app.db` | backend health check reports DB ok | VERIFIED |
 | 6 | `DATA_ENCRYPTION_KEY` | Encrypt stored chats/artifacts | 1 | AGENT (local dev) / USER (production) | `backend/scripts/generate_key.py` writes a key to `backend/.env` | health check `encryption: ok` | VERIFIED (local dev key generated) |
-| 7 | **Gemini API key** (`GEMINI_API_KEY`) | All AI analysis, Ask AI, images | 3 | **USER** | See README "Gemini API key" — create in Google AI Studio, paste into `backend/.env` locally (never in chat) | `backend/.venv/bin/python -m scripts.verify_gemini` performs a real structured call | AWAITING USER |
+| 7 | **Gemini API key** (`GEMINI_API_KEY`) | All AI analysis, Ask AI, images | 3 | **USER** | See README "Gemini API key" — create in Google AI Studio, paste into `backend/.env` locally (never in chat) | `backend/.venv/bin/python -m scripts.verify_gemini` performs a real structured call | VERIFIED 2026-12-12 (both text tiers; live end-to-end test passed) |
 | 8 | Gemini billing (paid tier) | Image generation (`gemini-3.1-flash-image` has no free tier); higher rate limits for large chats | 8 | **USER** (optional) | Enable billing on the AI Studio project | `scripts.verify_gemini --image` | AWAITING USER (optional) |
 | 9 | Hosting (backend + frontend) | Production deployment | 12 | USER | See docs/DEPLOYMENT.md | — | NOT STARTED (not required for local use) |
 

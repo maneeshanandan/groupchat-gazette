@@ -34,6 +34,9 @@ npm run build
 - Ran headless Chrome over every page with the backend temporarily using the fake provider (from a scratch script, not part of the app): zero console errors. Screenshots were reviewed, and the fixes are listed in CHANGELOG.
 - A synthetic 30,000-message chat through the API with the fake provider: upload 0.4s, stats 1.6s; 31 intelligence chunks and a hierarchical merge; every analysis kind succeeded.
 
+## Live Gemini (2026-12-12)
+- `scripts.verify_gemini`: both text tiers returned validated structured output.
+- `pytest -m live`: passed in 6m53s. 13 calls, all OK, ≈ $0.12. Jobs: 142s (roasts with all upstream stages), 47–72s each for the others. Live jobs use a 600s wait (`LIVE_TIMEOUT`).
+
 ## Not yet verified
-- Real Gemini responses, latency and rate limits (needs `GEMINI_API_KEY`). Once the key is set, run `scripts.verify_gemini` and `pytest -m live`, then analyse a real export end to end.
 - Image generation against the real image model (needs billing).

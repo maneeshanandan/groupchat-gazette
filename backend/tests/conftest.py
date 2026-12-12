@@ -66,7 +66,7 @@ def wait_job(client: TestClient, job_id: str, timeout: float = 20) -> dict:
     raise AssertionError("job timed out")
 
 
-def run(client: TestClient, chat_id: str, body: dict) -> dict:
+def run(client: TestClient, chat_id: str, body: dict, timeout: float = 20) -> dict:
     r = client.post(f"/api/chats/{chat_id}/analysis", json=body)
     assert r.status_code == 202, r.text
-    return wait_job(client, r.json()["job"]["id"])
+    return wait_job(client, r.json()["job"]["id"], timeout=timeout)

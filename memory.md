@@ -3,7 +3,7 @@
 _Last updated: 2026-12-12_
 
 ## Current state
-All phases 0–12 are implemented. Everything is verified locally **except real Gemini calls**: no `GEMINI_API_KEY` is configured yet, which is BLOCKED BY USER ACTION. With the key missing, the app runs honestly: uploads and statistics work, and AI endpoints return `503 ai_not_configured`.
+All phases 0–12 are implemented and verified, including real Gemini (2026-12-12): `scripts.verify_gemini` passed on both text tiers, and `pytest -m live` passed. The live test ran roasts (with all upstream stages), group, a sitcom universe, lore, group Wrapped and Ask on a 160-message synthetic chat: 13 calls, all OK, ≈ $0.12 at paid-tier prices, ≈ 7 minutes in total (the first person-level job took 142s because it includes intelligence, behaviour, QA and personality). One earlier run hit two transient Gemini 5xx errors on `behaviour_window`; a rerun was clean. Gemini 5xx and unexpected errors are now logged by type/status (never content).
 
 Verified on 2026-12-12:
 - Backend: 37 tests pass (the live test is skipped without a key); ruff and mypy are clean.
@@ -13,11 +13,9 @@ Verified on 2026-12-12:
 - 30k-message synthetic chat through the full API: upload 0.4s, stats 1.6s; intelligence split into 31 chunks plus a hierarchical merge.
 
 ## Exact next steps
-1. The user adds `GEMINI_API_KEY` to `backend/.env`.
-2. Run `cd backend && .venv/bin/python -m scripts.verify_gemini` and `.venv/bin/pytest -m live -s`.
-3. Run a real export end to end (people, group, universe, wrapped, lore, ask). Check output quality, token usage per chat (`/api/chats/{id}/usage`) and the response times under the 180s Next proxy timeout (jobs are async, so only `/ask` is synchronous).
-4. Tune prompts based on real output, and bump prompt versions when meaning changes.
-5. Optional: billing for images, then `verify_gemini --image`.
+1. The user analyses a real export in the UI. Review output quality and cost per chat (`/api/chats/{id}/usage`).
+2. Tune prompts based on real output, and bump prompt versions when meaning changes.
+3. Optional: billing for images, then `verify_gemini --image`.
 
 ## Architectural decisions (details in docs/ARCHITECTURE.md)
 - SQLite (WAL) with Fernet-encrypted blobs. One encrypted messages blob per chat. The raw upload is never written to disk.
@@ -43,7 +41,7 @@ Verified on 2026-12-12:
 - Models: `gemini-3.8-flash` (analysis), `gemini-3.5-flash-lite` (fast), `gemini-3.1-flash-image` (images; no free tier). Prices are in `app/ai/pricing.py`.
 
 ## Known issues / limitations
-- Real Gemini output quality, latency and rate limits are unverified (blocked on the key).
+- Output quality has only been checked on synthetic chats so far. Person-level analyses take 1–3 minutes on real Gemini (async jobs with progress).
 - Ask AI is a synchronous request. A very slow model call could hit the 180s proxy timeout; it would then surface as an error, not a fake answer.
 - Images depend on Gemini image-model availability and billing. Failures are shown per slot and never block text.
 - A single process holds an in-memory chat LRU and job runner, so it can't scale horizontally without moving jobs to a queue (documented in DEPLOYMENT.md).
