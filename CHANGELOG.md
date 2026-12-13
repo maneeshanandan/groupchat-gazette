@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-13 (recovery links)
+- Each chat has a **Recovery link** (button in the chat header). Opening it in any browser moves the chat there, along with everything generated for it. This fixes chats "disappearing" when the hosted link changes. The link stays the same, and stops working when the chat auto-deletes.
+- New `/recover` page: claims the chat from the link's `#` fragment, or from a pasted link (for a site that has moved to a new address). Linked from the nav and footer.
+- API: `POST /api/chats/{id}/recovery` (owner only) and `POST /api/recover`. New table `chat_recovery` (hashed and encrypted tokens, cascade-deleted with the chat).
+- `scripts/recovery_link.py`: lists stored chats (id, size and dates only) and prints a recovery link, so the owner can hand chats back after restarting `host.sh`.
+
 ## 2026-12-12 (graphics follow-up)
 - Evidence buttons and the evidence drawer are colourless again (plain line bubble, neutral highlight).
 - Monogram colours follow an irregular order, so neighbours in the people grid never share a colour along a row or down a column.

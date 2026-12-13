@@ -14,6 +14,14 @@ This prints a public `https://….trycloudflare.com` link. What it does:
 - Runs `.tools/cloudflared` (Cloudflare's official binary, checksum-verified, git-ignored) as a Quick Tunnel: no Cloudflare account and no domain needed.
 - Keeps the Mac awake while running (`caffeinate`). Ctrl-C stops everything. Logs go to `data/hosted/logs/`.
 
+Recovering chats after a restart: the new link is a new site to browsers, so visitors no longer see their chats. A visitor who copied a chat's **Recovery link** opens `/recover` on the new address and pastes it. As the owner you can also print one:
+```bash
+cd backend
+.venv/bin/python -m scripts.recovery_link --data-dir data/hosted list
+.venv/bin/python -m scripts.recovery_link --data-dir data/hosted link chat_… --base https://<new>.trycloudflare.com
+```
+Whoever opens a recovery link takes the chat over, so send each one only to the person who uploaded that chat.
+
 Limits: the link changes on every restart; it only works while the Mac is on and the script is running; Quick Tunnels are meant for testing and personal use; Cloudflare drops requests that take longer than about 100s (only Ask AI is synchronous, and it normally answers in seconds).
 
 To reinstall cloudflared: download `cloudflared-darwin-arm64.tgz` from <https://github.com/cloudflare/cloudflared/releases>, check its SHA-256 against the release, and extract it to `.tools/cloudflared`.

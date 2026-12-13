@@ -10,12 +10,15 @@ Group chats contain private messages from people who never signed up for this ap
 | Analyses, Q&A history | `artifacts.payload` | Fernet-encrypted | same |
 | Generated images | `data/images/<chat>/…` | Fernet-encrypted files, served only to the owner | same |
 | Usage accounting | `ai_usage` | contains no content | same (cascade) |
+| Recovery token | `chat_recovery` | SHA-256 for lookup plus a Fernet-encrypted copy; 256-bit random | until the chat expires or is deleted (cascade) |
 | Session token | browser cookie | httpOnly, SameSite=Lax, `Secure` in production; DB stores only its SHA-256 | 30 days |
 
 SQLite runs with `secure_delete=ON`. Retention cleanup runs at startup and every 30 minutes.
 
 ## Access control
 There are no accounts. Each browser gets an anonymous session, and every chat, artifact, job, message, image and Q&A route resolves the chat through `require_chat`, which filters by `owner_id`. Chats from other sessions return `404`, so their existence isn't leaked. Tests cover cross-session access.
+
+**Recovery links.** Sessions are per hostname, so a new tunnel address (or a new browser) loses access. The owner can show a chat's recovery link, `/recover#<token>`. Opening it moves the chat to that browser (`POST /api/recover`), and the old session gets `404`. The token is 256 bits from `secrets`, stored only as a SHA-256 hash plus an encrypted copy. It sits in the URL fragment, so it never reaches server or proxy logs or a `Referer`; the page sends it in a POST body, and it is never logged. It is a bearer credential: anyone holding it can take the chat over until it expires, as the UI says. Unknown and expired tokens both return the same `404`. The owner of the machine can print a link for a hosted chat with `scripts/recovery_link.py`, which lists chats by id, size and dates only.
 
 ## Hosted access
 A hosted deployment sets `ACCESS_CODE`. Without the code nobody can upload, read or run AI; only the health check and the code endpoint are open. Codes are compared in constant time, and wrong guesses are throttled per client (by Cloudflare's `CF-Connecting-IP`) and globally. The cookie is an HMAC of the code keyed by `DATA_ENCRYPTION_KEY`, so it reveals nothing and is invalidated when the code changes. `scripts/host.sh` will not open a tunnel without a code unless the owner chooses `--public`. Public mode trades the code for caps: per-visitor hourly limits on uploads and AI runs and a daily total for AI runs, so a leaked link can't drain the Gemini credit or fill the disk. Chats stay private to each visitor's own session cookie in both modes.

@@ -38,6 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/" className="hover:text-ink">
                 My chats
               </Link>
+              <Link href="/recover" className="hidden hover:text-ink sm:inline">
+                Recover
+              </Link>
               <Link href="/privacy" className="hover:text-ink">
                 Privacy
               </Link>
@@ -50,7 +53,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-line py-6 font-mono text-[11px] leading-relaxed text-muted">
           <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5">
             <span>Entertainment, not psychology. Reports describe chat behaviour only — never a whole person.</span>
-            <span>Your chats are encrypted at rest and deleted automatically.</span>
+            <span>
+              Your chats are encrypted at rest and deleted automatically.{" "}
+              <Link href="/recover" className="underline underline-offset-4 hover:text-ink">
+                Recover a chat
+              </Link>
+            </span>
           </div>
         </footer>
         <AccessGate />

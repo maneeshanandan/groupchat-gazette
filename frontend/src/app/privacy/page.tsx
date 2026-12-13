@@ -11,6 +11,10 @@ export default function PrivacyPage() {
       <ul className="mt-3 list-disc space-y-2 pl-5">
         <li>The parsed messages and every analysis, encrypted at rest. The original file is never saved.</li>
         <li>Your chats are tied to an anonymous browser session. Nobody else can open them.</li>
+        <li>
+          Each chat has a recovery link you can show from its header. Opening it moves the chat to that browser, so treat it like a
+          key: anyone you give it to can take the chat over.
+        </li>
         <li>Everything is deleted automatically after the retention period shown on each chat, or immediately when you press Delete.</li>
         <li>Server logs contain identifiers and timings only — never message text or names.</li>
       </ul>

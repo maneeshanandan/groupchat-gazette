@@ -33,6 +33,9 @@ Indexes: `owner_id`, `expires_at`.
 ### `jobs`
 `id, chat_id (FK cascade), kind, subject, params (non-sensitive JSON), status (queued/running/succeeded/failed), progress_done, progress_total, progress_label, error_code, error_message, created_at, updated_at`. On startup, jobs left `queued`/`running` are marked failed so they can be retried.
 
+### `chat_recovery`
+`chat_id (PK, FK cascade), token_hash (UNIQUE, SHA-256 of the token), token (Fernet-encrypted, so the owner can be shown the same link again), created_at`. One row per chat, created the first time the owner asks for a recovery link. `/api/recover` looks the token up by hash and changes `chats.owner_id`.
+
 ### `ai_usage`
 One row per model call: `chat_id (FK cascade), prompt_id, model_id, input_tokens, output_tokens, thinking_tokens, images, cost_usd (estimated), duration_ms, ok, error_code, created_at`. It holds no prompt or response content.
 

@@ -1,6 +1,6 @@
 # memory.md — persistent development context
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-13_
 
 ## Current state
 All phases 0–12 are implemented and verified, including real Gemini (2026-12-12): `scripts.verify_gemini` passed on both text tiers, and `pytest -m live` passed. The live test ran roasts (with all upstream stages), group, a sitcom universe, lore, group Wrapped and Ask on a 160-message synthetic chat: 13 calls, all OK, ≈ $0.12 at paid-tier prices, ≈ 7 minutes in total (the first person-level job took 142s because it includes intelligence, behaviour, QA and personality). One earlier run hit two transient Gemini 5xx errors on `behaviour_window`; a rerun was clean. Gemini 5xx and unexpected errors are now logged by type/status (never content).
@@ -25,6 +25,13 @@ Verified on 2026-12-12:
 - Hosting stays Mac-only (owner's decision): they declined a $5/mo Cloudflare plan and a free VM. A Cloudflare Workers Builds project linked to the GitHub repo fails to build; advised deleting it or disconnecting Git.
 - No domain yet. Upgrade path: a domain on Cloudflare, a named tunnel and Cloudflare Access. Fully-Cloudflare hosting would need D1/R2 because container disk is ephemeral.
 
+## Recovery links (2026-12-13)
+- Why: sessions are per hostname and Quick Tunnel links change on restart, so visitors lost their chats (the data was still in `data/hosted/`).
+- `chat_recovery` table; `POST /api/chats/{id}/recovery` (owner) and `POST /api/recover` (moves `owner_id`). The token goes in the URL fragment (`/recover#…`). `scripts/recovery_link.py --data-dir data/hosted list|link ID --base URL` lets the owner reissue links.
+- The token is a bearer key: the old session loses the chat when someone recovers it. There is no rotation or revocation; deleting the chat is the revocation. Add rotation only if asked.
+- Reaches the hosted site only after the owner restarts `host.sh`, which rebuilds.
+- Preview builds are now made from a scratchpad copy of `frontend/`, with node_modules cloned via `cp -c` because symlinks fail under Turbopack. Building in place overwrites the `.next` that the hosted `next start` serves.
+
 ## Homepage design (2026-12-12)
 - Risograph editorial style, based on the owner's references (Belle Duffner portfolio, Woset, Papyrcuts poster). Colour appears only as off-register plates behind black line work: riso blue, the vermilion accent and riso yellow.
 - Owner's rule: no decorative doodles or characters on the upload screen. Characters belong to the homepage/example sections only. Every glyph must illustrate a product fact.
@@ -32,7 +39,7 @@ Verified on 2026-12-12:
 - Figures: `Figure` + drawings in `components/glyphs.tsx`. Lines use currentColor and carry pathLength=1 for the draw-in. Plates are offset via CSS (`[data-plate]`). `AnalysisPanel` takes `figure={{ caption, drawing }}` for its empty state. Keep figures limited to contextual spots.
 - The upload card is printer paper (`.feedpaper`), with no offset plate (owner disliked the blue "border").
 - Colour meanings: evidence UI stays colourless (owner asked); each person keeps one plate colour via `AVATAR_ORDER` (irregular, no repeats in a 3-column grid); yellow = awards and fiction props. Group page has a measured reply map (`ReplyMap`, from `stats.interactions`). Measured values are mono; names and prose are serif. `DrawOnView` plays the draw-in for a group of glyphs.
-- To review result pages without Gemini: a scratch script runs `create_app(make_settings(tmp), provider=FakeProvider())` on another port, plus `BACKEND_URL=... npm run build && next start` on another port. Rebuild normally afterwards.
+- To review result pages without Gemini: a scratch script runs `create_app(make_settings(tmp), provider=FakeProvider())` on another port, plus `BACKEND_URL=... next build && next start` on another port, built from a copy of `frontend/` (see Recovery links).
 
 ## Exact next steps
 1. The user analyses a real export in the UI. Review output quality and cost per chat (`/api/chats/{id}/usage`).

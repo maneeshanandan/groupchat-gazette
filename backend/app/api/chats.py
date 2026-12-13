@@ -1,4 +1,4 @@
-"""Upload, listing, inspection, statistics, evidence lookup and deletion of chats."""
+"""Upload, listing, inspection, statistics, evidence lookup, recovery links and deletion of chats."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import logging
 from typing import Annotated, Any
 
 from fastapi import APIRouter, File, Form, HTTPException, Query, Request, Response, UploadFile
+from pydantic import BaseModel, Field
 
 from app.parsing.models import DateOrder, MessageType
 from app.parsing.upload import extract_chat_text
@@ -170,3 +171,31 @@ def delete_session(request: Request) -> Response:
     resp = Response(status_code=204)
     resp.delete_cookie(SESSION_COOKIE, path="/")
     return resp
+
+
+RECOVER_INVALID = {"code": "not_found", "message": "This recovery link is not valid, or the chat has expired."}
+
+
+class RecoverRequest(BaseModel):
+    token: str = Field(min_length=20, max_length=64)
+
+
+@router.post("/chats/{chat_id}/recovery")
+def get_recovery_token(request: Request, chat_id: str) -> dict[str, str]:
+    """The chat's recovery token (owner only). The same token is returned every time."""
+    require_chat(request, chat_id)
+    return {"token": get_state(request).store.recovery_token(chat_id)}
+
+
+@router.post("/recover")
+def recover_chat(request: Request, response: Response, body: RecoverRequest) -> dict[str, str]:
+    """Move the chat a recovery token belongs to into the caller's session (creating one if needed)."""
+    if not body.token.isascii():
+        raise HTTPException(404, detail=RECOVER_INVALID)
+    state = get_state(request)
+    owner = ensure_owner(request, response)
+    chat_id = state.store.recover_chat(body.token, owner)
+    if chat_id is None:
+        raise HTTPException(404, detail=RECOVER_INVALID)
+    log.info("chat %s recovered into a session", chat_id)
+    return {"chat_id": chat_id}

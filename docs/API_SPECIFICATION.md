@@ -33,6 +33,8 @@ With `PUBLIC_MODE=true` there is no code (`/access` reports `required: false`). 
 | GET | `/chats/{id}/stats` | Deterministic `ChatStats` (`stats_v1`): totals, monthly/hourly/weekday×hour, streaks, busiest day, sessions, replies, per-participant stats, emojis, phrases, eras, interactions. |
 | GET | `/chats/{id}/messages?ids=m1,m2` / `?around=m5&radius=4` | Evidence lookup (max 60 ids; radius ≤ 25). |
 | GET | `/chats/{id}/usage` | AI calls, tokens and estimated cost per model for this chat. |
+| POST | `/chats/{id}/recovery` | Owner only. Returns `{token}`, the chat's recovery token, created on first call and the same on every later call. The UI shows it as `{origin}/recover#{token}`. |
+| POST | `/recover` | Body `{token}`. Moves the chat into the caller's session, creating a session cookie if there is none, and returns `{chat_id}`. The previous session loses access. `404 not_found` if the token is unknown or the chat has expired; `422` if malformed. Behind the access code like every other route. |
 | DELETE | `/chats/{id}` | `204`. Deletes the chat, its artifacts, jobs, Q&A, usage and image files. |
 | DELETE | `/session` | `204`. Deletes every chat in this session and clears the cookie. |
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import secrets
 import shutil
 import threading
@@ -21,6 +22,10 @@ from app.parsing.models import ParsedChat
 
 def now_iso() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def _token_hash(token: str) -> str:
+    return hashlib.sha256(token.encode("ascii")).hexdigest()
 
 
 def new_id(prefix: str) -> str:
@@ -169,6 +174,33 @@ class Store:
         for cid in ids:
             self.delete_chat(cid)
         return len(ids)
+
+    # ------------------------------------------------------------------ recovery
+    def recovery_token(self, chat_id: str) -> str:
+        """Return the chat's recovery token, creating it on first use. Caller must have checked ownership."""
+        with self.db.tx() as conn:
+            row = conn.execute("SELECT token FROM chat_recovery WHERE chat_id = ?", (chat_id,)).fetchone()
+            if row is not None:
+                return self.cipher.decrypt(row["token"]).decode("ascii")
+            token = secrets.token_urlsafe(32)
+            conn.execute(
+                "INSERT INTO chat_recovery (chat_id, token_hash, token, created_at) VALUES (?,?,?,?)",
+                (chat_id, _token_hash(token), self.cipher.encrypt(token.encode("ascii")), now_iso()),
+            )
+            return token
+
+    def recover_chat(self, token: str, owner_id: str) -> str | None:
+        """Move the unexpired chat a recovery token belongs to into ``owner_id``'s session; return its id."""
+        with self.db.tx() as conn:
+            row = conn.execute(
+                "SELECT c.id FROM chat_recovery r JOIN chats c ON c.id = r.chat_id"
+                " WHERE r.token_hash = ? AND c.expires_at >= ?",
+                (_token_hash(token), now_iso()),
+            ).fetchone()
+            if row is None:
+                return None
+            conn.execute("UPDATE chats SET owner_id = ? WHERE id = ?", (owner_id, row["id"]))
+            return str(row["id"])
 
     def expired_chat_ids(self) -> list[str]:
         return [r["id"] for r in self.db.fetchall("SELECT id FROM chats WHERE expires_at < ?", (now_iso(),))]

@@ -32,6 +32,13 @@ CREATE TABLE IF NOT EXISTS chats (
 CREATE INDEX IF NOT EXISTS ix_chats_owner ON chats(owner_id);
 CREATE INDEX IF NOT EXISTS ix_chats_expires ON chats(expires_at);
 
+CREATE TABLE IF NOT EXISTS chat_recovery (
+    chat_id TEXT PRIMARY KEY REFERENCES chats(id) ON DELETE CASCADE,
+    token_hash TEXT NOT NULL UNIQUE, -- sha256 of the recovery token; lookups go through this
+    token BLOB NOT NULL,             -- encrypted token, so the owner can see the same link again
+    created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS artifacts (
     id TEXT PRIMARY KEY,
     chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
