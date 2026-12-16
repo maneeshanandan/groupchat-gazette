@@ -3,6 +3,7 @@ import { Doto, IBM_Plex_Mono, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 
 import { AccessGate } from "@/components/access-gate";
+import { SHOWCASE } from "@/lib/showcase";
 
 import "./globals.css";
 
@@ -36,11 +37,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </Link>
             <nav className="flex items-center gap-5 font-mono text-[13px] text-ink-2">
               <Link href="/" className="hover:text-ink">
-                My chats
+                {SHOWCASE ? "Home" : "My chats"}
               </Link>
-              <Link href="/recover" className="hidden hover:text-ink sm:inline">
-                Recover
-              </Link>
+              {!SHOWCASE && (
+                <Link href="/recover" className="hidden hover:text-ink sm:inline">
+                  Recover
+                </Link>
+              )}
               <Link href="/privacy" className="hover:text-ink">
                 Privacy
               </Link>
@@ -53,12 +56,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-line py-6 font-mono text-[11px] leading-relaxed text-muted">
           <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5">
             <span>Entertainment, not psychology. Reports describe chat behaviour only — never a whole person.</span>
-            <span>
+            {!SHOWCASE && <span>
               Your chats are encrypted at rest and deleted automatically.{" "}
               <Link href="/recover" className="underline underline-offset-4 hover:text-ink">
                 Recover a chat
               </Link>
-            </span>
+            </span>}
           </div>
         </footer>
         <AccessGate />

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { ACCESS_REQUIRED_EVENT, ApiError, api } from "@/lib/api";
 
+import { SHOWCASE } from "@/lib/showcase";
+
 import { Button, Notice } from "./ui";
 
 export function AccessGate() {
@@ -31,7 +33,7 @@ export function AccessGate() {
     if (locked) input.current?.focus();
   }, [locked]);
 
-  if (!locked) return null;
+  if (SHOWCASE || !locked) return null;
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -4,9 +4,14 @@ import type { NextConfig } from "next";
 // first-party and no secret or backend URL is exposed to the browser.
 const backendUrl = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
 
+// `npm run build:showcase` writes a static site of the sample chat to out-showcase/ (see lib/showcase.ts).
+const showcase = process.env.NEXT_PUBLIC_SHOWCASE === "1";
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static export doesn't support cache components, rewrites or headers (headers are in showcase/_headers).
+  ...(showcase
+    ? { output: "export" as const, distDir: "out-showcase" }
+    : { cacheComponents: true, partialPrefetching: true }),
   poweredByHeader: false,
   experimental: {
     // AI calls (Ask AI) can take longer than the 30s default proxy timeout.
@@ -20,6 +25,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  ...(showcase ? {} : {
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${backendUrl}/api/:path*` }];
   },
@@ -35,6 +41,7 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  }),
 };
 
 export default nextConfig;

@@ -1,0 +1,8 @@
+// Static showcase of the sample chat on Cloudflare Workers (free plan: static assets only, no Worker script).
+// Deploy from frontend/ with: npm run deploy:showcase
+{
+  "name": "groupchat-gazette",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "../out-showcase", "not_found_handling": "404-page" }
+}

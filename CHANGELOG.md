@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 (static showcase on Cloudflare)
+- New showcase edition: a static build of the sample chat for Cloudflare Workers' free plan. It stays online without the Mac and has no server, uploads or AI calls. Controls that need a server are removed, and the page says it is the demo edition.
+- `npm run build:showcase` and `npm run deploy:showcase` (in `frontend/`), `scripts/export_showcase.py`, `frontend/showcase/`. A test fails if the showcase data drifts from the sample.
+
 ## 2026-12-16 (sample chat and hackathon kit)
 - Homepage: **Explore a sample chat** opens an invented five-person group with every section already generated, so visitors can try the app without uploading a private conversation or waiting for AI. The chat header says it is a sample. Each visitor gets a private copy, and opening it again returns the same one.
 - The sample's analyses are real pipeline output, written by `scripts/build_sample.py` to `backend/app/data/sample/analysis.json`. Rerun the script after changing prompts, the schema or models.

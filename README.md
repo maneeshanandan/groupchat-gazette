@@ -101,6 +101,10 @@ cd frontend && npm run dev
 
 Open <http://localhost:3000>.
 
+## Always-on demo
+
+`cd frontend && npm run deploy:showcase` publishes the sample chat as a free static site on Cloudflare. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 ## Hosting from your Mac
 
 `./scripts/host.sh` publishes the app through a free Cloudflare Quick Tunnel, protected by an access code, and prints the link. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:showcase": "NEXT_PUBLIC_SHOWCASE=1 next build && cp showcase/_headers out-showcase/_headers",
+    "deploy:showcase": "npm run build:showcase && npx --yes wrangler@4.174.0 deploy -c showcase/wrangler.jsonc"
   },
   "dependencies": {
     "next": "16.5.1",

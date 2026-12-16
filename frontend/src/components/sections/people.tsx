@@ -20,6 +20,8 @@ import {
 import { Avatar, useChat } from "../chat-context";
 import { EvidenceButton } from "../evidence";
 import { ProfileDrawing } from "../glyphs";
+import { SHOWCASE } from "@/lib/showcase";
+
 import { AnalysisPanel } from "../generate";
 import { Button, EmptyState, Eyebrow, Field, KindTag, Segmented, Select, SectionTitle, cx, count } from "../ui";
 
@@ -263,16 +265,18 @@ function Roasts({ pid, name, config }: { pid: string; name: string; config: Anal
           <p className="mt-1 text-sm text-ink-2">Built only on verified behaviour. Never about looks, health, family or anything private.</p>
         </div>
         <div className="flex items-center gap-3">
-          <Segmented
-            label="Roast intensity"
-            value={level}
-            onChange={setLevel}
-            options={[
-              { value: "light", label: "Light" },
-              { value: "medium", label: "Medium" },
-              { value: "high", label: "High" },
-            ]}
-          />
+          {!SHOWCASE && (
+            <Segmented
+              label="Roast intensity"
+              value={level}
+              onChange={setLevel}
+              options={[
+                { value: "light", label: "Light" },
+                { value: "medium", label: "Medium" },
+                { value: "high", label: "High" },
+              ]}
+            />
+          )}
           {analysis.artifact && (analysis.artifact.config?.roast ?? "high") !== level && (
             <Button size="sm" onClick={() => analysis.run()}>
               Apply
@@ -484,7 +488,7 @@ export function PersonPage() {
           </div>
         </div>
         <div className="w-full sm:w-80">
-          <ConfigPanel config={config} onChange={setConfig} />
+          {!SHOWCASE && <ConfigPanel config={config} onChange={setConfig} />}
           {stale && (
             <Button size="sm" className="mt-2" onClick={() => profile.run()}>
               Re-run profile with these settings

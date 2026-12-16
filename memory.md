@@ -41,6 +41,11 @@ Verified on 2026-12-12:
 - Colour meanings: evidence UI stays colourless (owner asked); each person keeps one plate colour via `AVATAR_ORDER` (irregular, no repeats in a 3-column grid); yellow = awards and fiction props. Group page has a measured reply map (`ReplyMap`, from `stats.interactions`). Measured values are mono; names and prose are serif. `DrawOnView` plays the draw-in for a group of glyphs.
 - To review result pages without Gemini: a scratch script runs `create_app(make_settings(tmp), provider=FakeProvider())` on another port, plus `BACKEND_URL=... next build && next start` on another port, built from a copy of `frontend/` (see Recovery links).
 
+## Static showcase (2026-12-16)
+- The owner wants a permanent Cloudflare address without the Mac, and again declined the $5/month plan. Chosen: a static showcase of the sample on free `workers.dev` (`npm run deploy:showcase`). The full app stays Mac-hosted.
+- `NEXT_PUBLIC_SHOWCASE=1` switches `lib/api.ts` to `lib/showcase.ts` (reads `frontend/showcase/data.json`). New UI that needs a server must be hidden when `SHOWCASE` is true.
+- Free hosts checked for the full app: Hugging Face Docker Spaces need a paid plan; Render free sleeps after 15 minutes and loses its disk.
+
 ## Hackathon kit and sample chat (2026-12-16, branch `hackathon`)
 - `POST /api/chats/sample` gives each visitor a private copy of an invented chat with real pre-generated results (`backend/app/data/sample/`, built by `scripts/build_sample.py`; working state in `data/sample-build/`). Rebuild after prompt, schema or model changes.
 - Seeded artifact rows use the id `<original>@<chat id>`; `get_artifact` strips the suffix because downstream cache keys hash upstream ids.

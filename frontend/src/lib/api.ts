@@ -11,6 +11,7 @@ import type {
   Message,
   Meta,
 } from "./types";
+import { SHOWCASE, showcaseReply } from "./showcase";
 
 export const ACCESS_REQUIRED_EVENT = "gg:access-required";
 
@@ -27,6 +28,14 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  if (SHOWCASE) {
+    const { status, body } = await showcaseReply(path, init?.method ?? "GET");
+    if (status >= 400) {
+      const { error } = body as { error: { code: string; message: string } };
+      throw new ApiError(status, error.code, error.message);
+    }
+    return body as T;
+  }
   let res: Response;
   try {
     res = await fetch(path, { credentials: "same-origin", cache: "no-store", ...init });

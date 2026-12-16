@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 
 import { api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
+import { SHOWCASE } from "@/lib/showcase";
 
 import { ChatStateProvider } from "./chat-context";
 import { EvidenceProvider } from "./evidence";
@@ -81,7 +82,7 @@ export function ChatShell({ children }: { children: ReactNode }) {
                     </p>
                   )}
                 </div>
-                <div className="flex items-center gap-3 font-mono text-[11.5px] text-muted">
+                {!SHOWCASE && <div className="flex items-center gap-3 font-mono text-[11.5px] text-muted">
                   <span>Auto-deletes {formatDate(chat.expires_at)}</span>
                   <Button
                     size="sm"
@@ -99,7 +100,7 @@ export function ChatShell({ children }: { children: ReactNode }) {
                   >
                     Delete chat
                   </Button>
-                </div>
+                </div>}
               </div>
               {recovering && (
                 <RecoveryPanel

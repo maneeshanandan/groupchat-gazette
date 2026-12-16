@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { ApiError, api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
+import { SHOWCASE } from "@/lib/showcase";
 import type { AskEntry } from "@/lib/types";
 
 import { useChat } from "../chat-context";
@@ -74,7 +75,10 @@ export function AskSection() {
         will tell you.
       </p>
 
-      <form
+      {SHOWCASE && (
+        <p className="mt-4 text-sm text-ink-2">These questions were answered ahead of time. The full app answers new ones.</p>
+      )}
+      {!SHOWCASE && <><form
         className="mt-8 flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
@@ -107,7 +111,7 @@ export function AskSection() {
             {s}
           </button>
         ))}
-      </div>
+      </div></>}
 
       {error && (
         <div className="mt-6">

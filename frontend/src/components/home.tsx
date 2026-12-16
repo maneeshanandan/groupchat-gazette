@@ -6,6 +6,7 @@ import { useRef, useState, type CSSProperties } from "react";
 
 import { ApiError, api } from "@/lib/api";
 import { useAsync } from "@/lib/hooks";
+import { SHOWCASE } from "@/lib/showcase";
 
 import {
   CountDrawing,
@@ -196,6 +197,23 @@ function Uploader({ maxMb }: { maxMb: number }) {
   );
 }
 
+/** Stands in for the uploader on the static showcase, which has no server to read a chat. */
+function ShowcaseCard() {
+  return (
+    <div className="feedpaper">
+      <span className="feedpaper-holes" aria-hidden />
+      <div className="feedpaper-body min-w-0 px-6 py-8 sm:px-8">
+        <p className="font-display text-[28px] leading-tight">Meet &ldquo;Goa Plan FINAL final&rdquo;</p>
+        <SampleChat />
+        <p className="mt-8 border-t border-dashed border-ink/20 pt-5 text-sm leading-relaxed text-ink-2">
+          This is the demo edition, so there is nothing to upload here. The full app reads your own WhatsApp export.
+        </p>
+      </div>
+      <span className="feedpaper-holes" aria-hidden />
+    </div>
+  );
+}
+
 function SampleChat() {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -214,12 +232,12 @@ function SampleChat() {
   };
 
   return (
-    <div className="mt-8">
-      <Button variant="secondary" className="h-11 border-ink/40 bg-card" loading={busy} onClick={open}>
+    <div className={SHOWCASE ? "mt-5" : "mt-8"}>
+      <Button variant={SHOWCASE ? "primary" : "secondary"} className={SHOWCASE ? "h-11" : "h-11 border-ink/40 bg-card"} loading={busy} onClick={open}>
         {busy ? "Opening the sample…" : "Explore a sample chat"}
       </Button>
       <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-ink-2">
-        No export to hand? Open an invented group of five friends who have been planning the same Goa trip for years. Its
+        {SHOWCASE ? "Open" : "No export to hand? Open"} an invented group of five friends who have been planning the same Goa trip for years. Its
         results are ready to read.
       </p>
       {error && (
@@ -371,10 +389,10 @@ export function Home() {
             Upload a WhatsApp export. Meet the personalities behind the messages, with every point backed by the messages
             themselves. Then see your friends recast as {UNIVERSE_WORDS.slice(0, 3).join(", ")} or {UNIVERSE_WORDS[3]}.
           </p>
-          <SampleChat />
+          {!SHOWCASE && <SampleChat />}
         </div>
         <div className="md:col-start-2 md:row-span-2 md:row-start-1">
-          {meta.data && !meta.data.ai_configured && (
+          {!SHOWCASE && meta.data && !meta.data.ai_configured && (
             <div className="mb-6">
               <Notice tone="warn" title="AI isn't connected yet">
                 Uploads, parsing and statistics work. Personality, universe and Ask AI features need the server&apos;s Gemini API
@@ -382,7 +400,7 @@ export function Home() {
               </Notice>
             </div>
           )}
-          <Uploader maxMb={meta.data?.max_upload_mb ?? 50} />
+          {SHOWCASE ? <ShowcaseCard /> : <Uploader maxMb={meta.data?.max_upload_mb ?? 50} />}
         </div>
         <dl className="grid max-w-xl md:col-start-1 md:row-start-2 md:-mt-2 gap-6 border-t border-line pt-6 sm:grid-cols-3 sm:gap-5">
           {FEATURES.map(({ Glyph, title, body }) => (
@@ -396,7 +414,7 @@ export function Home() {
           ))}
         </dl>
       </section>
-      <RecentChats />
+      {!SHOWCASE && <RecentChats />}
       <Pipeline />
     </>
   );

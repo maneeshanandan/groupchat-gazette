@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 
 import type { ApiError } from "@/lib/api";
 import type { LoadState } from "@/lib/hooks";
+import { SHOWCASE } from "@/lib/showcase";
 import type { Artifact, Job, QAReport } from "@/lib/types";
 
 import { Figure } from "./glyphs";
@@ -168,6 +169,13 @@ export function AnalysisPanel<T>({
         {error?.message}
       </Notice>
     );
+  if (SHOWCASE && !artifact) {
+    return (
+      <p className={cx("rounded-xl px-6 py-10 text-center", dark ? "bg-screen-2 text-screen-muted" : "border border-dashed border-line text-ink-2")}>
+        This one isn&apos;t part of the demo. The full app writes it on request.
+      </p>
+    );
+  }
   if (state === "missing" || !artifact) {
     return (
       <div
@@ -212,7 +220,7 @@ export function AnalysisPanel<T>({
           <span className={cx("text-xs", dark ? "text-screen-muted" : "text-muted")}>
             Generated {new Date(artifact.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
           </span>
-          {!hideRegenerate && (
+          {!hideRegenerate && !SHOWCASE && (
             <Button size="sm" variant={dark ? "screen" : "secondary"} onClick={() => run({ force: true })}>
               {regenerateLabel}
             </Button>

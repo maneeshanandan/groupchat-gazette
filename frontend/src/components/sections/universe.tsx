@@ -9,6 +9,8 @@ import type { CastMember, Duo, ImageInfo, StoryTone, Universe, UniverseKind, Uni
 import { useChat } from "../chat-context";
 import { EvidenceButton } from "../evidence";
 import { ClapperDrawing, UniverseGlyph } from "../glyphs";
+import { SHOWCASE } from "@/lib/showcase";
+
 import { AnalysisPanel, JobError } from "../generate";
 import { Button, Segmented, Spinner, cx } from "../ui";
 
@@ -52,6 +54,9 @@ function useImages(chatId: string, universeKey: string) {
   return { byTarget, reload };
 }
 
+/** Worlds the sample chat has ready-made results for. */
+const SHOWCASE_UNIVERSES = ["anime", "sitcom"];
+
 function ImageSlot({
   chatId,
   universeKey,
@@ -73,6 +78,7 @@ function ImageSlot({
 }) {
   const job = useJob(onDone);
   const generate = () => job.start(() => api.startImage(chatId, { universe_key: universeKey, target, ref: refId }));
+  if (SHOWCASE) return null;
   // Artwork is optional: until it exists, the slot is a slim bar so the writing stays in front.
   if (!image && !job.running && !job.failed && !job.error) {
     return (
@@ -434,7 +440,7 @@ export function UniverseSection() {
         </p>
 
         <div className="mt-8 grid gap-2 sm:grid-cols-3 lg:grid-cols-7" role="radiogroup" aria-label="Universe">
-          {UNIVERSES.map((u) => (
+          {UNIVERSES.filter((u) => !SHOWCASE || SHOWCASE_UNIVERSES.includes(u.key)).map((u) => (
             <button
               key={u.key}
               role="radio"
@@ -451,7 +457,7 @@ export function UniverseSection() {
             </button>
           ))}
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
+        {!SHOWCASE && <div className="mt-4 flex flex-wrap items-center gap-3">
           <span className="label-mono text-screen-muted">Tone</span>
           <div className="[&_[role=radiogroup]]:border-screen-line [&_[role=radiogroup]]:bg-screen-2 [&_button]:text-screen-muted [&_button[aria-checked=true]]:bg-screen-ink [&_button[aria-checked=true]]:text-screen">
             <Segmented
@@ -461,7 +467,7 @@ export function UniverseSection() {
               options={TONES}
             />
           </div>
-        </div>
+        </div>}
         {opts.universe === "custom" && (
           <div className="mt-4 max-w-2xl">
             <label htmlFor="custom-universe" className="label-mono text-screen-muted">

@@ -12,6 +12,7 @@ from app.api.access import SAMPLES_PER_CLIENT_HOUR, public_limit
 from app.pipeline.context import ChatContext
 from app.pipeline.validation import humanise_refs
 from app.services.sample import ANALYSIS_PATH, parse_sample, sample_artifacts
+from scripts.export_showcase import OUT, export
 
 from .conftest import make_settings
 
@@ -95,3 +96,11 @@ def test_inline_evidence_ids_are_removed_from_prose() -> None:
 
 def test_bundle_prose_has_no_internal_ids() -> None:
     assert not re.search(r"\((?:o|m)\d+[),]", ANALYSIS_PATH.read_text("utf-8"))
+
+
+def test_static_showcase_matches_the_sample() -> None:
+    """The showcase file must be re-exported (scripts.export_showcase) whenever the sample changes."""
+    stored = json.loads(OUT.read_text("utf-8"))
+    fresh = export()
+    for part in ("stats", "ask", "messages", "artifacts"):
+        assert stored[part] == fresh[part], f"{part} is out of date"

@@ -1,3 +1,5 @@
+import { SHOWCASE } from "@/lib/showcase";
+
 export const metadata = { title: "Privacy · Groupchat Gazette" };
 
 export default function PrivacyPage() {
@@ -7,6 +9,12 @@ export default function PrivacyPage() {
       <p className="mt-4 text-lg">
         Group chats involve many people who didn&apos;t sign up for this. Here is exactly what happens to yours.
       </p>
+      {SHOWCASE && (
+        <p className="mt-4">
+          This demo edition has no upload and stores no chats. Its sample conversation is invented. The rest of this page
+          describes the full app.
+        </p>
+      )}
       <h2 className="mt-10 font-display text-2xl text-ink">What we store</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5">
         <li>The parsed messages and every analysis, encrypted at rest. The original file is never saved.</li>

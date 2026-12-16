@@ -1,5 +1,17 @@
 # Deployment
 
+## Static showcase on Cloudflare (free, always on)
+
+```bash
+cd frontend && npm run deploy:showcase
+```
+
+Publishes the sample chat as a static site at `https://groupchat-gazette.<your-subdomain>.workers.dev`. The first run opens a browser to sign in to Cloudflare and asks you to pick the subdomain. The address stays the same on later deploys. It needs no Mac, server, key or paid plan: static asset requests are free and unlimited on Workers.
+
+It shows only the sample chat. Uploads, new AI runs and new questions need the full app (below). After `scripts.build_sample`, run `python -m scripts.export_showcase` in `backend/` and deploy again. How it works: `frontend/src/lib/showcase.ts`.
+
+**Full app on Cloudflare** needs Containers, which require the Workers Paid plan ($5/month, checked 2026-12-16), plus replicating SQLite to R2 because container disks are ephemeral.
+
 ## Host from your Mac (Cloudflare Quick Tunnel), the current setup
 
 ```bash
