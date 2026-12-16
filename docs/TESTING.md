@@ -2,7 +2,7 @@
 
 ## Backend (`backend/`)
 ```bash
-.venv/bin/pytest                 # 37 tests; live Gemini tests excluded (addopts -m 'not live')
+.venv/bin/pytest                 # live Gemini tests excluded (addopts -m 'not live')
 .venv/bin/pytest -m live -s      # real Gemini calls; skipped when GEMINI_API_KEY is empty
 .venv/bin/ruff check app tests scripts
 .venv/bin/ruff format --check app tests scripts
@@ -18,6 +18,7 @@
 | `test_api.py` | Full pipeline over HTTP, access control between sessions, encryption at rest (no plaintext in the DB file), cache reuse (roast regeneration doesn't rerun personality; a universe switch reuses intelligence), Wrapped captions without digits, lore first ids, Ask, images, deletion, honest AI failure (no artifact written), unconfigured AI → 503, `/meta` and `/health` agreement, session deletion |
 | `test_access.py` | Access gate: off by default, blocks all but health and access, wrong-code throttling, right code grants access, a code change invalidates cookies |
 | `test_recovery.py` | Recovery links: stable owner-only token (not stored in plaintext), recovery moves the chat to a new or existing session and locks out the old one, invalid/malformed/expired tokens rejected, token deleted with the chat |
+| `test_sample.py` | Sample chat: the bundle cites only messages in its export and covers every section, opens without an AI key, one private copy per visitor, separate public-mode cap |
 | `test_live_gemini.py` | Real structured calls on both text tiers (marker `live`) |
 
 **Fixtures** in `tests/fixtures/` are synthetic. Never add real exports.

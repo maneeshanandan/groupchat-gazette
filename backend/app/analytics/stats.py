@@ -13,7 +13,7 @@ from pydantic import BaseModel
 
 from app.parsing.models import Message, MessageType, ParsedChat
 
-from .text import URL_RE, content_words, emojis, ngrams, words
+from .text import STOPWORDS, URL_RE, content_words, emojis, ngrams, words
 
 STATS_VERSION = "stats_v1"
 SESSION_GAP = timedelta(hours=2)
@@ -145,7 +145,8 @@ def _phrases(msgs: list[Message], min_count: int, limit: int) -> list[PhraseStat
             for gram in ngrams(toks, n):
                 if len(set(gram)) == 1:
                     continue
-                if sum(1 for w in gram if len(w) > 2) < 1:
+                # Skip filler such as "i have" or "is the": pairs need two content words, longer phrases one.
+                if sum(1 for w in gram if w not in STOPWORDS and len(w) > 1) < (2 if n == 2 else 1):
                     continue
                 phrase = " ".join(gram)
                 if phrase in seen_in_msg:

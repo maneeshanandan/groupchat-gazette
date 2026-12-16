@@ -304,7 +304,7 @@ export function GroupSection() {
   const analysis = useAnalysis<GroupProfile>(chat.id, "group", "", { kind: "group" });
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
-      <SectionTitle eyebrow="Module B" title="The group, as a whole" />
+      <SectionTitle title="The group, as a whole" />
       <AnalysisPanel
         analysis={analysis}
         figure={{ caption: "The group", drawing: <GroupDrawing /> }}

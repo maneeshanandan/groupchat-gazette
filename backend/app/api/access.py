@@ -82,6 +82,7 @@ throttle = _Throttle()
 
 HOUR = 60 * 60
 DAY = 24 * HOUR
+SAMPLES_PER_CLIENT_HOUR = 60  # no AI cost, so looser than uploads: many visitors can share one venue network
 _AI_PATH = re.compile(r"^/api/chats/[^/]+/(analysis|ask|images)$")
 
 
@@ -115,6 +116,12 @@ def public_limit(method: str, path: str, client: str, settings: Settings) -> dic
         key = f"upload:{client}"
         if not limiter.allow(key, settings.public_uploads_per_client_hour, HOUR):
             return {"code": "rate_limited", "message": "Too many uploads from you this hour. Try again later."}
+        limiter.add(key)
+        return None
+    if path == "/api/chats/sample":
+        key = f"sample:{client}"
+        if not limiter.allow(key, SAMPLES_PER_CLIENT_HOUR, HOUR):
+            return {"code": "rate_limited", "message": "The sample was opened too often this hour. Try again later."}
         limiter.add(key)
         return None
     if _AI_PATH.match(path):

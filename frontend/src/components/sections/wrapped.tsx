@@ -226,7 +226,6 @@ export function WrappedSection() {
     <div className="mx-auto max-w-6xl px-5 py-10">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="label-mono text-muted">Module D</p>
           <h2 className="font-display text-4xl">Chat Wrapped</h2>
         </div>
         <Segmented

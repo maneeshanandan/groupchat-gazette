@@ -69,6 +69,7 @@ export const api = {
     if (dateOrder) form.append("date_order", dateOrder);
     return request<ChatSummary>("/api/chats", { method: "POST", body: form });
   },
+  openSample: () => request<ChatSummary>("/api/chats/sample", { method: "POST" }),
   deleteChat: (id: string) => request<void>(`/api/chats/${id}`, { method: "DELETE" }),
   recoveryToken: (id: string) => request<{ token: string }>(`/api/chats/${id}/recovery`, { method: "POST" }),
   recover: (token: string) => request<{ chat_id: string }>("/api/recover", json({ token })),

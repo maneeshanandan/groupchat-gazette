@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 (sample chat and hackathon kit)
+- Homepage: **Explore a sample chat** opens an invented five-person group with every section already generated, so visitors can try the app without uploading a private conversation or waiting for AI. The chat header says it is a sample. Each visitor gets a private copy, and opening it again returns the same one.
+- The sample's analyses are real pipeline output, written by `scripts/build_sample.py` to `backend/app/data/sample/analysis.json`. Rerun the script after changing prompts, the schema or models.
+- API: `POST /api/chats/sample`; chat summaries include `is_sample`. In public mode the sample has its own limit (60 per visitor per hour) and doesn't count as an upload.
+- **Fixed:** `.gitignore` ignored every folder named `data/`, so `backend/app/data/characters.json` was never committed and character matching failed on a fresh clone. The rule now covers only the private data folders.
+- `hackathon/`: submission text, demo script and judge Q&A.
+
 ## 2026-12-13 (recovery links)
 - Each chat has a **Recovery link** (button in the chat header). Opening it in any browser moves the chat there, along with everything generated for it. This fixes chats "disappearing" when the hosted link changes. The link stays the same, and stops working when the chat auto-deletes.
 - New `/recover` page: claims the chat from the link's `#` fragment, or from a pasted link (for a site that has moved to a new address). Linked from the nav and footer.

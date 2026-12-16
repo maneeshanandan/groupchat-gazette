@@ -74,6 +74,12 @@ export function ChatShell({ children }: { children: ReactNode }) {
                     {formatDate(chat.first_message_at)} –{" "}
                     {formatDate(chat.last_message_at)}
                   </p>
+                  {chat.is_sample && (
+                    <p className="mt-2 max-w-[70ch] text-sm text-ink-2">
+                      Sample chat. The people and messages are invented. The
+                      analyses are real Gemini output, generated ahead of time.
+                    </p>
+                  )}
                 </div>
                 <div className="flex items-center gap-3 font-mono text-[11.5px] text-muted">
                   <span>Auto-deletes {formatDate(chat.expires_at)}</span>

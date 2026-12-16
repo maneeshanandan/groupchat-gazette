@@ -68,9 +68,11 @@ class Store:
         self._cache_lock = threading.Lock()
 
     # ------------------------------------------------------------------ chats
-    def create_chat(self, owner_id: str, chat: ParsedChat) -> ChatRecord:
+    def create_chat(self, owner_id: str, chat: ParsedChat, *, sample: bool = False) -> ChatRecord:
         chat_id = new_id("chat")
         meta, rows = chat.to_storage()
+        if sample:
+            meta["sample"] = True
         created = datetime.now(UTC)
         expires = created + self.retention
         msg_count = sum(1 for m in chat.messages if m.is_participant_message)
@@ -213,7 +215,7 @@ class Store:
         if row is None:
             return None
         return Artifact(
-            row["id"],
+            row["id"].partition("@")[0],  # see seed_artifact
             row["kind"],
             row["subject"],
             row["cache_key"],
@@ -270,6 +272,30 @@ class Store:
             )
         return Artifact(
             art_id, kind, subject, cache_key, prompt_version, schema_version, model_id, config_hash, created, payload
+        )
+
+    def seed_artifact(self, chat_id: str, art: dict[str, Any]) -> None:
+        """Copy a pre-generated artifact into a chat, keeping its original id, cache key and creation time.
+
+        Downstream cache keys hash upstream artifact ids, so the id must survive the copy. Rows need unique ids,
+        so the chat id is appended after "@" and removed again in get_artifact.
+        """
+        self.db.execute(
+            "INSERT INTO artifacts (id, chat_id, kind, subject, cache_key, prompt_version, schema_version, model_id,"
+            " config_hash, created_at, payload) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                f"{art['id']}@{chat_id}",
+                chat_id,
+                art["kind"],
+                art["subject"],
+                art["cache_key"],
+                art["prompt_version"],
+                art["schema_version"],
+                art["model_id"],
+                art["config_hash"],
+                art["created_at"],
+                self.cipher.encrypt_json(art["payload"]),
+            ),
         )
 
     # ------------------------------------------------------------------ usage

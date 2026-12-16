@@ -196,6 +196,41 @@ function Uploader({ maxMb }: { maxMb: number }) {
   );
 }
 
+function SampleChat() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const open = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      const chat = await api.openSample();
+      router.push(`/chat/${chat.id}`);
+    } catch (e) {
+      setError((e as ApiError).message);
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="mt-8">
+      <Button variant="secondary" className="h-11 border-ink/40 bg-card" loading={busy} onClick={open}>
+        {busy ? "Opening the sample…" : "Explore a sample chat"}
+      </Button>
+      <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-ink-2">
+        No export to hand? Open an invented group of five friends who have been planning the same Goa trip for years. Its
+        results are ready to read.
+      </p>
+      {error && (
+        <div className="mt-4">
+          <Notice tone="error">{error}</Notice>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function RecentChats() {
   const { data, error, loading, reload } = useAsync(() => api.listChats(), []);
   const [deleting, setDeleting] = useState<string | null>(null);
@@ -336,6 +371,7 @@ export function Home() {
             Upload a WhatsApp export. Meet the personalities behind the messages, with every point backed by the messages
             themselves. Then see your friends recast as {UNIVERSE_WORDS.slice(0, 3).join(", ")} or {UNIVERSE_WORDS[3]}.
           </p>
+          <SampleChat />
         </div>
         <div className="md:col-start-2 md:row-span-2 md:row-start-1">
           {meta.data && !meta.data.ai_configured && (

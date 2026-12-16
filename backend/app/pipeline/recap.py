@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from app.ai.prompts import load_prompt
@@ -55,6 +56,25 @@ def _clean_captions(
     return out
 
 
+def drop_misattributed_captions(
+    captions: list[StatCaption], facts: dict[str, Any], names: list[str], report: QAReport
+) -> list[StatCaption]:
+    """Remove a caption on a person's card (e.g. the night owl) that names only other people."""
+
+    def mentions(text: str, name: str) -> bool:
+        return re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text, re.IGNORECASE) is not None
+
+    out = []
+    for c in captions:
+        fact = facts.get(c.stat_key)
+        owner = fact.get("name") if isinstance(fact, dict) else None
+        if owner and not mentions(c.caption, owner) and any(mentions(c.caption, n) for n in names if n != owner):
+            report.add(f"caption:{c.stat_key}", "CONTRADICTED", "Caption was about someone else.", "python", "removed")
+            continue
+        out.append(c)
+    return out
+
+
 def group_wrapped_facts(engine: Engine) -> dict[str, Any]:
     s, ctx = engine.stats, engine.ctx
     by_msgs = max(s.participants, key=lambda p: p.messages)
@@ -66,13 +86,22 @@ def group_wrapped_facts(engine: Engine) -> dict[str, Any]:
         "busiest_hour": f"{s.busiest_hour:02d}:00",
         "longest_streak": f"{s.longest_streak_days} days",
         "top_emoji": s.top_emojis[0].key if s.top_emojis else None,
-        "night_owl": {"participant": ctx.ref_of[night.participant_id], "messages_after_midnight": night.night_messages}
+        "night_owl": {
+            "participant": ctx.ref_of[night.participant_id],
+            "name": ctx.name_of[night.participant_id],
+            "messages_after_midnight": night.night_messages,
+        }
         if night.night_messages
         else None,
-        "most_active": {"participant": ctx.ref_of[by_msgs.participant_id], "messages": by_msgs.messages},
+        "most_active": {
+            "participant": ctx.ref_of[by_msgs.participant_id],
+            "name": ctx.name_of[by_msgs.participant_id],
+            "messages": by_msgs.messages,
+        },
         "top_phrase": s.top_phrases[0].phrase if s.top_phrases else None,
         "conversation_starter": {
             "participant": ctx.ref_of[starter.participant_id],
+            "name": ctx.name_of[starter.participant_id],
             "starts": starter.conversation_starts,
         },
         "first_message": s.first_message_at,
@@ -111,6 +140,9 @@ async def ensure_group_wrapped(engine: Engine, *, force: bool = False) -> Artifa
         report = QAReport()
         sanitize(result, ctx, report)
         result.stat_captions = _clean_captions(result.stat_captions, GROUP_CAPTION_KEYS, report, _known_names(ctx))
+        result.stat_captions = drop_misattributed_captions(
+            result.stat_captions, group_wrapped_facts(engine), [p.name for p in ctx.chat.participants], report
+        )
         result.era_names = [e for e in result.era_names if 0 <= e.era_index < len(engine.stats.eras)]
         for field in ("headline", "year_in_one_sentence"):
             if has_digits(getattr(result, field), _known_names(ctx)):

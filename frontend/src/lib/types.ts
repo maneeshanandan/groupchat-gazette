@@ -25,6 +25,7 @@ export type ChatSummary = {
   parse_report: ParseReport;
   created_at: string;
   expires_at: string;
+  is_sample: boolean;
   artifacts?: { kind: string; subject: string; created_at: string }[];
 };
 

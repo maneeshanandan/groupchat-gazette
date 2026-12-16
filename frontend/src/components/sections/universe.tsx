@@ -73,6 +73,17 @@ function ImageSlot({
 }) {
   const job = useJob(onDone);
   const generate = () => job.start(() => api.startImage(chatId, { universe_key: universeKey, target, ref: refId }));
+  // Artwork is optional: until it exists, the slot is a slim bar so the writing stays in front.
+  if (!image && !job.running && !job.failed && !job.error) {
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-screen-2 px-5 py-3">
+        <span className="text-xs text-screen-muted">{label}</span>
+        <Button size="sm" variant="screen" onClick={generate}>
+          Generate artwork
+        </Button>
+      </div>
+    );
+  }
   return (
     <div className={cx("relative overflow-hidden bg-screen-2", aspect)}>
       {image && !job.running ? (
@@ -415,7 +426,7 @@ export function UniverseSection() {
   return (
     <div className="bg-screen text-screen-ink">
       <div className="mx-auto max-w-6xl px-5 py-12">
-        <p className="label-mono text-screen-muted">Module C · The flagship</p>
+        <p className="label-mono text-screen-muted">Universe</p>
         <h2 className="mt-2 font-display text-5xl">What if your group were fiction?</h2>
         <p className="mt-3 max-w-2xl text-screen-muted">
           Pick a world. Everyone gets cast — comparatively, as one ensemble — with powers, flaws and arcs drawn from how they

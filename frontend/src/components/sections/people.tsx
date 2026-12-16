@@ -27,7 +27,7 @@ export function PeopleIndex() {
   const { chat } = useChat();
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
-      <SectionTitle eyebrow="Module A" title="Who are you reading today?" />
+      <SectionTitle title="Who are you reading today?" />
       <p className="-mt-2 mb-8 max-w-2xl text-ink-2">
         Each profile is built from someone&apos;s own messages and the conversations around them, verified against the chat, and
         linked to the evidence. It describes how they come across here — not who they are everywhere.

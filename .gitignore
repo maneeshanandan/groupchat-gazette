@@ -6,7 +6,8 @@
 *.key
 
 # Private data — uploaded chats, analyses, images, databases
-data/
+/data/
+/backend/data/
 *.db
 *.db-wal
 *.db-shm

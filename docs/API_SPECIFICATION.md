@@ -28,6 +28,7 @@ With `PUBLIC_MODE=true` there is no code (`/access` reports `required: false`). 
 | Method | Path | Description |
 |---|---|---|
 | POST | `/chats` | Multipart: `file` (.txt or .zip), `consent` (must be `true`), optional `date_order` (`dmy`/`mdy`/`ymd`). Returns `201` with a chat summary: `id, title, chat_type, message_count, participant_count, participants[{id, ref, name, message_count}], first_message_at, last_message_at, expires_at, parse report`. Errors: `400 consent_required`; `413 too_large`; `415 unsupported_type`; `422 empty_file / not_whatsapp_export / no_participant_messages / too_many_messages / binary_file / bad_zip / no_txt_in_zip / bad_encoding`. |
+| POST | `/chats/sample` | No body. Returns `201` with the caller's private copy of the built-in synthetic chat (`is_sample: true`), with its pre-generated analyses. Repeat calls return the same copy. Works without AI. In public mode: 60 per client per hour. |
 | GET | `/chats` | The session's chats (summaries). |
 | GET | `/chats/{id}` | Chat summary. |
 | GET | `/chats/{id}/stats` | Deterministic `ChatStats` (`stats_v1`): totals, monthly/hourly/weekday×hour, streaks, busiest day, sessions, replies, per-participant stats, emojis, phrases, eras, interactions. |

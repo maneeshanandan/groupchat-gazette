@@ -61,17 +61,20 @@ class QAReport(BaseModel):
 
 _REF_WITH_NAME = re.compile(r"\bP(\d{1,3})\s*\(([^()]{1,60})\)")
 _REF_IN_TEXT = re.compile(r"\bP(\d{1,3})\b")
+# Internal citations such as "(o1)" or "(m12, m14)" that the model sometimes copies into prose.
+_INLINE_IDS = re.compile(r"\s*[(\[](?:[mo]\d{1,6}(?:\s*(?:,|;|and|-|–)\s*)?)+[)\]]")
 _NON_PROSE_FIELDS = {"observation_ids", "stat_key", "category", "character_id", "status", "confidence"}
 
 
 def humanise_refs(text: str, ctx: ChatContext) -> str:
-    """Replace roster refs the model left in prose ("P3", "P4 (Sohom)") with display names."""
+    """Replace roster refs the model left in prose ("P3", "P4 (Sohom)") with display names, and drop
+    inline evidence ids (the UI shows evidence separately)."""
 
     def name(m: re.Match[str]) -> str:
         pid = ctx.resolve_ref(f"P{m.group(1)}")
         return ctx.name_of[pid] if pid else m.group(0)
 
-    return _REF_IN_TEXT.sub(name, _REF_WITH_NAME.sub(name, text))
+    return _REF_IN_TEXT.sub(name, _REF_WITH_NAME.sub(name, _INLINE_IDS.sub("", text)))
 
 
 def sanitize(obj: Any, ctx: ChatContext, report: QAReport) -> None:

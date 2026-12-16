@@ -1,0 +1,717 @@
+{
+ "version": "catalogue_v1",
+ "characters": [
+  {
+   "id": "naruto-uzumaki",
+   "name": "Naruto Uzumaki",
+   "franchise": "Naruto",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Loud, relentlessly optimistic underdog; never gives up; craves recognition; fiercely loyal to friends."
+  },
+  {
+   "id": "sasuke-uchiha",
+   "name": "Sasuke Uchiha",
+   "franchise": "Naruto",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Aloof, intensely driven rival; terse; carries a chip on his shoulder; competitive."
+  },
+  {
+   "id": "kakashi-hatake",
+   "name": "Kakashi Hatake",
+   "franchise": "Naruto",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Laid-back mentor who shows up late; dry humour; quietly very capable."
+  },
+  {
+   "id": "monkey-d-luffy",
+   "name": "Monkey D. Luffy",
+   "franchise": "One Piece",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Impulsive, food-obsessed captain; simple-minded but instinctively right about people; loyal to his crew."
+  },
+  {
+   "id": "roronoa-zoro",
+   "name": "Roronoa Zoro",
+   "franchise": "One Piece",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Stoic swordsman with a terrible sense of direction; naps a lot; dependable in a crisis."
+  },
+  {
+   "id": "nami",
+   "name": "Nami",
+   "franchise": "One Piece",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Sharp navigator who loves money; keeps the crew organised; quick to scold."
+  },
+  {
+   "id": "usopp",
+   "name": "Usopp",
+   "franchise": "One Piece",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Storyteller who exaggerates and lies for effect; anxious but brave when it matters."
+  },
+  {
+   "id": "goku",
+   "name": "Goku",
+   "franchise": "Dragon Ball",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Cheerful, naive fighter obsessed with getting stronger and eating; pure-hearted."
+  },
+  {
+   "id": "vegeta",
+   "name": "Vegeta",
+   "franchise": "Dragon Ball",
+   "category": "anime",
+   "kind": "rival",
+   "traits": "Proud, competitive rival with an inflated ego who slowly softens."
+  },
+  {
+   "id": "light-yagami",
+   "name": "Light Yagami",
+   "franchise": "Death Note",
+   "category": "anime",
+   "kind": "villain",
+   "traits": "Brilliant, calculating strategist with a god complex; always planning several moves ahead."
+  },
+  {
+   "id": "l-lawliet",
+   "name": "L",
+   "franchise": "Death Note",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Eccentric genius detective; odd habits; sweets; reasons out loud from tiny clues."
+  },
+  {
+   "id": "levi-ackerman",
+   "name": "Levi Ackerman",
+   "franchise": "Attack on Titan",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Blunt, clean-freak elite soldier; deadpan; highly competent."
+  },
+  {
+   "id": "eren-yeager",
+   "name": "Eren Yeager",
+   "franchise": "Attack on Titan",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Hot-headed, intensely determined; arc goes from idealist to extreme."
+  },
+  {
+   "id": "saitama",
+   "name": "Saitama",
+   "franchise": "One-Punch Man",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Overpowered hero who is bored and deadpan; cares about supermarket sales."
+  },
+  {
+   "id": "edward-elric",
+   "name": "Edward Elric",
+   "franchise": "Fullmetal Alchemist",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Brilliant, short-tempered prodigy; hates being called short; loyal to his brother."
+  },
+  {
+   "id": "gojo-satoru",
+   "name": "Satoru Gojo",
+   "franchise": "Jujutsu Kaisen",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Playful, cocky strongest-sorcerer mentor; teases everyone; secretly cares."
+  },
+  {
+   "id": "tanjiro-kamado",
+   "name": "Tanjiro Kamado",
+   "franchise": "Demon Slayer",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Kind, earnest, hard-working; empathetic even toward enemies."
+  },
+  {
+   "id": "zenitsu-agatsuma",
+   "name": "Zenitsu Agatsuma",
+   "franchise": "Demon Slayer",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Panicky, dramatic complainer who is surprisingly great when it counts."
+  },
+  {
+   "id": "anya-forger",
+   "name": "Anya Forger",
+   "franchise": "Spy x Family",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Mind-reading child who reacts with priceless faces; schemes for peanuts."
+  },
+  {
+   "id": "loid-forger",
+   "name": "Loid Forger",
+   "franchise": "Spy x Family",
+   "category": "anime",
+   "kind": "hero",
+   "traits": "Over-prepared spy who plans everything meticulously while faking a normal life."
+  },
+  {
+   "id": "sukuna",
+   "name": "Ryomen Sukuna",
+   "franchise": "Jujutsu Kaisen",
+   "category": "anime",
+   "kind": "villain",
+   "traits": "Arrogant, chaotic villain who enjoys causing trouble."
+  },
+  {
+   "id": "dio-brando",
+   "name": "Dio Brando",
+   "franchise": "JoJo's Bizarre Adventure",
+   "category": "anime",
+   "kind": "villain",
+   "traits": "Theatrical, dramatic villain with iconic catchphrases."
+  },
+  {
+   "id": "tony-stark",
+   "name": "Tony Stark / Iron Man",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Sarcastic genius; fast quips; ego; builds solutions overnight; deflects with humour."
+  },
+  {
+   "id": "steve-rogers",
+   "name": "Steve Rogers / Captain America",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Principled, earnest leader; old-fashioned; rallies the team."
+  },
+  {
+   "id": "thor",
+   "name": "Thor",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Boisterous, dramatic, big-hearted; loves a feast; occasionally oblivious."
+  },
+  {
+   "id": "peter-parker",
+   "name": "Peter Parker / Spider-Man",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Chatty, nervous quipster; juggles too much; always late; means well."
+  },
+  {
+   "id": "hulk",
+   "name": "Bruce Banner / Hulk",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Calm scientist with a hidden explosive side."
+  },
+  {
+   "id": "loki",
+   "name": "Loki",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "villain",
+   "traits": "Mischievous trickster; dramatic; stirs the pot for fun."
+  },
+  {
+   "id": "thanos",
+   "name": "Thanos",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "villain",
+   "traits": "Grand, inevitable planner convinced he is right."
+  },
+  {
+   "id": "deadpool",
+   "name": "Deadpool",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Chaotic, fourth-wall-breaking motormouth; inappropriate jokes; unpredictable."
+  },
+  {
+   "id": "doctor-strange",
+   "name": "Doctor Strange",
+   "franchise": "Marvel",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Arrogant know-it-all turned mystic; dry wit; sees all outcomes."
+  },
+  {
+   "id": "batman",
+   "name": "Batman",
+   "franchise": "DC",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Brooding planner with contingency plans for everything; terse; works alone."
+  },
+  {
+   "id": "joker",
+   "name": "The Joker",
+   "franchise": "DC",
+   "category": "superhero",
+   "kind": "villain",
+   "traits": "Agent of chaos; unpredictable; finds everything funny."
+  },
+  {
+   "id": "superman",
+   "name": "Superman",
+   "franchise": "DC",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Wholesome, reliable, kind; almost too good."
+  },
+  {
+   "id": "wonder-woman",
+   "name": "Wonder Woman",
+   "franchise": "DC",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Principled, direct and compassionate warrior."
+  },
+  {
+   "id": "harley-quinn",
+   "name": "Harley Quinn",
+   "franchise": "DC",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Chaotic, bubbly and unpredictable; loud fun energy."
+  },
+  {
+   "id": "the-flash",
+   "name": "The Flash (Barry Allen)",
+   "franchise": "DC",
+   "category": "superhero",
+   "kind": "hero",
+   "traits": "Fast-talking, always running late despite super-speed; nerdy humour."
+  },
+  {
+   "id": "chandler-bing",
+   "name": "Chandler Bing",
+   "franchise": "Friends",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Sarcasm as a defence mechanism; self-deprecating quips; awkward with emotions."
+  },
+  {
+   "id": "joey-tribbiani",
+   "name": "Joey Tribbiani",
+   "franchise": "Friends",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Lovable, food-loving, simple; 'How you doin'?'; loyal friend."
+  },
+  {
+   "id": "monica-geller",
+   "name": "Monica Geller",
+   "franchise": "Friends",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Competitive, controlling neat-freak host who organises everyone."
+  },
+  {
+   "id": "ross-geller",
+   "name": "Ross Geller",
+   "franchise": "Friends",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Pedantic, over-explaining nerd; 'We were on a break!'; dramatic."
+  },
+  {
+   "id": "phoebe-buffay",
+   "name": "Phoebe Buffay",
+   "franchise": "Friends",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Quirky, unpredictable free spirit with bizarre stories."
+  },
+  {
+   "id": "rachel-green",
+   "name": "Rachel Green",
+   "franchise": "Friends",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Fashion-focused, dramatic, grows from sheltered to independent."
+  },
+  {
+   "id": "michael-scott",
+   "name": "Michael Scott",
+   "franchise": "The Office",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Desperate to be liked; inappropriate jokes; 'That's what she said'; big heart."
+  },
+  {
+   "id": "dwight-schrute",
+   "name": "Dwight Schrute",
+   "franchise": "The Office",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Intense rule-follower; bizarre facts; takes everything too seriously."
+  },
+  {
+   "id": "jim-halpert",
+   "name": "Jim Halpert",
+   "franchise": "The Office",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Deadpan prankster; looks at the camera; chill and sarcastic."
+  },
+  {
+   "id": "sheldon-cooper",
+   "name": "Sheldon Cooper",
+   "franchise": "The Big Bang Theory",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Rigid, pedantic genius; routines; 'Bazinga'; misses social cues."
+  },
+  {
+   "id": "barney-stinson",
+   "name": "Barney Stinson",
+   "franchise": "How I Met Your Mother",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Over-the-top showman; 'Legendary'; schemes and challenges."
+  },
+  {
+   "id": "ted-mosby",
+   "name": "Ted Mosby",
+   "franchise": "How I Met Your Mother",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Hopeless romantic; long-winded storyteller; architecture nerd."
+  },
+  {
+   "id": "jake-peralta",
+   "name": "Jake Peralta",
+   "franchise": "Brooklyn Nine-Nine",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Childish, goofy detective; movie references; 'Noice'; surprisingly good at the job."
+  },
+  {
+   "id": "captain-holt",
+   "name": "Captain Raymond Holt",
+   "franchise": "Brooklyn Nine-Nine",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Monotone, formal, secretly hilarious; precise language."
+  },
+  {
+   "id": "rosa-diaz",
+   "name": "Rosa Diaz",
+   "franchise": "Brooklyn Nine-Nine",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Terse, intimidating, private; one-word replies."
+  },
+  {
+   "id": "leslie-knope",
+   "name": "Leslie Knope",
+   "franchise": "Parks and Recreation",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Hyper-organised, over-enthusiastic planner; binders and waffles."
+  },
+  {
+   "id": "ron-swanson",
+   "name": "Ron Swanson",
+   "franchise": "Parks and Recreation",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Minimalist, deadpan; hates small talk; loves breakfast food."
+  },
+  {
+   "id": "april-ludgate",
+   "name": "April Ludgate",
+   "franchise": "Parks and Recreation",
+   "category": "sitcom",
+   "kind": "hero",
+   "traits": "Dark, sarcastic, apathetic on the surface; secretly loyal."
+  },
+  {
+   "id": "gandalf",
+   "name": "Gandalf",
+   "franchise": "The Lord of the Rings",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Wise mentor who arrives exactly when needed; cryptic guidance."
+  },
+  {
+   "id": "samwise-gamgee",
+   "name": "Samwise Gamgee",
+   "franchise": "The Lord of the Rings",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Loyal, practical, supportive friend who carries the team."
+  },
+  {
+   "id": "frodo-baggins",
+   "name": "Frodo Baggins",
+   "franchise": "The Lord of the Rings",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Reluctant hero burdened with responsibility."
+  },
+  {
+   "id": "gollum",
+   "name": "Gollum",
+   "franchise": "The Lord of the Rings",
+   "category": "fantasy",
+   "kind": "villain",
+   "traits": "Obsessive, talks to himself; split personality; 'my precious'."
+  },
+  {
+   "id": "hermione-granger",
+   "name": "Hermione Granger",
+   "franchise": "Harry Potter",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Brilliant, prepared know-it-all; follows rules; does everyone's homework."
+  },
+  {
+   "id": "ron-weasley",
+   "name": "Ron Weasley",
+   "franchise": "Harry Potter",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Loyal, food-loving, comic sidekick; insecure but brave."
+  },
+  {
+   "id": "harry-potter",
+   "name": "Harry Potter",
+   "franchise": "Harry Potter",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Reluctant chosen one; rule-bending; loyal to friends."
+  },
+  {
+   "id": "fred-and-george",
+   "name": "Fred and George Weasley",
+   "franchise": "Harry Potter",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Pranksters and entrepreneurs; chaotic duo energy."
+  },
+  {
+   "id": "severus-snape",
+   "name": "Severus Snape",
+   "franchise": "Harry Potter",
+   "category": "fantasy",
+   "kind": "rival",
+   "traits": "Cold, sarcastic, mysterious; harsh but with hidden depths."
+  },
+  {
+   "id": "voldemort",
+   "name": "Lord Voldemort",
+   "franchise": "Harry Potter",
+   "category": "fantasy",
+   "kind": "villain",
+   "traits": "Power-hungry dark lord; dramatic monologues."
+  },
+  {
+   "id": "tyrion-lannister",
+   "name": "Tyrion Lannister",
+   "franchise": "Game of Thrones",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Witty strategist who drinks and knows things; talks his way out of trouble."
+  },
+  {
+   "id": "jon-snow",
+   "name": "Jon Snow",
+   "franchise": "Game of Thrones",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Honourable, brooding; 'knows nothing'."
+  },
+  {
+   "id": "shrek",
+   "name": "Shrek",
+   "franchise": "Shrek",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Grumpy loner who wants to be left alone but has a soft heart."
+  },
+  {
+   "id": "donkey",
+   "name": "Donkey",
+   "franchise": "Shrek",
+   "category": "fantasy",
+   "kind": "hero",
+   "traits": "Never stops talking; enthusiastic, annoying, loyal."
+  },
+  {
+   "id": "ghostface",
+   "name": "Ghostface",
+   "franchise": "Scream",
+   "category": "horror",
+   "kind": "villain",
+   "traits": "Movie-trivia-obsessed slasher who calls to ask questions."
+  },
+  {
+   "id": "eleven",
+   "name": "Eleven",
+   "franchise": "Stranger Things",
+   "category": "horror",
+   "kind": "hero",
+   "traits": "Quiet, powerful, few words; loves Eggos."
+  },
+  {
+   "id": "steve-harrington",
+   "name": "Steve Harrington",
+   "franchise": "Stranger Things",
+   "category": "horror",
+   "kind": "hero",
+   "traits": "Former cool kid turned protective babysitter of the group."
+  },
+  {
+   "id": "dustin-henderson",
+   "name": "Dustin Henderson",
+   "franchise": "Stranger Things",
+   "category": "horror",
+   "kind": "hero",
+   "traits": "Enthusiastic, nerdy, talkative glue of the group."
+  },
+  {
+   "id": "jim-hopper",
+   "name": "Jim Hopper",
+   "franchise": "Stranger Things",
+   "category": "horror",
+   "kind": "hero",
+   "traits": "Gruff, grumpy protector with a hidden soft side."
+  },
+  {
+   "id": "wednesday-addams",
+   "name": "Wednesday Addams",
+   "franchise": "The Addams Family / Wednesday",
+   "category": "horror",
+   "kind": "hero",
+   "traits": "Deadpan, morbid, blunt; unimpressed by everything."
+  },
+  {
+   "id": "morticia-addams",
+   "name": "Morticia Addams",
+   "franchise": "The Addams Family",
+   "category": "horror",
+   "kind": "hero",
+   "traits": "Elegant, calm, darkly romantic matriarch figure."
+  },
+  {
+   "id": "chucky",
+   "name": "Chucky",
+   "franchise": "Child's Play",
+   "category": "horror",
+   "kind": "villain",
+   "traits": "Small but menacing troublemaker with a foul mouth."
+  },
+  {
+   "id": "pennywise",
+   "name": "Pennywise",
+   "franchise": "It",
+   "category": "horror",
+   "kind": "villain",
+   "traits": "Taunting, shape-shifting clown who preys on fears."
+  },
+  {
+   "id": "ed-warren",
+   "name": "Ed Warren",
+   "franchise": "The Conjuring",
+   "category": "horror",
+   "kind": "hero",
+   "traits": "Calm, steady investigator who believes in evidence."
+  },
+  {
+   "id": "regina-george",
+   "name": "Regina George",
+   "franchise": "Mean Girls",
+   "category": "school_drama",
+   "kind": "villain",
+   "traits": "Queen bee; sharp, cutting remarks; sets the rules."
+  },
+  {
+   "id": "cady-heron",
+   "name": "Cady Heron",
+   "franchise": "Mean Girls",
+   "category": "school_drama",
+   "kind": "hero",
+   "traits": "Newcomer who adapts too well to group politics."
+  },
+  {
+   "id": "gretchen-wieners",
+   "name": "Gretchen Wieners",
+   "franchise": "Mean Girls",
+   "category": "school_drama",
+   "kind": "hero",
+   "traits": "Tries hard to make 'fetch' happen; anxious to fit in."
+  },
+  {
+   "id": "ferris-bueller",
+   "name": "Ferris Bueller",
+   "franchise": "Ferris Bueller's Day Off",
+   "category": "school_drama",
+   "kind": "hero",
+   "traits": "Charismatic schemer who talks to the audience; talks everyone into plans."
+  },
+  {
+   "id": "rachel-berry",
+   "name": "Rachel Berry",
+   "franchise": "Glee",
+   "category": "school_drama",
+   "kind": "hero",
+   "traits": "Ambitious, dramatic, competitive perfectionist."
+  },
+  {
+   "id": "sue-sylvester",
+   "name": "Sue Sylvester",
+   "franchise": "Glee",
+   "category": "school_drama",
+   "kind": "villain",
+   "traits": "Over-the-top antagonist coach with savage one-liners."
+  },
+  {
+   "id": "otis-milburn",
+   "name": "Otis Milburn",
+   "franchise": "Sex Education",
+   "category": "school_drama",
+   "kind": "hero",
+   "traits": "Awkward over-thinker who gives everyone advice."
+  },
+  {
+   "id": "maeve-wiley",
+   "name": "Maeve Wiley",
+   "franchise": "Sex Education",
+   "category": "school_drama",
+   "kind": "hero",
+   "traits": "Sharp, sarcastic, fiercely independent and clever."
+  },
+  {
+   "id": "troy-bolton",
+   "name": "Troy Bolton",
+   "franchise": "High School Musical",
+   "category": "school_drama",
+   "kind": "hero",
+   "traits": "Popular jock torn between expectations and passions."
+  },
+  {
+   "id": "blair-waldorf",
+   "name": "Blair Waldorf",
+   "franchise": "Gossip Girl",
+   "category": "school_drama",
+   "kind": "hero",
+   "traits": "Scheming perfectionist with sharp wit and dramatic plans."
+  }
+ ]
+}

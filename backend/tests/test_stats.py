@@ -52,3 +52,15 @@ def test_text_helpers():
     assert emojis("ok 👍🏽 and 🇮🇳 and 👨‍👩‍👧") == ["👍🏽", "🇮🇳", "👨‍👩‍👧"]
     assert "goa" in content_words("bhai Goa chalte hai yaar")
     assert "hai" not in content_words("bhai Goa chalte hai yaar")
+
+
+def test_phrases_skip_filler_made_of_function_words():
+    texts = [
+        "i have the localised rain again",
+        "i have seen localised rain",
+        "is the localised rain here, i have to ask",
+    ]
+    raw = "\n".join(f"01/02/2026, 10:0{i} - {'Asha' if i % 2 else 'Ravi'}: {t}" for i, t in enumerate(texts))
+    phrases = [p.phrase for p in compute_stats(parse_whatsapp_export(raw)).top_phrases]
+    assert "localised rain" in phrases
+    assert "i have" not in phrases

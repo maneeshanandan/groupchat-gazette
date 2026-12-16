@@ -12,6 +12,7 @@ from app.parsing.models import DateOrder, MessageType
 from app.parsing.upload import extract_chat_text
 from app.parsing.whatsapp import ChatParseError, parse_whatsapp_export
 from app.pipeline.ask import forget_index
+from app.services.sample import open_sample
 from app.services.store import ChatRecord
 
 from .deps import SESSION_COOKIE, current_owner, ensure_owner, get_state, require_chat
@@ -37,6 +38,7 @@ def chat_summary(record: ChatRecord) -> dict[str, Any]:
         "parse_report": meta["report"],
         "created_at": record.created_at,
         "expires_at": record.expires_at,
+        "is_sample": bool(meta.get("sample")),
     }
 
 
@@ -72,6 +74,14 @@ async def upload_chat(
     owner = ensure_owner(request, response)
     record = state.store.create_chat(owner, chat)
     log.info("chat %s created: %d messages, %d participants", record.id, record.message_count, record.participant_count)
+    return chat_summary(record)
+
+
+@router.post("/chats/sample", status_code=201)
+def open_sample_chat(request: Request, response: Response) -> dict[str, Any]:
+    """Give the caller their own copy of the synthetic sample chat, with its pre-generated analyses."""
+    record = open_sample(get_state(request).store, ensure_owner(request, response))
+    log.info("sample chat %s opened", record.id)
     return chat_summary(record)
 
 

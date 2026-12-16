@@ -152,7 +152,6 @@ export function LoreSection() {
   const analysis = useAnalysis<Lore>(chat.id, "lore", "", { kind: "lore" });
   return (
     <div className="mx-auto max-w-6xl px-5 py-10">
-      <p className="label-mono text-muted">Module E</p>
       <h2 className="mb-8 font-display text-4xl">The archives</h2>
       <AnalysisPanel
         analysis={analysis}

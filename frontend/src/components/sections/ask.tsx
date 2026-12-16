@@ -68,7 +68,6 @@ export function AskSection() {
 
   return (
     <div className="mx-auto max-w-3xl px-5 py-10">
-      <p className="label-mono text-muted">Module F</p>
       <h2 className="font-display text-4xl">Ask your chat anything</h2>
       <p className="mt-2 text-ink-2">
         Answers come only from your messages — found by search, in any language — and cite them. If the chat doesn&apos;t say, it

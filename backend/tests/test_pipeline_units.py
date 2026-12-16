@@ -7,8 +7,9 @@ from app.parsing.whatsapp import parse_whatsapp_export, participant_id_for
 from app.pipeline.ask import BM25Index, retrieve
 from app.pipeline.chunking import chunk_chat, participant_windows
 from app.pipeline.context import ChatContext
+from app.pipeline.recap import drop_misattributed_captions
 from app.pipeline.validation import QAReport, check_observations, has_digits, sanitize, sensitive_hit
-from app.schemas.ai import Award, Observation, QueryExpansion
+from app.schemas.ai import Award, Observation, QueryExpansion, StatCaption
 
 
 def ctx_for(n: int = 300) -> ChatContext:
@@ -139,3 +140,17 @@ def test_sanitize_turns_prose_refs_into_names_but_keeps_ref_fields() -> None:
     assert award.participant == p1
     assert award.title == "Asha's trophy"
     assert award.reason == "Asha out-planned Bilal and PYL1002 never stood a chance"
+
+
+def test_person_captions_about_someone_else_are_dropped():
+    report = QAReport()
+    facts = {"night_owl": {"participant": "P2", "name": "Tara"}, "total_messages": 9}
+    captions = [
+        StatCaption(stat_key="night_owl", caption="Dev staying awake to fix scooters."),
+        StatCaption(stat_key="night_owl", caption="Tara filing pigeon reports at Dev."),
+        StatCaption(stat_key="night_owl", caption="The pigeon desk never closes."),
+        StatCaption(stat_key="total_messages", caption="Mostly Dev saying ok."),
+    ]
+    kept = drop_misattributed_captions(captions, facts, ["Tara", "Dev"], report)
+    assert kept == captions[1:]
+    assert report.items_removed == 1
