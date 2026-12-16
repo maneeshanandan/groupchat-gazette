@@ -1,6 +1,6 @@
 # memory.md — persistent development context
 
-_Last updated: 2026-12-13_
+_Last updated: 2026-12-16_
 
 ## Current state
 All phases 0–12 are implemented and verified, including real Gemini (2026-12-12): `scripts.verify_gemini` passed on both text tiers, and `pytest -m live` passed. The live test ran roasts (with all upstream stages), group, a sitcom universe, lore, group Wrapped and Ask on a 160-message synthetic chat: 13 calls, all OK, ≈ $0.12 at paid-tier prices, ≈ 7 minutes in total (the first person-level job took 142s because it includes intelligence, behaviour, QA and personality). One earlier run hit two transient Gemini 5xx errors on `behaviour_window`; a rerun was clean. Gemini 5xx and unexpected errors are now logged by type/status (never content).
@@ -40,6 +40,12 @@ Verified on 2026-12-12:
 - The upload card is printer paper (`.feedpaper`), with no offset plate (owner disliked the blue "border").
 - Colour meanings: evidence UI stays colourless (owner asked); each person keeps one plate colour via `AVATAR_ORDER` (irregular, no repeats in a 3-column grid); yellow = awards and fiction props. Group page has a measured reply map (`ReplyMap`, from `stats.interactions`). Measured values are mono; names and prose are serif. `DrawOnView` plays the draw-in for a group of glyphs.
 - To review result pages without Gemini: a scratch script runs `create_app(make_settings(tmp), provider=FakeProvider())` on another port, plus `BACKEND_URL=... next build && next start` on another port, built from a copy of `frontend/` (see Recovery links).
+
+## Hackathon kit and sample chat (2026-12-16, branch `hackathon`)
+- `POST /api/chats/sample` gives each visitor a private copy of an invented chat with real pre-generated results (`backend/app/data/sample/`, built by `scripts/build_sample.py`; working state in `data/sample-build/`). Rebuild after prompt, schema or model changes.
+- Seeded artifact rows use the id `<original>@<chat id>`; `get_artifact` strips the suffix because downstream cache keys hash upstream ids.
+- `hackathon/` has the abstract, demo script and judge Q&A. Its figures (78 checked, 9 removed, about $0.22) come from the current bundle; update them if it is rebuilt.
+- Previews started from `backend/` inherit `ACCESS_CODE` from `.env`; set `ACCESS_CODE=` to skip the gate.
 
 ## Exact next steps
 1. The user analyses a real export in the UI. Review output quality and cost per chat (`/api/chats/{id}/usage`).

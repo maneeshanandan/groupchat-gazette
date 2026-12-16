@@ -25,6 +25,8 @@ The owner asked for the whole product end to end in one run, with no per-phase a
 | 15 | Typography and figures | One type system across the app; contextual figures | `layout.tsx`, `globals.css`, `ui.tsx`, `glyphs.tsx`, `generate.tsx`, sections | tsc, eslint and build clean; screenshots of home (desktop/mobile) and every chat tab | — | COMPLETED (2026-12-12) |
 | 14 | Homepage redesign | Warmer, more readable upload page | `components/home.tsx`, `components/glyphs.tsx`, `globals.css` | tsc, eslint and build clean; screenshots checked at desktop and mobile widths | — | COMPLETED (2026-12-12) |
 
+| 18 | Sample chat and hackathon kit | Let judges try the app without an upload; submission materials | `/api/chats/sample`, `scripts/build_sample.py`, `hackathon/` | Backend suite, ruff, mypy, tsc, eslint and build clean; all pages checked in Chrome without console errors | 13 | COMPLETED (2026-12-16) |
+
 ## Ongoing
 - Analyse real exports end to end, review output quality and tune prompts (bump versions when meaning changes).
 - Optional: enable billing and verify image generation (`scripts.verify_gemini --image`).

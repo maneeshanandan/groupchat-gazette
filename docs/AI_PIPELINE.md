@@ -26,7 +26,7 @@ Code: `backend/app/pipeline/`; prompts: `backend/app/prompts/`; output schemas: 
 | 6b AI QA | `qa_review_v1` | observations + cited messages | verdict per observation: VALID / WEAK_EVIDENCE / UNSUPPORTED / CONTRADICTED / DUPLICATE / INAPPROPRIATE. VALID is kept; UNSUPPORTED / CONTRADICTED / DUPLICATE / INAPPROPRIATE are removed; WEAK_EVIDENCE is kept but flagged in the UI and QA report |
 | 3 Personality | `personality_v1` | verified observations + stats + config | profile (`profile`) |
 | 4 Group / pair | `group_v1`, `pair_v1` | intelligence + profiles summary + interactions | `group`, `pair` |
-| 5 Entertainment | `roast_v1`, `character_matches_v1` (catalogue `catalogue_v1`, 89 characters), `fictional_universe_cast_v1` + `fictional_universe_story_v1`, `wrapped_group_v1`, `wrapped_individual_v1`, `lore_v1` | upstream artifacts + stats | `roasts`, `matches`, `universe`, `wrapped_*`, `lore` |
+| 5 Entertainment | `roast_v1`, `character_matches_v1` (catalogue `catalogue_v1`, 89 characters), `fictional_universe_cast_v1` + `fictional_universe_story_v1`, `wrapped_group_v3`, `wrapped_individual_v1`, `lore_v1` | upstream artifacts + stats | `roasts`, `matches`, `universe`, `wrapped_*`, `lore` |
 | Ask | `ask_expand_v1` → retrieval → `ask_answer_v1` | question + retrieved messages | answer with ids, confidence and an insufficient-evidence flag (`ask_history`) |
 | Images | `image_portrait_v1`, `image_poster_v1`, `image_episode_v1` | universe character specs (no real names or photos) | encrypted image files |
 
