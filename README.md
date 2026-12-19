@@ -103,6 +103,8 @@ Open <http://localhost:3000>.
 
 ## Always-on demo
 
+**Live:** <https://groupchat-gazette.indiasouthcentral.cloudapp.azure.com>. `./deploy/azure/deploy.sh` publishes the current code to it.
+
 `cd frontend && npm run deploy:showcase` publishes the sample chat as a free static site on Cloudflare. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Hosting from your Mac

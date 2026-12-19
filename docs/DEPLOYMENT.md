@@ -1,5 +1,22 @@
 # Deployment
 
+## Live site: Azure (full app, always on)
+**https://groupchat-gazette.indiasouthcentral.cloudapp.azure.com** runs the full app on a small Ubuntu VM paid for by the owner's Azure for Students subscription. The Mac can be off.
+
+```bash
+.tools/azure/bin/az login              # once; the CLI is a pip install of azure-cli in .tools/azure
+./deploy/azure/create-server.sh        # once; already done
+./deploy/azure/deploy.sh               # publish the current code; chats on the server are kept
+```
+
+- **Server:** `Standard_B2ats_v2`, 64 GB disk, resource group `gazette`, region `indiasouthcentral` (the subscription allows only five regions). Ports 22 (key only), 80 and 443 are open; the app ports are not.
+- **On the server:** `/opt/gazette` (code), `/var/lib/gazette` (encrypted data), `/etc/gazette.env` (settings, root only). `gazette-api`, `gazette-web` and `caddy` are systemd services that restart after a crash or reboot. Caddy gets and renews the HTTPS certificate.
+- **Public mode:** no access code; AI and uploads are capped (see below). Caddy drops `CF-Connecting-IP` and sets the visitor's address itself, so the caps can't be dodged with forged headers.
+- **Secrets:** `deploy.sh` copies the `GEMINI_*` settings from `backend/.env` over SSH. The server made its own `DATA_ENCRYPTION_KEY`. There is no backup of it or of the data.
+- **Logs:** `ssh -i ~/.ssh/gazette_azure azureuser@<address> sudo journalctl -u gazette-api -n 50`
+- **Cost:** check the remaining credit in the Azure portal. When the credit or the 12 months run out, Azure disables the server unless the subscription is renewed.
+- **Remove everything:** `az group delete --name gazette`
+
 ## Static showcase on Cloudflare (free, always on)
 
 ```bash

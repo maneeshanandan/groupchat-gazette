@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-19 (always-on hosting on Azure)
+- The full app is live at https://groupchat-gazette.indiasouthcentral.cloudapp.azure.com, on a VM in the owner's Azure for Students subscription. It doesn't need the Mac.
+- `deploy/azure/`: `create-server.sh` (once), `deploy.sh` (publish an update), plus the systemd and Caddy files it installs.
+
 ## 2026-12-16 (static showcase on Cloudflare)
 - New showcase edition: a static build of the sample chat for Cloudflare Workers' free plan. It stays online without the Mac and has no server, uploads or AI calls. Controls that need a server are removed, and the page says it is the demo edition.
 - `npm run build:showcase` and `npm run deploy:showcase` (in `frontend/`), `scripts/export_showcase.py`, `frontend/showcase/`. A test fails if the showcase data drifts from the sample.

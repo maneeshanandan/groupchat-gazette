@@ -2,6 +2,8 @@
 
 **Your group chat, read closely, then retold as fiction.**
 
+Try it: <https://groupchat-gazette.indiasouthcentral.cloudapp.azure.com> (choose **Explore a sample chat**)
+
 ## Problem statement
 
 The story of a modern friendship is written in its group chat: the trip that never happens, the friend who is always "5 minutes away", the joke nobody can explain to outsiders. Yet that story is buried under thousands of messages. Chat analysers typically reduce it to message counts and emoji charts. General-purpose AI can write about it, but may invent events and rarely shows its sources. Chats that mix languages, as Hinglish does, are harder still.

@@ -41,6 +41,11 @@ Verified on 2026-12-12:
 - Colour meanings: evidence UI stays colourless (owner asked); each person keeps one plate colour via `AVATAR_ORDER` (irregular, no repeats in a 3-column grid); yellow = awards and fiction props. Group page has a measured reply map (`ReplyMap`, from `stats.interactions`). Measured values are mono; names and prose are serif. `DrawOnView` plays the draw-in for a group of glyphs.
 - To review result pages without Gemini: a scratch script runs `create_app(make_settings(tmp), provider=FakeProvider())` on another port, plus `BACKEND_URL=... next build && next start` on another port, built from a copy of `frontend/` (see Recovery links).
 
+## Azure hosting (2026-12-19)
+- The full app is live at https://groupchat-gazette.indiasouthcentral.cloudapp.azure.com (owner's Azure for Students subscription, region policy allows only five regions). Server, update and removal steps: docs/DEPLOYMENT.md. The SSH key is `~/.ssh/gazette_azure`; the address is recorded in `data/azure-server`.
+- This replaces the showcase as the permanent link. The showcase was never deployed as far as we know.
+- Verified live: sample, upload, Gemini run, question, caps against forged headers, data after a reboot, Chrome click-through. No backup of the server's data or encryption key.
+
 ## Static showcase (2026-12-16)
 - The owner wants a permanent Cloudflare address without the Mac, and again declined the $5/month plan. Chosen: a static showcase of the sample on free `workers.dev` (`npm run deploy:showcase`). The full app stays Mac-hosted.
 - `NEXT_PUBLIC_SHOWCASE=1` switches `lib/api.ts` to `lib/showcase.ts` (reads `frontend/showcase/data.json`). New UI that needs a server must be hidden when `SHOWCASE` is true.

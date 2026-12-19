@@ -1,0 +1,11 @@
+# HTTPS certificates are obtained and renewed automatically.
+__HOST__ {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000 {
+		# The app trusts this header for its per-visitor limits, and only Cloudflare should set it.
+		header_up -CF-Connecting-IP
+		transport http {
+			response_header_timeout 200s
+		}
+	}
+}

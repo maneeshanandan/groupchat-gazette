@@ -1,0 +1,21 @@
+[Unit]
+Description=Groupchat Gazette backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=gazette
+Group=gazette
+WorkingDirectory=/opt/gazette/backend
+EnvironmentFile=/etc/gazette.env
+ExecStart=/opt/gazette/backend/.venv/bin/uvicorn --factory app.main:app_factory --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/gazette
+
+[Install]
+WantedBy=multi-user.target

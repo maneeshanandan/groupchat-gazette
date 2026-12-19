@@ -27,6 +27,7 @@ The owner asked for the whole product end to end in one run, with no per-phase a
 
 | 18 | Sample chat and hackathon kit | Let judges try the app without an upload; submission materials | `/api/chats/sample`, `scripts/build_sample.py`, `hackathon/` | Backend suite, ruff, mypy, tsc, eslint and build clean; all pages checked in Chrome without console errors | 13 | COMPLETED (2026-12-16) |
 | 19 | Static showcase | Permanent free address without the Mac | `build:showcase`, `deploy:showcase`, `export_showcase.py` | Built, then clicked through in wrangler's local runtime with no errors; live deploy needs the owner's Cloudflare sign-in | 18 | BLOCKED BY USER ACTION (deploy) |
+| 20 | Azure hosting | Full app at a permanent free address without the Mac | `deploy/azure/` | Live: sample, upload, Gemini run, question, per-visitor cap with forged headers, reboot recovery, Chrome click-through | 18 | COMPLETED (2026-12-19) |
 
 ## Ongoing
 - Analyse real exports end to end, review output quality and tune prompts (bump versions when meaning changes).

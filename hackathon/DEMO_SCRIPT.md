@@ -1,5 +1,7 @@
 # Demo script (3 minutes)
 
+Live app: https://groupchat-gazette.indiasouthcentral.cloudapp.azure.com
+
 Deck: https://claude.ai/artifact/VwY5DgDcjqMCZzfU9Rbax3 (full speaker notes are on each slide)
 
 | Time | Show | Say |
@@ -23,8 +25,8 @@ Don't generate anything live: one analysis can take minutes. If the app or wifi 
 
 ## Before you present
 
-- Judges with a link need `./scripts/host.sh --public`. Without `--public` they hit an access-code screen.
-- The link changes whenever the script restarts. Start it once, leave the Mac on and plugged in, and submit that link.
-- Public mode allows 6 AI runs per network per hour, and everyone on venue wifi may share one. Raise `PUBLIC_AI_PER_CLIENT_HOUR` in `backend/.env` if judges will upload chats. Opening the sample doesn't count.
+- Submit this link: https://groupchat-gazette.indiasouthcentral.cloudapp.azure.com. It's always on, needs no code, and doesn't depend on the Mac.
+- It allows 6 AI runs per network per hour and 40 a day in total, and everyone on one wifi may share the 6. Opening the sample doesn't count.
+- Don't run `deploy.sh` during judging: it restarts the app and stops any analysis in progress.
 - Open the link on your phone over mobile data as a final check.
 - Record a 60-second screen capture as a backup.
